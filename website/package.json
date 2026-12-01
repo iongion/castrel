@@ -3,7 +3,7 @@
   "description": "Castrel's website: presentation, install, user guide and FAQ",
   "private": true,
   "type": "module",
-  "license": "GPL-2.0-only",
+  "license": "GPL-3.0-or-later",
   "packageManager": "pnpm@12.23.0",
   "scripts": {
     "build": "eleventy",

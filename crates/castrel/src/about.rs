@@ -48,7 +48,7 @@ pub fn dialog() -> adw::AboutDialog {
         .copyright("© 2026 the Castrel authors")
         .website(WEBSITE_URL)
         .issue_url(format!("{SOURCE_URL}/issues"))
-        .license_type(gtk::License::Gpl20Only)
+        .license_type(gtk::License::Gpl30)
         .debug_info(debug_info())
         .debug_info_filename("castrel-log.txt")
         .build();

@@ -81,4 +81,4 @@ distributions and the package builds: [build guide](https://iongion.github.io/ca
 
 ## License
 
-GPL-2.0-only: see [LICENSE](LICENSE). Reused material and its authors: [CREDITS.md](CREDITS.md).
+GPL-3.0-or-later: see [LICENSE](LICENSE). Reused material and its authors: [CREDITS.md](CREDITS.md).

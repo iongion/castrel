@@ -6,7 +6,7 @@ members = ["crates/castrel-core", "crates/castrel"]
 version = "1.0.1"
 edition = "2024"
 rust-version = "1.92"
-license = "GPL-2.0-only"
+license = "GPL-3.0-or-later"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

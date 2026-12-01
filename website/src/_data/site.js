@@ -16,7 +16,7 @@ export default {
   repo: "https://github.com/iongion/castrel",
   issues: "https://github.com/iongion/castrel/issues",
   releases: "https://github.com/iongion/castrel/releases",
-  license: "GPL-2.0-only",
+  license: "GPL-3.0-or-later",
   version,
   year: new Date().getFullYear(),
 };

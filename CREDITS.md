@@ -1,7 +1,7 @@
 # Credits
 
-Castrel is © 2026 the Castrel authors and is licensed under the GNU General Public License, version 2 only
-([LICENSE](LICENSE)).
+Castrel is © 2026 the Castrel authors and is licensed under the GNU General Public License,
+version 3 or any later version ([LICENSE](LICENSE)).
 
 ## Reused material
 
@@ -12,7 +12,7 @@ Castrel is © 2026 the Castrel authors and is licensed under the GNU General Pub
 
 ## Icons
 
-- Castrel's own symbolic icons (`crates/castrel/assets/icons/`) and its app icon (`data/icons/`): GPL-2.0-only.
+- Castrel's own symbolic icons (`crates/castrel/assets/icons/`) and its app icon (`data/icons/`): GPL-3.0-or-later.
 - Every other icon in the app comes from the user's icon theme (Adwaita: CC-BY-SA 3.0 or LGPL-3.0).
 - The website's symbolic icons (`website/src/static/icons/`, except the two `castrel-*` ones) are copies of
   [Adwaita](https://gitlab.gnome.org/GNOME/adwaita-icon-theme) icons by the GNOME Project, CC-BY-SA 3.0 or LGPL-3.0.
