@@ -43,6 +43,8 @@ No duplicates, no huge files: both are settled as the code is written, never lef
   [interface](interface.md)).
 - `adw::SpinRow` is numeric by default and drops text with letters: use `widgets::spin_row` for values with units.
 - Windows above every window never get the keyboard: put key handling in the main window.
+- Castrel's own symbolic icons are filled paths only: GTK 4.22 draws a symbolic icon's fills and drops its strokes, so
+  a stroked outline shows solid or empty.
 
 ## GStreamer
 
