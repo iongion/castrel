@@ -34,6 +34,9 @@ jobs:
           gstreamer1-plugins-base-devel pipewire-devel clang-devel
       - name: Clone repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The container's root does not own the checkout: git refuses it ("dubious ownership") without this.
+      - name: Trust the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Use Rust ${{ matrix.rust }} (with rustfmt and clippy)
         uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
         with:
@@ -61,6 +64,9 @@ jobs:
         run: dnf install -y --setopt=install_weak_deps=False git make desktop-file-utils appstream
       - name: Clone repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The container's root does not own the checkout: git refuses it ("dubious ownership") without this.
+      - name: Trust the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       # Node.js from nodejs.org, as pages.yml has it: Fedora's own build segfaults in markdownlint-cli2 on some of the
       # docs (nodejs 22.23.1 and 24.22.3 alike), while nodejs.org's build of the same version passes.
       - name: Use Node.js
