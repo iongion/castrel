@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: he\n"
+"X-Language-Name: Hebrew\n"
+
+msgid "Area"
+msgstr "אזור"
+
+msgid "Assigned shortcut keys."
+msgstr "קיצורי מקשים מוקצים."
+
+msgid "Audio"
+msgstr "שמע"
+
+msgid "Audiocodec"
+msgstr "מפענח שמע"
+
+msgid "Automatically"
+msgstr "אוטומטית"
+
+msgid "Available"
+msgstr "זמין"
+
+msgid "Camera"
+msgstr "מצלמה"
+
+msgid "Close this window and start Castrel again."
+msgstr "יש לסגור את החלון הזה ולהפעיל את Castrel שוב."
+
+msgid "Continue"
+msgstr "המשך"
+
+msgid "Copyright and license from pictures"
+msgstr "זכויות יוצרים ורישיון מתמונות"
+
+msgid "Countdown"
+msgstr "ספירה לאחור"
+
+msgid "Create images of tabs "
+msgstr "יצירת תמונות של לשוניות"
+
+msgid "Dialog"
+msgstr "חלונית"
+
+msgid "Do not record mouse cursor"
+msgstr "לא להקליט את סמן העכבר"
+
+msgid "Donate"
+msgstr "תרומה"
+
+msgid "Exit"
+msgstr "יציאה"
+
+msgid "Folder"
+msgstr "תיקייה"
+
+msgid "Format"
+msgstr "תסדיר"
+
+msgid "Frames"
+msgstr "תמוניות"
+
+msgid "Free disk space:"
+msgstr "מקום פנוי בכונן:"
+
+msgid "Fullscreen"
+msgstr "מסך מלא"
+
+msgid "Global keyboard shortcuts"
+msgstr "קיצורי מקשים מקיפים"
+
+msgid "Have fun with Castrel"
+msgstr "בהצלחה עם Castrel"
+
+msgid "Help"
+msgstr "עזרה"
+
+msgid "Hide this window"
+msgstr "הסתרת החלון הזה"
+
+msgid "Homepage"
+msgstr "עמוד הבית"
+
+msgid "Hour"
+msgstr "שעה"
+
+msgid "Hours"
+msgstr "שעות"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "אם מופיע שזה מוקצה אבל זה לא עובד אז יש יישום אחר שמשתמש בקיצור המקשים הזה."
+
+msgid "Imagepath"
+msgstr "נתיב תמונה"
+
+msgid "Information"
+msgstr "פרטים"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "קיצור המקשים לא מוקצה או מוקצה יותר מפעם אחת."
+
+msgid "License information"
+msgstr "פרטי רישיון"
+
+msgid "Limit of free disk space"
+msgstr "הגבלה של מקום פנוי בכונן"
+
+msgid "Log"
+msgstr "יומן"
+
+msgid "Look for updates"
+msgstr "לחפש עדכונים"
+
+msgid "Magnification"
+msgstr "הגדלה"
+
+msgid "Megabyte"
+msgstr "מגה בית"
+
+msgid "Minimized when recording starts"
+msgstr "ממוזער עם תחילת ההקלטה"
+
+msgid "Minute"
+msgstr "דקה"
+
+msgid "Minutes"
+msgstr "דקות"
+
+msgid "No filemanager found."
+msgstr "לא נמצא מנהל קבצים."
+
+msgid "Not available"
+msgstr "לא זמין"
+
+msgid "OFF"
+msgstr "כבוי"
+
+msgid "ON"
+msgstr "פעיל"
+
+msgid "Open folder"
+msgstr "פתיחת תיקייה"
+
+msgid "Pause"
+msgstr "השהיה"
+
+msgid "Play"
+msgstr "נגינה"
+
+msgid "Play last record"
+msgstr "נגינת ההקלטה האחרונה"
+
+msgid "Player"
+msgstr "נגן"
+
+msgid "Please install a filemanager."
+msgstr "נא להתקין מנהל קבצים."
+
+msgid "Record Time:"
+msgstr "זמן הקלטה:"
+
+msgid "Reset"
+msgstr "איפוס"
+
+msgid "Reset all settings at the next start"
+msgstr "איפוס כל ההגדרות בהפעלה הבאה"
+
+msgid "Screencast"
+msgstr "הקלטת מסך"
+
+msgid "Second wait before recording"
+msgstr "שניות לפני ההקלטה"
+
+msgid "Seconds"
+msgstr "שניות"
+
+msgid "Seconds wait before recording"
+msgstr "שניות להמתנה לפני ההקלטה"
+
+msgid "Select one or more devices"
+msgstr "נא לבחור התקן אחד או יותר"
+
+msgid "Show in systray"
+msgstr "הצגה בשורת המערכת"
+
+msgid "Snapshot"
+msgstr "צילום מסך"
+
+msgid "Sourcecode"
+msgstr "קוד מקור"
+
+msgid "Start"
+msgstr "התחלה"
+
+msgid "Start the timer"
+msgstr "התחלת המתזמן"
+
+msgid "Starts minimized"
+msgstr "התחלה ממוזערת"
+
+msgid "Stop"
+msgstr "עצירה"
+
+msgid "Stop recording after"
+msgstr "לעצור את ההקלטה לאחר"
+
+msgid "The free disk space limit is reached."
+msgstr "הגעת למגבלת המקום הפנוי בכונן."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "ההקלטה לא החלה, אין מספיק מקום פנוי בכונן."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "ההקלטה נעצרה, אין מספיק מקום פנוי בכונן."
+
+msgid "The setup was successful."
+msgstr "ההגדרות נקבעו בהצלחה."
+
+msgid "Translations"
+msgstr "תרגומים"
+
+msgid "Video"
+msgstr "וידאו"
+
+msgid "Video size:"
+msgstr "גודל וידאו:"
+
+msgid "Videocodec"
+msgstr "מפענח וידאו"
+
+msgid "Videopath"
+msgstr "נתיב לווידאו"
+
+msgid "Warning"
+msgstr "אזהרה"
+
+msgid "Window"
+msgstr "חלון"

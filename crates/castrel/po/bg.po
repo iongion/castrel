@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: bg\n"
+"X-Language-Name: Bulgarian\n"
+
+msgid "Area"
+msgstr "Област"
+
+msgid "Assigned shortcut keys."
+msgstr "Назначени клавишни комбинации."
+
+msgid "Audio"
+msgstr "Аудио"
+
+msgid "Audiocodec"
+msgstr "Аудиокодек"
+
+msgid "Automatically"
+msgstr "Автоматично"
+
+msgid "Available"
+msgstr "Налично"
+
+msgid "Camera"
+msgstr "Камера"
+
+msgid "Close this window and start Castrel again."
+msgstr "Затворете този прозорец и стартирайте Castrel отново."
+
+msgid "Continue"
+msgstr "Продължи"
+
+msgid "Copyright and license from pictures"
+msgstr "Авторски права и лиценз за снимки"
+
+msgid "Countdown"
+msgstr "Обратно преброяване"
+
+msgid "Create images of tabs "
+msgstr "Създаване на изображения от раздели"
+
+msgid "Dialog"
+msgstr "Диалог"
+
+msgid "Do not record mouse cursor"
+msgstr "Не записвай курсора на мишката"
+
+msgid "Donate"
+msgstr "Дари"
+
+msgid "Exit"
+msgstr "Изход"
+
+msgid "Folder"
+msgstr "Папка"
+
+msgid "Format"
+msgstr "Форматиране"
+
+msgid "Frames"
+msgstr "Кадри"
+
+msgid "Free disk space:"
+msgstr "Свободно дисково пространство:"
+
+msgid "Fullscreen"
+msgstr "Цял екран"
+
+msgid "Global keyboard shortcuts"
+msgstr "Глобални клавишни комбинации"
+
+msgid "Have fun with Castrel"
+msgstr "Забавлявайте се с Castrel"
+
+msgid "Help"
+msgstr "Помощ"
+
+msgid "Hide this window"
+msgstr "Скрийте този прозорец"
+
+msgid "Homepage"
+msgstr "Заглавна страница"
+
+msgid "Hour"
+msgstr "Час"
+
+msgid "Hours"
+msgstr "Часа"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Ако се показва като присвоено, но не работи, значи се използва от друга програма."
+
+msgid "Imagepath"
+msgstr "Път на изображението"
+
+msgid "Information"
+msgstr "Информация"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Клавишната комбинация не е зададена или е зададена повече от веднъж."
+
+msgid "License information"
+msgstr "Информация за лиценза"
+
+msgid "Limit of free disk space"
+msgstr "Ограничение на свободното дисково пространство"
+
+msgid "Log"
+msgstr "История"
+
+msgid "Look for updates"
+msgstr "Проверете за актуализации"
+
+msgid "Magnification"
+msgstr "Увеличение"
+
+msgid "Megabyte"
+msgstr "Мегабайт"
+
+msgid "Minimized when recording starts"
+msgstr "Минимизирано при започване на записа"
+
+msgid "Minute"
+msgstr "Минута"
+
+msgid "Minutes"
+msgstr "Минути"
+
+msgid "No filemanager found."
+msgstr "Не беше намерен файлов мениджър"
+
+msgid "Not available"
+msgstr "Недостъпно"
+
+msgid "OFF"
+msgstr "Изключено"
+
+msgid "ON"
+msgstr "Включено"
+
+msgid "Open folder"
+msgstr "Отвори папка"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Play"
+msgstr "Пусни"
+
+msgid "Play last record"
+msgstr "Пусни последния запис"
+
+msgid "Player"
+msgstr "Плейър"
+
+msgid "Please install a filemanager."
+msgstr "Моля инсталирайте файлов мениджър."
+
+msgid "Record Time:"
+msgstr "Време за запис:"
+
+msgid "Reset"
+msgstr "Нулиране"
+
+msgid "Reset all settings at the next start"
+msgstr "Нулиране на всички настройки при следващото стартиране"
+
+msgid "Screencast"
+msgstr "Запис на екрана"
+
+msgid "Second wait before recording"
+msgstr "Второ изчакване преди запис"
+
+msgid "Seconds"
+msgstr "Секунди"
+
+msgid "Seconds wait before recording"
+msgstr "Секунди изчакване преди запис"
+
+msgid "Select one or more devices"
+msgstr "Изберете едно или повече устройства"
+
+msgid "Show in systray"
+msgstr "Покажи в системната лента"
+
+msgid "Snapshot"
+msgstr "Моментна снимка"
+
+msgid "Sourcecode"
+msgstr "Изходен код"
+
+msgid "Start"
+msgstr "Старт"
+
+msgid "Start the timer"
+msgstr "Започни таймера"
+
+msgid "Starts minimized"
+msgstr "Започва минимизирано"
+
+msgid "Stop"
+msgstr "Стоп"
+
+msgid "Stop recording after"
+msgstr "Спри записа след"
+
+msgid "The free disk space limit is reached."
+msgstr "Достигнат е лимитът на свободното дисково пространство."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Записа не беше стартиран поради недостатъчно място на диска."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Записът беше спрян, няма достатъчно свободно място на диска."
+
+msgid "The setup was successful."
+msgstr "Настройката беше успешна."
+
+msgid "Translations"
+msgstr "Преводи"
+
+msgid "Video"
+msgstr "Видео"
+
+msgid "Video size:"
+msgstr "Размер на видеото:"
+
+msgid "Videocodec"
+msgstr "Видеокодек"
+
+msgid "Videopath"
+msgstr "Път на видеото"
+
+msgid "Warning"
+msgstr "Предупреждение"
+
+msgid "Window"
+msgstr "Прозорец"

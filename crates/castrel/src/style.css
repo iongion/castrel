@@ -1,0 +1,63 @@
+window.castrel-area,
+window.castrel-area.fullscreen {
+  background: none;
+  box-shadow: none;
+}
+
+window.castrel-camera {
+  background: none;
+}
+
+picture.castrel-circle,
+picture.castrel-ellipse {
+  border-radius: 9999px;
+}
+
+/* Windows above every other: see-through, their content draws the shape. */
+window.castrel-bubble {
+  background: none;
+  box-shadow: none;
+}
+
+/* The window pick card. */
+.castrel-card {
+  border-radius: 12px;
+  padding: 18px;
+}
+
+/* The countdown bubble: osd disc, accent ring. */
+.castrel-disc {
+  border-radius: 9999px;
+  border: 6px solid var(--castrel-accent-bg);
+}
+.castrel-disc-digits {
+  font-size: 96px;
+  font-weight: 800;
+}
+
+/* The area's floating toolbar. */
+.castrel-osd-bar {
+  border-radius: 9999px;
+  padding: 4px;
+}
+
+/* osd redefines the accent as white; the main action keeps the window's accent (toolbar, pick
+   card). Custom properties resolve where they are declared, so the window's value reaches osd. */
+window {
+  --castrel-accent-bg: var(--accent-bg-color);
+  --castrel-accent-fg: var(--accent-fg-color);
+}
+.osd button.suggested-action {
+  background-color: var(--castrel-accent-bg);
+  color: var(--castrel-accent-fg);
+}
+
+/* The Screencast page: recording dot, the pill bar, the round pause button. */
+.castrel-rec-dot { color: var(--destructive-color); }
+.castrel-pill-bar { padding: 12px 18px; }
+button.castrel-pause { min-width: 42px; min-height: 42px; }
+
+/* The inline camera preview: rounded like a card unless it is a circle or an ellipse. */
+picture.castrel-inline:not(.castrel-circle):not(.castrel-ellipse) {
+  border-radius: 12px;
+}

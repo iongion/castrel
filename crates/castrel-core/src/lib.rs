@@ -1,0 +1,12 @@
+//! Toolkit-free logic of Castrel: area geometry, controls, formats, encoders and pipelines.
+
+pub mod area;
+pub mod broadcast;
+pub mod camera_modes;
+pub mod controls;
+pub mod desktop;
+pub mod encoders;
+pub mod formats;
+pub mod halo;
+pub mod pipeline;
+pub mod shortcuts;

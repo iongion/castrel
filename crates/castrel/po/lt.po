@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lt\n"
+"X-Language-Name: Lithuanian\n"
+
+msgid "Area"
+msgstr "Sritis"
+
+msgid "Assigned shortcut keys."
+msgstr "Spartieji klavišai priskirti."
+
+msgid "Audio"
+msgstr "Garsas"
+
+msgid "Audiocodec"
+msgstr "Garso kodekas"
+
+msgid "Automatically"
+msgstr "Automatiškai"
+
+msgid "Available"
+msgstr "Prieinama"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Close this window and start Castrel again."
+msgstr "Užverkite šį langą ir dar kartą paleiskite Castrel."
+
+msgid "Continue"
+msgstr "Tęsti"
+
+msgid "Copyright and license from pictures"
+msgstr "Autorių teisės ir licencijos iš paveikslų"
+
+msgid "Countdown"
+msgstr "Atvirkštinis skaičiavimas"
+
+msgid "Create images of tabs "
+msgstr "Sukurti kortelių paveikslus"
+
+msgid "Dialog"
+msgstr "Dialogas"
+
+msgid "Do not record mouse cursor"
+msgstr "Neįrašinėti pelės žymeklio"
+
+msgid "Donate"
+msgstr "Paaukoti"
+
+msgid "Exit"
+msgstr "Išeiti"
+
+msgid "Folder"
+msgstr "Aplankas"
+
+msgid "Format"
+msgstr "Formatas"
+
+msgid "Frames"
+msgstr "Kadrai"
+
+msgid "Free disk space:"
+msgstr "Laisva vieta diske:"
+
+msgid "Fullscreen"
+msgstr "Visas ekranas"
+
+msgid "Global keyboard shortcuts"
+msgstr "Visuotiniai spartieji klavišai"
+
+msgid "Have fun with Castrel"
+msgstr "Gero laiko su Castrel"
+
+msgid "Help"
+msgstr "Žinynas"
+
+msgid "Hide this window"
+msgstr "Slėpti šį langą"
+
+msgid "Homepage"
+msgstr "Svetainė"
+
+msgid "Hour"
+msgstr "Val."
+
+msgid "Hours"
+msgstr "Val."
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Jei yra rodoma, jog jis yra priskirtas, o jis neveikia, vadinasi jį naudoja kita programa."
+
+msgid "Imagepath"
+msgstr "Paveikslo kelias"
+
+msgid "Information"
+msgstr "Informacija"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Spartusis klavišas nepriskirtas arba priskirtas daugiau kaip vieną kartą."
+
+msgid "License information"
+msgstr "Informacija apie licenciją"
+
+msgid "Limit of free disk space"
+msgstr "Laisvos vietos diske apribojimas"
+
+msgid "Log"
+msgstr "Žurnalas"
+
+msgid "Look for updates"
+msgstr "Tikrinti ar yra atnaujinimų"
+
+msgid "Magnification"
+msgstr "Didinimas"
+
+msgid "Megabyte"
+msgstr "Megabaitų"
+
+msgid "Minimized when recording starts"
+msgstr "Prasidėjus įrašinėjimui, suskleisti"
+
+msgid "Minute"
+msgstr "Min."
+
+msgid "Minutes"
+msgstr "Min."
+
+msgid "No filemanager found."
+msgstr "Nerasta jokios failų tvarkytuvės."
+
+msgid "Not available"
+msgstr "Neprieinama"
+
+msgid "OFF"
+msgstr "IŠJUNGTA"
+
+msgid "ON"
+msgstr "ĮJUNGTA"
+
+msgid "Open folder"
+msgstr "Atverti aplanką"
+
+msgid "Pause"
+msgstr "Pristabdyti"
+
+msgid "Play"
+msgstr "Groti"
+
+msgid "Play last record"
+msgstr "Groti paskiausią įrašą"
+
+msgid "Player"
+msgstr "Grotuvas"
+
+msgid "Please install a filemanager."
+msgstr "Įdiekite failų tvarkytuvę."
+
+msgid "Record Time:"
+msgstr "Įrašinėjimo laikas:"
+
+msgid "Reset"
+msgstr "Atstatyti"
+
+msgid "Reset all settings at the next start"
+msgstr "Kito paleidimo metu atstatyti visus nustatymus"
+
+msgid "Screencast"
+msgstr "Ekrano įrašas"
+
+msgid "Second wait before recording"
+msgstr "Luktelėti sekundėlę prieš įrašinėjant"
+
+msgid "Seconds"
+msgstr "Sek."
+
+msgid "Seconds wait before recording"
+msgstr "Kiek sekundžių laukti, prieš įrašinėjant"
+
+msgid "Select one or more devices"
+msgstr "Pasirinkite vieną ar daugiau įrenginių"
+
+msgid "Show in systray"
+msgstr "Rodyti sistemos dėkle"
+
+msgid "Snapshot"
+msgstr "Momentinė kopija"
+
+msgid "Sourcecode"
+msgstr "Pirminis kodas"
+
+msgid "Start"
+msgstr "Pradėti"
+
+msgid "Start the timer"
+msgstr "Paleisti laikmatį"
+
+msgid "Starts minimized"
+msgstr "Pasileidžia suskleista"
+
+msgid "Stop"
+msgstr "Stabdyti"
+
+msgid "Stop recording after"
+msgstr "Stabdyti įrašinėjimą po"
+
+msgid "The free disk space limit is reached."
+msgstr "Yra pasiekta laisvos vietos diske riba."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Įrašinėjimas nepradėtas, trūksta laisvos vietos diske."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Įrašinėjimas buvo sustabdytas, trūksta laisvos vietos diske."
+
+msgid "The setup was successful."
+msgstr "Sąranka buvo sėkminga."
+
+msgid "Translations"
+msgstr "Vertimai"
+
+msgid "Video"
+msgstr "Vaizdas"
+
+msgid "Video size:"
+msgstr "Vaizdo dydis:"
+
+msgid "Videocodec"
+msgstr "Vaizdo kodekas"
+
+msgid "Videopath"
+msgstr "Vaizdo įrašo kelias"
+
+msgid "Warning"
+msgstr "Įspėjimas"
+
+msgid "Window"
+msgstr "Langas"

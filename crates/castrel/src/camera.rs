@@ -1,0 +1,263 @@
+//! Camera devices and the live preview window.
+//!
+//! GStreamer does both listing (DeviceMonitor) and preview (`gtk4paintablesink`, packaged as `gstreamer1.0-gtk4`).
+
+use anyhow::{Context, Result};
+use castrel_core::camera_modes::Mode;
+use gst::prelude::*;
+use gtk::prelude::{GtkWindowExt, WidgetExt};
+use gtk::{gdk, glib};
+
+/// A video source GStreamer can open.
+pub struct CameraDevice {
+    pub name: String,
+    /// The source element it opens through, e.g. `v4l2src` or `pipewiresrc`.
+    pub source: String,
+    /// Device path or node, for the tooltip.
+    pub id: String,
+    device: gst::Device,
+}
+
+impl CameraDevice {
+    /// The name and the way it opens ("Brio 500 · PipeWire"): one camera shows up once per way.
+    pub fn label(&self) -> String {
+        let way = match self.source.as_str() {
+            "pipewiresrc" => "PipeWire",
+            "v4l2src" => "V4L2",
+            "libcamerasrc" => "libcamera",
+            other => other,
+        };
+        if way.is_empty() { self.name.clone() } else { format!("{} · {way}", self.name) }
+    }
+
+    /// The fixed-size modes the device's caps list, in its order. GPU buffer modes (PipeWire's
+    /// `memory:DMABuf`, format `DMA_DRM`) are left out: the preview converts in system memory.
+    pub fn modes(&self) -> Vec<Mode> {
+        let Some(caps) = self.device.caps() else { return Vec::new() };
+        caps.iter_with_features()
+            .filter(|(_, features)| !features.contains("memory:DMABuf"))
+            .filter_map(|(structure, _)| {
+                let format = match structure.name().as_str() {
+                    "image/jpeg" => "JPEG".to_owned(),
+                    "video/x-raw" => structure.get::<&str>("format").ok()?.to_uppercase(),
+                    _ => return None,
+                };
+                let width = structure.get::<i32>("width").ok()?;
+                let height = structure.get::<i32>("height").ok()?;
+                Some(Mode { format, width, height })
+            })
+            .collect()
+    }
+}
+
+fn property(device: &gst::Device, keys: &[&str]) -> Option<String> {
+    let properties = device.properties()?;
+    keys.iter().find_map(|key| properties.get::<String>(*key).ok())
+}
+
+/// Every video source the device monitor reports, without opening any of them.
+pub fn list_cameras() -> Vec<CameraDevice> {
+    let monitor = gst::DeviceMonitor::new();
+    monitor.add_filter(Some("Video/Source"), None);
+    if monitor.start().is_err() {
+        return Vec::new();
+    }
+    let devices = monitor.devices();
+    monitor.stop();
+    devices
+        .into_iter()
+        .map(|device| {
+            let source = device
+                .create_element(None)
+                .ok()
+                .and_then(|element| element.factory())
+                .map(|factory| factory.name().to_string())
+                .unwrap_or_default();
+            let name = device.display_name().to_string();
+            let id =
+                property(&device, &["api.v4l2.path", "device.path", "object.path"]).unwrap_or_else(|| name.clone());
+            CameraDevice { name, source, id, device }
+        })
+        .collect()
+}
+
+/// How the preview is cut out (`toolButton_camera_view_*`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Shape {
+    Rectangle,
+    Circle,
+    Ellipse,
+}
+
+/// A window that shows a source element's video through `gtk4paintablesink`.
+pub struct VideoWindow {
+    pub window: gtk::Window,
+    pub paintable: gdk::Paintable,
+    picture: gtk::Picture,
+    frame: gtk::AspectFrame,
+    flip: Option<gst::Element>,
+    zoom: Option<gst::Element>,
+    pipeline: gst::Pipeline,
+    _bus_watch: gst::bus::BusWatchGuard,
+}
+
+impl VideoWindow {
+    /// Build `source [! caps [! jpegdec]] ! videoconvert [! videoflip] ! gtk4paintablesink` and show
+    /// it; `on_message` gets errors and end-of-stream.
+    pub fn open(
+        title: &str,
+        source: gst::Element,
+        mode: Option<&Mode>,
+        on_message: impl Fn(VideoEvent) + 'static,
+    ) -> Result<Self> {
+        let mut chain = vec![source];
+        if let Some(mode) = mode {
+            let caps = if mode.format == "JPEG" {
+                gst::Caps::builder("image/jpeg").field("width", mode.width).field("height", mode.height).build()
+            } else {
+                gst::Caps::builder("video/x-raw")
+                    .field("format", mode.format.as_str())
+                    .field("width", mode.width)
+                    .field("height", mode.height)
+                    .build()
+            };
+            chain.push(gst::ElementFactory::make("capsfilter").property("caps", caps).build()?);
+            if mode.format == "JPEG" {
+                chain.push(gst::ElementFactory::make("jpegdec").build().context("jpegdec")?);
+            }
+        }
+        chain.push(gst::ElementFactory::make("videoconvert").build().context("videoconvert")?);
+        let zoom = gst::ElementFactory::make("videocrop").build().ok();
+        if let Some(zoom) = &zoom {
+            chain.push(zoom.clone());
+        }
+        let flip = gst::ElementFactory::make("videoflip").build().ok();
+        if let Some(flip) = &flip {
+            chain.push(flip.clone());
+        }
+        let sink = gst::ElementFactory::make("gtk4paintablesink")
+            .build()
+            .context("gtk4paintablesink missing: install gstreamer1.0-gtk4")?;
+        chain.push(sink.clone());
+        let paintable = sink.property::<gdk::Paintable>("paintable");
+        let pipeline = gst::Pipeline::new();
+        pipeline.add_many(&chain)?;
+        gst::Element::link_many(&chain)?;
+
+        let picture = gtk::Picture::for_paintable(&paintable);
+        picture.set_content_fit(gtk::ContentFit::Cover);
+        picture.set_overflow(gtk::Overflow::Hidden);
+        let ratio = mode.map_or(16.0 / 9.0, |mode| mode.width as f32 / mode.height.max(1) as f32);
+        let frame = gtk::AspectFrame::new(0.5, 0.5, ratio, false);
+        frame.set_child(Some(&picture));
+        // Frameless; drag anywhere to move it.
+        let handle = gtk::WindowHandle::new();
+        handle.set_child(Some(&frame));
+        let width = mode.map_or(640, |mode| mode.width);
+        let window = gtk::Window::builder()
+            .title(title)
+            .default_width(width)
+            .default_height((width as f32 / ratio) as i32)
+            .decorated(false)
+            .child(&handle)
+            .build();
+        crate::widgets::on_escape(
+            &window,
+            glib::clone!(
+                #[weak]
+                window,
+                move || window.close()
+            ),
+        );
+        window.add_css_class("castrel-camera");
+
+        let bus = pipeline.bus().context("pipeline has no bus")?;
+        let bus_watch = bus.add_watch_local(move |_, message| {
+            match message.view() {
+                gst::MessageView::Error(err) => on_message(VideoEvent::Error(crate::pipeline_run::error_text(err))),
+                gst::MessageView::Eos(_) => on_message(VideoEvent::Eos),
+                _ => {}
+            }
+            glib::ControlFlow::Continue
+        })?;
+
+        pipeline.set_state(gst::State::Playing).context("start preview pipeline")?;
+        window.present();
+        Ok(Self { window, paintable, picture, frame, flip, zoom, pipeline, _bus_watch: bus_watch })
+    }
+
+    /// Preview `camera` in its own window, in `mode` when given.
+    pub fn camera(
+        camera: &CameraDevice,
+        mode: Option<&Mode>,
+        on_message: impl Fn(VideoEvent) + 'static,
+    ) -> Result<Self> {
+        let source = camera.device.create_element(None).context("open camera source")?;
+        Self::open(&camera.name, source, mode, on_message)
+    }
+
+    /// Mirror the picture (`toolButtonCameraMirrorHorizontal` / `...Vertical`).
+    pub fn set_mirror(&self, horizontal: bool, vertical: bool) {
+        let direction = match (horizontal, vertical) {
+            (false, false) => "identity",
+            (true, false) => "horiz",
+            (false, true) => "vert",
+            (true, true) => "180",
+        };
+        if let Some(flip) = &self.flip {
+            flip.set_property_from_str("video-direction", direction);
+        }
+    }
+
+    pub fn set_shape(&self, shape: Shape, ratio: f32) {
+        for class in ["castrel-circle", "castrel-ellipse"] {
+            self.picture.remove_css_class(class);
+        }
+        match shape {
+            Shape::Rectangle => self.frame.set_ratio(ratio),
+            Shape::Circle => {
+                self.frame.set_ratio(1.0);
+                self.picture.add_css_class("castrel-circle");
+            }
+            Shape::Ellipse => {
+                self.frame.set_ratio(ratio);
+                self.picture.add_css_class("castrel-ellipse");
+            }
+        }
+    }
+
+    /// Zoom in by cutting `pixels` from the left and right (and as much of the height); `width` x `height` is the camera mode.
+    pub fn set_zoom(&self, pixels: i32, width: i32, height: i32) {
+        let Some(zoom) = &self.zoom else { return };
+        let side = pixels.clamp(0, width / 2 - 1);
+        let top = side * height / width.max(1);
+        zoom.set_property("left", side);
+        zoom.set_property("right", side);
+        zoom.set_property("top", top);
+        zoom.set_property("bottom", top);
+    }
+
+    /// Resize the window to `width`, keeping the frame's ratio (the window size slider).
+    pub fn set_width(&self, width: i32) {
+        let ratio = self.frame.ratio().max(0.1);
+        self.window.set_default_size(width, (width as f32 / ratio) as i32);
+    }
+
+    pub fn close(&self) {
+        let _ = self.pipeline.set_state(gst::State::Null);
+        self.window.destroy();
+    }
+}
+
+impl Drop for VideoWindow {
+    fn drop(&mut self) {
+        let _ = self.pipeline.set_state(gst::State::Null);
+    }
+}
+
+/// What the preview pipeline reports back.
+#[derive(Debug)]
+pub enum VideoEvent {
+    Error(String),
+    Eos,
+}

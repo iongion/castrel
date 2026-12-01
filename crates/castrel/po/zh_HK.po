@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_HK\n"
+"X-Language-Name: Chinese  ( Hong Kong )\n"
+
+msgid "Area"
+msgstr "範圍"
+
+msgid "Assigned shortcut keys."
+msgstr "設定快捷鍵"
+
+msgid "Audio"
+msgstr "音訊"
+
+msgid "Audiocodec"
+msgstr "音訊編碼"
+
+msgid "Automatically"
+msgstr "自動"
+
+msgid "Available"
+msgstr "可用"
+
+msgid "Camera"
+msgstr "相機設備"
+
+msgid "Close this window and start Castrel again."
+msgstr "關閉視窗並重新啟動"
+
+msgid "Continue"
+msgstr "繼續"
+
+msgid "Copyright and license from pictures"
+msgstr "圖片的版權及授權條款"
+
+msgid "Countdown"
+msgstr "倒數計時"
+
+msgid "Create images of tabs "
+msgstr "創建圖像頁籤"
+
+msgid "Dialog"
+msgstr "對話框"
+
+msgid "Do not record mouse cursor"
+msgstr "不錄製鼠標"
+
+msgid "Donate"
+msgstr "捐款支持"
+
+msgid "Exit"
+msgstr "退出"
+
+msgid "Folder"
+msgstr "資料夾"
+
+msgid "Format"
+msgstr "格式"
+
+msgid "Frames"
+msgstr "幀率"
+
+msgid "Free disk space:"
+msgstr "磁碟剩餘容量："
+
+msgid "Fullscreen"
+msgstr "全屏模式"
+
+msgid "Global keyboard shortcuts"
+msgstr "全域快捷鍵"
+
+msgid "Have fun with Castrel"
+msgstr "祝使用Castrel愉快"
+
+msgid "Help"
+msgstr "幫助資訊"
+
+msgid "Hide this window"
+msgstr "隱藏視窗"
+
+msgid "Homepage"
+msgstr "官方網頁"
+
+msgid "Hour"
+msgstr "小時"
+
+msgid "Hours"
+msgstr "小時"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "若顯示已指定卻沒作用，表示已被其他程式佔用"
+
+msgid "Imagepath"
+msgstr "圖片路徑"
+
+msgid "Information"
+msgstr "資訊"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "快捷鍵尚未設定或已重複設定"
+
+msgid "License information"
+msgstr "許可證訊息"
+
+msgid "Limit of free disk space"
+msgstr "磁碟容量上限"
+
+msgid "Log"
+msgstr "日誌"
+
+msgid "Look for updates"
+msgstr "檢查更新"
+
+msgid "Magnification"
+msgstr "縮放"
+
+msgid "Megabyte"
+msgstr "MB"
+
+msgid "Minimized when recording starts"
+msgstr "開始錄製時最小化"
+
+msgid "Minute"
+msgstr "分鐘"
+
+msgid "Minutes"
+msgstr "分鐘"
+
+msgid "No filemanager found."
+msgstr "找不到檔案管理程式"
+
+msgid "Not available"
+msgstr "不可用"
+
+msgid "OFF"
+msgstr "關"
+
+msgid "ON"
+msgstr "開"
+
+msgid "Open folder"
+msgstr "開啟資料夾"
+
+msgid "Pause"
+msgstr "暫停"
+
+msgid "Play"
+msgstr "播放"
+
+msgid "Play last record"
+msgstr "播放最後一個影片"
+
+msgid "Player"
+msgstr "播放器"
+
+msgid "Please install a filemanager."
+msgstr "請安裝檔案管理程式"
+
+msgid "Record Time:"
+msgstr "錄製時間："
+
+msgid "Reset"
+msgstr "重置"
+
+msgid "Reset all settings at the next start"
+msgstr "下次啟動時重置所有設定"
+
+msgid "Screencast"
+msgstr "屏幕廣播"
+
+msgid "Second wait before recording"
+msgstr "開始錄製前倒數秒數"
+
+msgid "Seconds"
+msgstr "秒"
+
+msgid "Seconds wait before recording"
+msgstr "開始錄製前倒數秒數"
+
+msgid "Select one or more devices"
+msgstr "選取一個或多個設備"
+
+msgid "Show in systray"
+msgstr "顯示在系統托盤"
+
+msgid "Snapshot"
+msgstr "截圖"
+
+msgid "Sourcecode"
+msgstr "源代碼"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Start the timer"
+msgstr "開始倒數"
+
+msgid "Starts minimized"
+msgstr "最小化啟動"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Stop recording after"
+msgstr "此時間後停止錄製"
+
+msgid "The free disk space limit is reached."
+msgstr "已到達磁碟容量上限"
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "磁碟容量不足，錄影無法開始"
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "磁碟容量不足，錄影無法開始"
+
+msgid "The setup was successful."
+msgstr "設定成功"
+
+msgid "Translations"
+msgstr "翻譯"
+
+msgid "Video"
+msgstr "影片"
+
+msgid "Video size:"
+msgstr "影片大小："
+
+msgid "Videocodec"
+msgstr "影像編碼"
+
+msgid "Videopath"
+msgstr "影片路徑"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Window"
+msgstr "視窗"

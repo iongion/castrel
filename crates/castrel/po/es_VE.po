@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es_VE\n"
+"X-Language-Name: Spanish  ( Venezuela )\n"
+
+msgid "Area"
+msgstr "Área"
+
+msgid "Assigned shortcut keys."
+msgstr "Atajos de teclado asignadas"
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Audiocodec"
+msgstr "Códec de audio"
+
+msgid "Automatically"
+msgstr "Automáticamente"
+
+msgid "Available"
+msgstr "Disponible"
+
+msgid "Camera"
+msgstr "Camara"
+
+msgid "Close this window and start Castrel again."
+msgstr "Cierre esta ventana y vuelva a iniciar Castrel de nuevo"
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "Copyright and license from pictures"
+msgstr "Copyright y licencia de imagenes "
+
+msgid "Countdown"
+msgstr "Cuenta regresiva"
+
+msgid "Create images of tabs "
+msgstr "Crear imágenes de pestañas "
+
+msgid "Dialog"
+msgstr "Diálogo"
+
+msgid "Do not record mouse cursor"
+msgstr "No grabar el cursor"
+
+msgid "Donate"
+msgstr "Donar"
+
+msgid "Exit"
+msgstr "Salir"
+
+msgid "Folder"
+msgstr "Carpeta"
+
+msgid "Format"
+msgstr "Formato"
+
+msgid "Frames"
+msgstr "Fotogramas"
+
+msgid "Free disk space:"
+msgstr "Espacio libre en el disco:"
+
+msgid "Fullscreen"
+msgstr "Pantalla completa"
+
+msgid "Global keyboard shortcuts"
+msgstr "Atajos de teclado globales"
+
+msgid "Have fun with Castrel"
+msgstr "Diviértete con Castrel"
+
+msgid "Help"
+msgstr "Ayuda"
+
+msgid "Hide this window"
+msgstr "Ocultar esta ventana"
+
+msgid "Homepage"
+msgstr "Página de inicio"
+
+msgid "Hour"
+msgstr "hora"
+
+msgid "Hours"
+msgstr "Horas"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Si esta asignado pero no funciona, es que está siendo utilizado por otro programa."
+
+msgid "Imagepath"
+msgstr "Ruta de la imagen"
+
+msgid "Information"
+msgstr "Información"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Atajo de teclado no asignado o asignado más de una vez"
+
+msgid "License information"
+msgstr "Información de licencia"
+
+msgid "Limit of free disk space"
+msgstr "Límite de espacio libre en disco"
+
+msgid "Log"
+msgstr "Registro"
+
+msgid "Look for updates"
+msgstr "Mirar actualizaciones"
+
+msgid "Magnification"
+msgstr "Aumento"
+
+msgid "Megabyte"
+msgstr "Megabyte"
+
+msgid "Minimized when recording starts"
+msgstr "Minimizar cuando empiece la grabación"
+
+msgid "Minute"
+msgstr "minuto"
+
+msgid "Minutes"
+msgstr "Minutos"
+
+msgid "No filemanager found."
+msgstr "No se encontró  ningún administrador de archivos"
+
+msgid "Not available"
+msgstr "No disponible"
+
+msgid "OFF"
+msgstr "Apagado"
+
+msgid "ON"
+msgstr "Encendido"
+
+msgid "Open folder"
+msgstr "Abrir carpeta"
+
+msgid "Pause"
+msgstr "Pausar"
+
+msgid "Play"
+msgstr "Reproducir"
+
+msgid "Play last record"
+msgstr "Reproducir última grabación"
+
+msgid "Player"
+msgstr "Reproductor"
+
+msgid "Please install a filemanager."
+msgstr "Por favor instale un administrador de archivos"
+
+msgid "Record Time:"
+msgstr "Tiempo de grabación:"
+
+msgid "Reset"
+msgstr "Reiniciar"
+
+msgid "Reset all settings at the next start"
+msgstr "Restablecer todos los ajustes en el siguiente inicio"
+
+msgid "Screencast"
+msgstr "Grabación de pantalla"
+
+msgid "Second wait before recording"
+msgstr "Segundos a esperar antes de grabar"
+
+msgid "Seconds"
+msgstr "Segundos"
+
+msgid "Seconds wait before recording"
+msgstr "Segundos ha esperar antes de grabar"
+
+msgid "Select one or more devices"
+msgstr "seleccione uno o más dispositivos"
+
+msgid "Show in systray"
+msgstr "Mostrar en la bandeja del sistema"
+
+msgid "Snapshot"
+msgstr "Captura de pantalla"
+
+msgid "Sourcecode"
+msgstr "Código fuente"
+
+msgid "Start"
+msgstr "Comenzar"
+
+msgid "Start the timer"
+msgstr "Iniciar el temporizador"
+
+msgid "Starts minimized"
+msgstr "Iniciar minimizado"
+
+msgid "Stop"
+msgstr "Detener"
+
+msgid "Stop recording after"
+msgstr "Detener la grabación después de "
+
+msgid "The free disk space limit is reached."
+msgstr "Se alcanzó el límite de espacio libre en disco"
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "La grabación no se inicia, no hay suficiente espacio libre en el disco"
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "La grabación se detuvo, no hay suficiente espacio libre en el disco"
+
+msgid "The setup was successful."
+msgstr "La configuración fue exitosa"
+
+msgid "Translations"
+msgstr "Traducciones"
+
+msgid "Video"
+msgstr "Vídeo"
+
+msgid "Video size:"
+msgstr "Tamaño de Vídeo"
+
+msgid "Videocodec"
+msgstr "Codec de video"
+
+msgid "Videopath"
+msgstr "Ruta del vídeo"
+
+msgid "Warning"
+msgstr "Advertencia"
+
+msgid "Window"
+msgstr "Ventana"

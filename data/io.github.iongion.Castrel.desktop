@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Castrel
+GenericName=Screencast Recorder
+Comment=Record the screen, a window or an area, with sound
+Exec=castrel
+Icon=io.github.iongion.Castrel
+Terminal=false
+Categories=GTK;GNOME;AudioVideo;Recorder;Video;
+Keywords=screencast;recorder;record;capture;video;screenshot;
+StartupNotify=true
+X-GNOME-UsesNotifications=true

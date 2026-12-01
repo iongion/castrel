@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nds\n"
+"X-Language-Name: Low German\n"
+
+msgid "Area"
+msgstr "Kuntrei"
+
+msgid "Assigned shortcut keys."
+msgstr "Towiesen Handigtasten."
+
+msgid "Audio"
+msgstr "Gedrüüs"
+
+msgid "Audiocodec"
+msgstr "Gedrüüs-Codec"
+
+msgid "Automatically"
+msgstr "Automatisk"
+
+msgid "Available"
+msgstr "Verföögbaar"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Close this window and start Castrel again."
+msgstr "Maak deeses Fenster dicht un start Castrel neei."
+
+msgid "Continue"
+msgstr "Wiedermaken"
+
+msgid "Copyright and license from pictures"
+msgstr "Urheverrecht un Lizenz vun Billers"
+
+msgid "Countdown"
+msgstr "Runnertellen"
+
+msgid "Create images of tabs "
+msgstr "Billers vun Listenwesslers maken"
+
+msgid "Dialog"
+msgstr "Dialoog"
+
+msgid "Do not record mouse cursor"
+msgstr "Muuswieser nich mit upteken"
+
+msgid "Donate"
+msgstr "Spenden"
+
+msgid "Exit"
+msgstr "Ofmaken"
+
+msgid "Folder"
+msgstr "Verteeknis"
+
+msgid "Format"
+msgstr "Formaat"
+
+msgid "Frames"
+msgstr "Enkelbillers"
+
+msgid "Free disk space:"
+msgstr "Frejer Fastplattenspieker:"
+
+msgid "Fullscreen"
+msgstr "Heler Billschirm"
+
+msgid "Global keyboard shortcuts"
+msgstr "Globaale Handigtasten"
+
+msgid "Have fun with Castrel"
+msgstr "Vööl Spaaß mit Castrel"
+
+msgid "Help"
+msgstr "Hülp"
+
+msgid "Hide this window"
+msgstr "Deeses Fenster verbargen"
+
+msgid "Homepage"
+msgstr "Internettsied"
+
+msgid "Hour"
+msgstr "Stunn"
+
+msgid "Hours"
+msgstr "Stünnen"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Wenn dat as towiesen wiest word aver doch nich gaht, word dat vun eenem anner Programm bruukt."
+
+msgid "Imagepath"
+msgstr "Bill-Padd"
+
+msgid "Information"
+msgstr "Informatioon"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Handigtast nich towiesen of mennigmaal towiesen."
+
+msgid "License information"
+msgstr "Lizenz-Informatioon"
+
+msgid "Limit of free disk space"
+msgstr "Grenz vun frejem Fastplattenspieker"
+
+msgid "Log"
+msgstr "Utgaav"
+
+msgid "Look for updates"
+msgstr "Na Vernejens söken"
+
+msgid "Magnification"
+msgstr "Vergrotern"
+
+msgid "Megabyte"
+msgstr "Megabyte"
+
+msgid "Minimized when recording starts"
+msgstr "Lütt maakt, wenn Upteken begünnt"
+
+msgid "Minute"
+msgstr "Menüüt"
+
+msgid "Minutes"
+msgstr "Menüten"
+
+msgid "No filemanager found."
+msgstr "Keen Dateiuppasser funnen."
+
+msgid "Not available"
+msgstr "Nich verföögbaar"
+
+msgid "OFF"
+msgstr "UT"
+
+msgid "ON"
+msgstr "AN"
+
+msgid "Open folder"
+msgstr "Verteeknis opmaken"
+
+msgid "Pause"
+msgstr "Anhollen"
+
+msgid "Play"
+msgstr "Spölen"
+
+msgid "Play last record"
+msgstr "Lestes Upteken spölen"
+
+msgid "Player"
+msgstr "Speler"
+
+msgid "Please install a filemanager."
+msgstr "Bidde installeer eenen Dateiuppasser."
+
+msgid "Record Time:"
+msgstr "Uptekens-Tied:"
+
+msgid "Reset"
+msgstr "Torüggsetten"
+
+msgid "Reset all settings at the next start"
+msgstr "All Instellens bi de anner Start torüggsetten"
+
+msgid "Screencast"
+msgstr "Billschirm-Upteken"
+
+msgid "Second wait before recording"
+msgstr "Wachttied in Sekünnen vör’m Upteknen"
+
+msgid "Seconds"
+msgstr "Sekünnen"
+
+msgid "Seconds wait before recording"
+msgstr "Wachttied in Sekünnen vör’m Upteknen"
+
+msgid "Select one or more devices"
+msgstr "Köör een of mehr Gereedskuppen ut"
+
+msgid "Show in systray"
+msgstr "Im Systeemrebeet wiesen"
+
+msgid "Snapshot"
+msgstr "Snappschööt"
+
+msgid "Sourcecode"
+msgstr "Quelltext"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Start the timer"
+msgstr "De Tiedgever starten"
+
+msgid "Starts minimized"
+msgstr "Start lütt"
+
+msgid "Stop"
+msgstr "Stopp"
+
+msgid "Stop recording after"
+msgstr "Upteken stoppen na"
+
+msgid "The free disk space limit is reached."
+msgstr "Is an de Grenz för de frejen Fastplattenspieker."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Dat Upteken hett nich begunnen, denn de Fastplatt hett nich genoog Spieker freei."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Dat Upteken is stoppt worden, denn de Fastplatt hett nich genoog Spieker freei."
+
+msgid "The setup was successful."
+msgstr "Dat Inrichten is all henkregen worden."
+
+msgid "Translations"
+msgstr "Översettens"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video size:"
+msgstr "Video-Grött:"
+
+msgid "Videocodec"
+msgstr "Video-Codec"
+
+msgid "Videopath"
+msgstr "Video-Padd"
+
+msgid "Warning"
+msgstr "Wahrschau"
+
+msgid "Window"
+msgstr "Fenster"

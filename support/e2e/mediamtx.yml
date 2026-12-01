@@ -1,0 +1,39 @@
+# MediaMTX for Castrel's end-to-end broadcast tests (compose.yml). RTMP and SRT in, every stream recorded,
+# the API for checks; nothing else listens. `moq: no` keeps it from generating a TLS key pair.
+logLevel: info
+api: yes
+apiAddress: :9997
+metrics: no
+pprof: no
+playback: no
+rtsp: no
+hls: no
+webrtc: no
+moq: no
+rtmp: yes
+rtmpAddress: :1935
+srt: yes
+srtAddress: :8890
+
+# Anyone may publish, read and ask the API: the ports are bound to loopback on the host.
+authInternalUsers:
+  - user: any
+    pass:
+    ips: []
+    permissions:
+      - action: publish
+      - action: read
+      - action: api
+
+pathDefaults:
+  record: yes
+  recordPath: /recordings/%path/%Y-%m-%d_%H-%M-%S-%f
+  recordFormat: fmp4
+  recordSegmentDuration: 1h
+
+paths:
+  # SRT with a passphrase, as a service would ask: streamid publish:live/castrel-srt.
+  live/castrel-srt:
+    srtPublishPassphrase: castrel-e2e-passphrase
+  # RTMP: server rtmp://127.0.0.1:19355/live, stream key castrel-rtmp.
+  all_others:

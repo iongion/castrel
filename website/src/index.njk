@@ -1,0 +1,77 @@
+---
+layout: layouts/base.njk
+---
+<section class="hero wrap">
+  <img class="hero-icon" src="/icon.svg" alt="Castrel's icon: a friendly ghost rising out of a screen, with a record button" width="128" height="128">
+  <h1>{{ site.name }}</h1>
+  <p class="tagline">{{ site.tagline }}</p>
+  <p class="sub">A screencast recorder for GNOME on Wayland, made with GTK&nbsp;4 and libadwaita. Free software under the GNU GPL.</p>
+  <div class="actions">
+    <a class="pill suggested" href="#download" id="hero-download">Download</a>
+    <a class="pill" href="/help/">User Guide</a>
+  </div>
+  <p class="note">Version {{ site.version }} · <a href="/install/">Install guide</a> · <a href="/build/">Build from source</a></p>
+</section>
+
+<div class="wrap">
+  {% shot "screencast", "The Screencast page: what to record, the sound devices, Start Recording" %}
+</div>
+
+<section class="section wrap" id="download">
+  <h2 class="section-title">Download {{ site.name }}</h2>
+  <p class="section-lead">Version {{ site.version }} for 64-bit PCs ({{ downloads.arch }}) and ARM64 (aarch64), free software under the GNU GPL. Castrel needs GNOME 50 or newer.</p>
+  <div class="downloads">
+    {% for pkg in downloads.packages %}
+    <div class="download-card{% if pkg.id == downloads.fallback %} current{% endif %}" data-package="{{ pkg.id }}">
+      <div class="download-logos">{% for logo in pkg.logos %}<span class="download-logo" style="--logo:url('{{ site.pathPrefix }}img/distros/{{ logo }}.svg')" aria-hidden="true"></span>{% endfor %}</div>
+      <h3>{{ pkg.title }}</h3>
+      <p class="download-meta">{{ pkg.meta }}</p>
+      <p class="download-file">{{ pkg.file }}</p>
+      <a class="pill suggested download-get" href="{{ pkg.url }}" data-format="{{ pkg.format }}">{% icon "folder-download" %}Download</a>
+      <p class="download-links"><a href="{{ pkg.guide }}">Install guide</a><span aria-hidden="true">·</span><a href="{{ downloads.checksums }}">SHA-256</a><span aria-hidden="true">·</span><a href="{{ pkg.armUrl }}">ARM64</a></p>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="download-verify">Check a download against the release's checksums, in the folder holding both:<br><code>sha256sum -c --ignore-missing SHA256SUMS</code></p>
+</section>
+<script src="/assets/js/download.js?v={{ site.version }}" defer></script>
+
+<section class="section wrap">
+  <h2 class="section-title">Everything a screen recording needs</h2>
+  <p class="section-lead">Each sidebar page holds its own settings as plain rows, and every choice is remembered for the next start.</p>
+  <div class="cards">
+    <a class="card" href="/features/#sources">{% icon "castrel-area" %}<h3>Screen, window or area</h3><p>Share a monitor through the system dialog, click the window to record, or draw an area that stays above every window and moves between monitors.</p></a>
+    <a class="card" href="/features/#sound">{% icon "audio-input-microphone" %}<h3>Sound from every device</h3><p>Every PipeWire microphone and output is a row with a switch and a level meter. Mix them, or keep one track per device.</p></a>
+    <a class="card" href="/features/#video">{% icon "applications-engineering" %}<h3>Hardware encoders first</h3><p>NVENC, VA-API, Quick Sync, Vulkan Video and V4L2 are tried before x264 and OpenH264, and only encoders that pass a test encode are offered.</p></a>
+    <a class="card" href="/features/#capture">{% icon "media-playback-pause" %}<h3>Countdown and pause</h3><p>A countdown bubble above every window, an extra delay before the first frame, pause and resume, and Stop even while paused.</p></a>
+    <a class="card" href="/features/#camera">{% icon "camera-web" %}<h3>A camera window</h3><p>Your camera in a frameless window that the recording picks up: rectangle, circle or ellipse, mirrored, sized and zoomed.</p></a>
+    <a class="card" href="/features/#screenshots">{% icon "camera-photo" %}<h3>Screenshots</h3><p>The Screen, a Window or an Area, after a delay, with or without Castrel in the picture, in the image format you pick.</p></a>
+    <a class="card" href="/features/#feedback">{% icon "preferences-system-notifications" %}<h3>Toasts and a status icon</h3><p>A toast when a file is saved, a notification while the window is hidden, and a status icon with the recording controls.</p></a>
+    <a class="card" href="/help/shortcuts/">{% icon "input-keyboard" %}<h3>Keyboard shortcuts</h3><p>From any app: <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> starts and stops, <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd> pauses, <kbd>Super</kbd>+<kbd>Print</kbd> takes a screenshot. In Castrel: <kbd>Ctrl</kbd>+<kbd>R</kbd>, <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Esc</kbd> cancels the countdown.</p></a>
+    <a class="card" href="/features/#log">{% icon "text-x-generic" %}<h3>A live log</h3><p>One log file per run, shown as it grows, with the encoder test results. Copy it into a bug report in one click.</p></a>
+  </div>
+</section>
+
+<section class="section wrap">
+  <h2 class="section-title">An area that floats above everything</h2>
+  <p class="section-lead">Drag the frame or its handles, then press Record on its toolbar. While recording, a red frame outside the recorded area shows the time.</p>
+  <div class="cards">
+    <figure class="shot plain"><img src="/img/area-idle-dark.png" alt="The area frame with its handles, its size and the Record, Reset and Close toolbar" loading="lazy"><figcaption>Choosing the area</figcaption></figure>
+    <figure class="shot plain"><img src="/img/area-record-dark.png" alt="A red frame around the area, with Recording and the elapsed time under it" loading="lazy"><figcaption>Recording</figcaption></figure>
+    <figure class="shot plain"><img src="/img/area-countdown-dark.png" alt="The countdown bubble with the seconds left and a Cancel button" loading="lazy"><figcaption>The countdown</figcaption></figure>
+  </div>
+</section>
+
+<section class="section wrap">
+  <h2 class="section-title">Made for GNOME</h2>
+  <p class="section-lead">Castrel follows the GNOME Human Interface Guidelines, your accent colour and your light or dark style.</p>
+  <div class="prose" style="margin: 0 auto;">
+    {% boxed %}
+    {% row "GNOME 50 or newer", "libadwaita 1.9 and GTK 4", "Required" %}
+    {% row "A Wayland session with PipeWire", "Screens, windows and sound come through PipeWire", "Required" %}
+    {% row "GStreamer with the PipeWire and GTK 4 plugins", "pipewiresrc records, gtk4paintablesink shows the camera", "Required" %}
+    {% row "XWayland", "Keeps the area, the countdown and the window pick card above every window", "Recommended" %}
+    {% endboxed %}
+    <div class="actions"><a class="pill suggested" href="/install/">See the install guide</a><a class="pill" href="/faq/">FAQ</a></div>
+  </div>
+</section>

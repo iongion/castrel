@@ -1,0 +1,34 @@
+//! Castrel: a screencast recorder for GNOME on Wayland, in Rust with GTK 4 and libadwaita.
+
+pub mod about;
+pub mod app;
+pub mod area_window;
+pub mod audio;
+pub mod bindings;
+pub mod broadcast;
+pub mod broadcaster;
+pub mod camera;
+pub mod controller;
+pub mod countdown;
+pub mod cursor;
+pub mod feed;
+pub mod feedback;
+pub mod global_shortcuts;
+pub mod i18n;
+pub mod icons;
+pub mod keyring;
+pub mod log;
+pub mod mutter;
+pub mod notify;
+pub mod pages;
+pub mod pick_card;
+mod pipeline_run;
+pub mod portal;
+pub mod probe;
+pub mod recorder;
+pub mod settings;
+pub mod tab_images;
+pub mod tray;
+pub mod widgets;
+pub mod window;
+pub mod xwayland;

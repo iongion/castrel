@@ -1,0 +1,15 @@
+[workspace]
+resolver = "3"
+members = ["crates/castrel-core", "crates/castrel"]
+
+[workspace.package]
+version = "1.0.1"
+edition = "2024"
+rust-version = "1.92"
+license = "GPL-2.0-only"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }

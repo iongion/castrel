@@ -1,0 +1,28 @@
+# End-to-end broadcast tests (Docker or Podman): a local MediaMTX receives Castrel's RTMP and SRT streams and records them, so a run can
+# be checked from the receiving side. Driven by the Makefile (`make e2e-up`, `make test-integration`, `make
+# e2e-dynamic`); ports are off the defaults and bound to loopback, so nothing else on the machine collides with them.
+name: castrel-e2e
+
+services:
+  mediamtx:
+    image: docker.io/bluenviron/mediamtx:1.20.0-ffmpeg
+    # The recordings belong to the user running the tests (the Makefile passes the ids).
+    user: "${E2E_UID:-1000}:${E2E_GID:-1000}"
+    ports:
+      - "127.0.0.1:19355:1935" # RTMP
+      - "127.0.0.1:19890:8890/udp" # SRT
+      - "127.0.0.1:19997:9997" # API
+    volumes:
+      - ./support/e2e/mediamtx.yml:/mediamtx.yml:ro
+      - ./temp/e2e/recordings:/recordings
+
+  # Shapes the link into MediaMTX (`make e2e-throttle RATE=2mbit`): tc in MediaMTX's network namespace, policing what
+  # arrives, so TCP (RTMP) backs off and SRT loses packets as on a slow uplink.
+  shaper:
+    build:
+      context: ./support/e2e
+      dockerfile: shaper.Containerfile
+    network_mode: service:mediamtx
+    cap_add: [NET_ADMIN]
+    entrypoint: ["tc"]
+    profiles: [tools]

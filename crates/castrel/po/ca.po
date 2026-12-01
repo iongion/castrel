@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ca\n"
+"X-Language-Name: Catalan\n"
+
+msgid "Area"
+msgstr "Àrea"
+
+msgid "Assigned shortcut keys."
+msgstr "Tecles assignades com a drecera."
+
+msgid "Audio"
+msgstr "Àudio"
+
+msgid "Audiocodec"
+msgstr "Còdec de l'àudio"
+
+msgid "Automatically"
+msgstr "Automàticament"
+
+msgid "Available"
+msgstr "Disponible"
+
+msgid "Camera"
+msgstr "Càmera"
+
+msgid "Close this window and start Castrel again."
+msgstr "Tanca aquesta finestra i torna a iniciar el Castrel."
+
+msgid "Continue"
+msgstr "Continua"
+
+msgid "Copyright and license from pictures"
+msgstr "Drets d'autor i llicència de les imatges"
+
+msgid "Countdown"
+msgstr "Compte enrere"
+
+msgid "Create images of tabs "
+msgstr "Crea imatges de les pestanyes"
+
+msgid "Dialog"
+msgstr "Diàleg"
+
+msgid "Do not record mouse cursor"
+msgstr "No enregistris el cursor del ratolí"
+
+msgid "Donate"
+msgstr "Feu una donació"
+
+msgid "Exit"
+msgstr "Surt"
+
+msgid "Folder"
+msgstr "Carpeta"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Frames"
+msgstr "Fotogrames"
+
+msgid "Free disk space:"
+msgstr "Espai lliure al disc:"
+
+msgid "Fullscreen"
+msgstr "Pantalla completa"
+
+msgid "Global keyboard shortcuts"
+msgstr "Dreceres de teclat globals"
+
+msgid "Have fun with Castrel"
+msgstr "Divertiu-vos amb el Castrel"
+
+msgid "Help"
+msgstr "Ajuda"
+
+msgid "Hide this window"
+msgstr "Oculta aquesta finestra"
+
+msgid "Homepage"
+msgstr "Lloc web"
+
+msgid "Hour"
+msgstr "Hora"
+
+msgid "Hours"
+msgstr "Hores"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Si es mostra com assignada, però no funciona, es deu a que és emprada per un altre programa."
+
+msgid "Imagepath"
+msgstr "Camí de la imatge"
+
+msgid "Information"
+msgstr "Informació"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Drecera de teclat sense assignar o assignada més d'una vegada."
+
+msgid "License information"
+msgstr "Informació de la llicència"
+
+msgid "Limit of free disk space"
+msgstr "Límit d'espai lliure al disc"
+
+msgid "Log"
+msgstr "Registre"
+
+msgid "Look for updates"
+msgstr "Comprova si hi ha actualitzacions"
+
+msgid "Magnification"
+msgstr "Ampliació"
+
+msgid "Megabyte"
+msgstr "Megabyte"
+
+msgid "Minimized when recording starts"
+msgstr "Minimitza en iniciar l'enregistrament"
+
+msgid "Minute"
+msgstr "Minut"
+
+msgid "Minutes"
+msgstr "Minuts"
+
+msgid "No filemanager found."
+msgstr "No s’ha trobat cap gestor de fitxers."
+
+msgid "Not available"
+msgstr "No disponible"
+
+msgid "OFF"
+msgstr "INACTIU"
+
+msgid "ON"
+msgstr "ACTIU"
+
+msgid "Open folder"
+msgstr "Obre una carpeta"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Play"
+msgstr "Reprodueix"
+
+msgid "Play last record"
+msgstr "Reprodueix el darrer enregistrament"
+
+msgid "Player"
+msgstr "Reproductor"
+
+msgid "Please install a filemanager."
+msgstr "Instal·leu un gestor de fitxers."
+
+msgid "Record Time:"
+msgstr "Temps enregistrat:"
+
+msgid "Reset"
+msgstr "Reinicia"
+
+msgid "Reset all settings at the next start"
+msgstr "Restableix tots els ajustaments en el proper inici"
+
+msgid "Screencast"
+msgstr "Emissió de la pantalla"
+
+msgid "Second wait before recording"
+msgstr "Segona espera abans d'enregistrar"
+
+msgid "Seconds"
+msgstr "Segons"
+
+msgid "Seconds wait before recording"
+msgstr "Segons d'espera abans de l'enregistrament"
+
+msgid "Select one or more devices"
+msgstr "Seleccioneu un o més dispositius"
+
+msgid "Show in systray"
+msgstr "Mostra a la safata del sistema"
+
+msgid "Snapshot"
+msgstr "Instantània"
+
+msgid "Sourcecode"
+msgstr "Codi font"
+
+msgid "Start"
+msgstr "Inicia"
+
+msgid "Start the timer"
+msgstr "Inicia el temporitzador"
+
+msgid "Starts minimized"
+msgstr "Inicia minimitzat"
+
+msgid "Stop"
+msgstr "Atura"
+
+msgid "Stop recording after"
+msgstr "Atura l'enregistrament després de"
+
+msgid "The free disk space limit is reached."
+msgstr "S’ha abastat el límit d’espai lliure al disc."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "L'enregistrament no s'ha iniciat, no hi ha prou espai lliure al disc."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "L'enregistrament s'ha aturat, no hi ha prou espai lliure al disc."
+
+msgid "The setup was successful."
+msgstr "La configuració ha estat correcta."
+
+msgid "Translations"
+msgstr "Traduccions"
+
+msgid "Video"
+msgstr "Vídeo"
+
+msgid "Video size:"
+msgstr "Mida del vídeo:"
+
+msgid "Videocodec"
+msgstr "Còdec del vídeo"
+
+msgid "Videopath"
+msgstr "Camí del vídeo"
+
+msgid "Warning"
+msgstr "Avís"
+
+msgid "Window"
+msgstr "Finestra"

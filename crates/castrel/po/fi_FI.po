@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fi_FI\n"
+"X-Language-Name: Finnish  ( Finland )\n"
+
+msgid "Area"
+msgstr "Alue"
+
+msgid "Assigned shortcut keys."
+msgstr "Määritetyt pikanäppäimet."
+
+msgid "Audio"
+msgstr "Ääni"
+
+msgid "Audiocodec"
+msgstr "Audiokoodekki"
+
+msgid "Automatically"
+msgstr "Automaattisesti"
+
+msgid "Available"
+msgstr "Käytettävissä"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Close this window and start Castrel again."
+msgstr "Sulje ikkuna ja käynnistä Castrel uudelleen."
+
+msgid "Continue"
+msgstr "Jatka"
+
+msgid "Copyright and license from pictures"
+msgstr "Tekijänoikeudet ja lisenssit kuvista"
+
+msgid "Countdown"
+msgstr "Lähtölaskenta"
+
+msgid "Create images of tabs "
+msgstr "Luo kuvat välilehdistä"
+
+msgid "Dialog"
+msgstr "Valintaikkuna"
+
+msgid "Do not record mouse cursor"
+msgstr "Älä tallenna hiiren osoitinta"
+
+msgid "Donate"
+msgstr "Lahjoita"
+
+msgid "Exit"
+msgstr "Poistu"
+
+msgid "Folder"
+msgstr "Kansio"
+
+msgid "Format"
+msgstr "Tallennusmuoto"
+
+msgid "Frames"
+msgstr "Ruutuja"
+
+msgid "Free disk space:"
+msgstr "Vapaa levytila:"
+
+msgid "Fullscreen"
+msgstr "Koko näyttö"
+
+msgid "Global keyboard shortcuts"
+msgstr "Yleiset pikanäppäimet"
+
+msgid "Have fun with Castrel"
+msgstr "Pidä hauskaa Castrel:n parissa"
+
+msgid "Help"
+msgstr "Ohje"
+
+msgid "Hide this window"
+msgstr "Piilota tämä ikkuna"
+
+msgid "Homepage"
+msgstr "Kotisivu"
+
+msgid "Hour"
+msgstr "Tunti"
+
+msgid "Hours"
+msgstr "Tuntia"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Jos näyttää määritystä, mutta ei toimi, se on toisen ohjelman käytössä."
+
+msgid "Imagepath"
+msgstr "Kuvan polku"
+
+msgid "Information"
+msgstr "Tietoja"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Pikanäppäintä ei ole määritetty tai määritetty useammin kuin kerran."
+
+msgid "License information"
+msgstr "Lisenssitiedot"
+
+msgid "Limit of free disk space"
+msgstr "Vapaan levytilan raja"
+
+msgid "Log"
+msgstr "Loki"
+
+msgid "Look for updates"
+msgstr "Tarkista päivitykset"
+
+msgid "Magnification"
+msgstr "Suurennus"
+
+msgid "Megabyte"
+msgstr "Megatavu"
+
+msgid "Minimized when recording starts"
+msgstr "Pienennä kun tallennus alkaa"
+
+msgid "Minute"
+msgstr "Minuutti"
+
+msgid "Minutes"
+msgstr "Minuuttia"
+
+msgid "No filemanager found."
+msgstr "Tiedostonhallintaa ei löytynyt."
+
+msgid "Not available"
+msgstr "Ei käytettävissä"
+
+msgid "OFF"
+msgstr "POIS"
+
+msgid "ON"
+msgstr "ON"
+
+msgid "Open folder"
+msgstr "Avaa kansio"
+
+msgid "Pause"
+msgstr "Tauko"
+
+msgid "Play"
+msgstr "Toista"
+
+msgid "Play last record"
+msgstr "Toista viimeisin tallennus"
+
+msgid "Player"
+msgstr "Toistin"
+
+msgid "Please install a filemanager."
+msgstr "Asenna tiedostonhallinta. "
+
+msgid "Record Time:"
+msgstr "Tallennusaika:"
+
+msgid "Reset"
+msgstr "Nollaa"
+
+msgid "Reset all settings at the next start"
+msgstr "Nollaa kaikki asetukset seuraavalla käynnistyksellä"
+
+msgid "Screencast"
+msgstr "Näytön tallennin"
+
+msgid "Second wait before recording"
+msgstr "Sekuntia odotusta ennen tallennusta"
+
+msgid "Seconds"
+msgstr "Sekuntia"
+
+msgid "Seconds wait before recording"
+msgstr "Odotusaika ennen tallennusta"
+
+msgid "Select one or more devices"
+msgstr "Valitse yksi tai useampi laite"
+
+msgid "Show in systray"
+msgstr "Näytä ilmoitusalueella"
+
+msgid "Snapshot"
+msgstr "Valokuva"
+
+msgid "Sourcecode"
+msgstr "Lähdekoodi"
+
+msgid "Start"
+msgstr "Aloita"
+
+msgid "Start the timer"
+msgstr "Käynnistä ajastin"
+
+msgid "Starts minimized"
+msgstr "Käynnistä pienennettynä"
+
+msgid "Stop"
+msgstr "Lopeta"
+
+msgid "Stop recording after"
+msgstr "Pysäytä tallennus tämän jälkeen"
+
+msgid "The free disk space limit is reached."
+msgstr "Vapaan levytilan raja on saavutettu."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Tallennusta ei käynnistetä, ei ole riittävästi vapaata levytilaa."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Tallennus pysäytettiin, ei tarpeeksi vapaata levytilaa."
+
+msgid "The setup was successful."
+msgstr "Asennus onnistui."
+
+msgid "Translations"
+msgstr "Käännökset"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video size:"
+msgstr "Videon koko:"
+
+msgid "Videocodec"
+msgstr "Videokoodekki"
+
+msgid "Videopath"
+msgstr "Videon polku"
+
+msgid "Warning"
+msgstr "Varoitus"
+
+msgid "Window"
+msgstr "Ikkuna"

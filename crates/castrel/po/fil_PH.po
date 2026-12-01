@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fil_PH\n"
+"X-Language-Name: Filipino  ( Philippines )\n"
+
+msgid "Area"
+msgstr "Lawak"
+
+msgid "Assigned shortcut keys."
+msgstr "Magtalaga ng shortcut na pindutan"
+
+msgid "Audio"
+msgstr "Tunog"
+
+msgid "Audiocodec"
+msgstr "Audio codec"
+
+msgid "Automatically"
+msgstr "Kusa"
+
+msgid "Available"
+msgstr "Handa"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Close this window and start Castrel again."
+msgstr "Isarado ang bintana at muling buksan ang Castrel."
+
+msgid "Continue"
+msgstr "Ipagpatuloy"
+
+msgid "Copyright and license from pictures"
+msgstr "Karapatang-ari at lisensyang galing sa mga larawan"
+
+msgid "Countdown"
+msgstr "Paatras na bilang"
+
+msgid "Create images of tabs "
+msgstr "Lumikha ng mga larawan ng mga tab"
+
+msgid "Dialog"
+msgstr "Dayalogo"
+
+msgid "Do not record mouse cursor"
+msgstr "Huwag itala ang turok ng mouse"
+
+msgid "Donate"
+msgstr "Magkaloob ng donasyon"
+
+msgid "Exit"
+msgstr "Umalis"
+
+msgid "Folder"
+msgstr "Lalagyan"
+
+msgid "Format"
+msgstr "Anyo"
+
+msgid "Frames"
+msgstr "Mga kuwadro"
+
+msgid "Free disk space:"
+msgstr "Bakanteng espasyo ng disko:"
+
+msgid "Fullscreen"
+msgstr "Buong tabing"
+
+msgid "Global keyboard shortcuts"
+msgstr "Pangkalahatang mga shortcut ng keyboard"
+
+msgid "Have fun with Castrel"
+msgstr "Magalak sa Castrel"
+
+msgid "Help"
+msgstr "Tulong"
+
+msgid "Hide this window"
+msgstr "Itago ang kuwadro"
+
+msgid "Homepage"
+msgstr "Homepage"
+
+msgid "Hour"
+msgstr "Oras"
+
+msgid "Hours"
+msgstr "Mga oras"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Kung ipinakita ng naitalaga na subalit hindi gumana, ito ay ginagamit ng ibang aplikasyon."
+
+msgid "Imagepath"
+msgstr "Lalagyang-pang-dokumento ng imahe"
+
+msgid "Information"
+msgstr "Impormasyon"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Ang shortcut ng keyboard ay hindi pa naitalaga or naitalaga ng higit sa isa."
+
+msgid "License information"
+msgstr "Impormasyong pang-lisensya"
+
+msgid "Limit of free disk space"
+msgstr "Bakanteng espasyo ng disko."
+
+msgid "Log"
+msgstr "Mga tala"
+
+msgid "Look for updates"
+msgstr "Maghanap ng pagbagong pang aplikasyon"
+
+msgid "Magnification"
+msgstr "Pagpapalaki"
+
+msgid "Megabyte"
+msgstr "Megabyte"
+
+msgid "Minimized when recording starts"
+msgstr "Paliitin kapag nagsimula ang pagtatala"
+
+msgid "Minute"
+msgstr "Minuto"
+
+msgid "Minutes"
+msgstr "Mga minuto"
+
+msgid "No filemanager found."
+msgstr "Ang aplikasyon na tagapamahala ng dokumento ay hindi natagpuan."
+
+msgid "Not available"
+msgstr "Hindi handa"
+
+msgid "OFF"
+msgstr "Isara"
+
+msgid "ON"
+msgstr "Buksan"
+
+msgid "Open folder"
+msgstr "Buksan ang lalagyan"
+
+msgid "Pause"
+msgstr "Ihinto"
+
+msgid "Play"
+msgstr "Simulan"
+
+msgid "Play last record"
+msgstr "Simulan ang huling naitala"
+
+msgid "Player"
+msgstr "Player"
+
+msgid "Please install a filemanager."
+msgstr "Iluklok ang aplikasyon na tagapamahala ng mga dokumento."
+
+msgid "Record Time:"
+msgstr "Oras ng pagtatala:"
+
+msgid "Reset"
+msgstr "Ibalik sa orihinal"
+
+msgid "Reset all settings at the next start"
+msgstr "Ibalik sa orihinal na kalagayan sa susunod na pagsisimula"
+
+msgid "Screencast"
+msgstr "Screencast"
+
+msgid "Second wait before recording"
+msgstr "Segundong hihintayin bago ang pagtatala"
+
+msgid "Seconds"
+msgstr "Mga segundo"
+
+msgid "Seconds wait before recording"
+msgstr "Bilang ng segundong hihintayin bago ang pagtatala"
+
+msgid "Select one or more devices"
+msgstr "Pumili ng isa o higit pang aparato"
+
+msgid "Show in systray"
+msgstr "Ipakita sa systray"
+
+msgid "Snapshot"
+msgstr "Mabilis ng kuha"
+
+msgid "Sourcecode"
+msgstr "Source code"
+
+msgid "Start"
+msgstr "Simulan"
+
+msgid "Start the timer"
+msgstr "Simulan ang pagbilang ng oras"
+
+msgid "Starts minimized"
+msgstr "Mag-umpisa ng maliit"
+
+msgid "Stop"
+msgstr "Itigil"
+
+msgid "Stop recording after"
+msgstr "Ihinto ang pagtatala pagkatapos"
+
+msgid "The free disk space limit is reached."
+msgstr "Puno na ang disko, hindi na sapat ang espasyo."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Ang pagtatala ay hindi nasimulan, hindi sapat ang espasyo ng disko."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Ang pagtatala ay ihininto, hindi na sapat ang bakanteng espasyo ng disko."
+
+msgid "The setup was successful."
+msgstr "Matagumpay ang paghahanda."
+
+msgid "Translations"
+msgstr "Pagsasaling wika"
+
+msgid "Video"
+msgstr "Bidyo"
+
+msgid "Video size:"
+msgstr "Laki ng bidyo:"
+
+msgid "Videocodec"
+msgstr "Videocodec"
+
+msgid "Videopath"
+msgstr "Landas-pang-dokumento ng bidyo"
+
+msgid "Warning"
+msgstr "Paalala"
+
+msgid "Window"
+msgstr "Kuwadro"

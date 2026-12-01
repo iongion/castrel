@@ -1,0 +1,25 @@
+---
+title: User Guide
+heading: Castrel User Guide
+lead: One page for each page of Castrel's sidebar, plus the keyboard shortcuts. The help button in the app opens the matching section here.
+permalink: /help/
+---
+<h2>The main window</h2>
+<p>The sidebar on the left lists Castrel's pages; the page you pick fills the right side. The sidebar's header has
+<strong>Take Screenshot</strong> (the camera button) and the main menu, with <strong>Keyboard Shortcuts</strong> and
+<strong>About Castrel</strong>. When the window is narrow, the sidebar and the page take turns.</p>
+
+<div class="cards">
+  {%- for item in collections.help %}
+  <a class="card" href="{{ item.url }}">{% icon item.data.icon %}<h3>{{ item.data.title }}</h3><p>{{ item.data.summary }}</p></a>
+  {%- endfor %}
+</div>
+
+<h2>Where Castrel keeps things</h2>
+{% boxed %}
+{% row "Settings", "<code>~/.config/castrel/castrel.ini</code>, written when Castrel closes." %}
+{% row "Log files", "<code>~/.config/castrel/log/</code>, one file per run." %}
+{% row "Recordings", "Your Videos folder, unless you pick another Recordings Folder." %}
+{% row "Screenshots", "Pictures/Screenshots, or Pictures when there is no such folder." %}
+{% endboxed %}
+<p>The Flatpak keeps settings and logs under <code>~/.var/app/io.github.iongion.Castrel/config/castrel/</code>.</p>

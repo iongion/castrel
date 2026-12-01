@@ -1,0 +1,16 @@
+/target
+/temp
+/.claude/settings.local.json
+/.claude/worktrees/
+/website/node_modules
+/website/dist
+/build-flatpak
+/_build
+/dist
+/.flatpak-builder
+
+# Generated TLS keys and certificates (MediaMTX test server writes auto.key / auto.crt to its working directory)
+*.key
+*.crt
+*.pem
+__pycache__/

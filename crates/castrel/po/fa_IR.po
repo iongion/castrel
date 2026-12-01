@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fa_IR\n"
+"X-Language-Name: Persian  ( Iran )\n"
+
+msgid "Area"
+msgstr "محیط"
+
+msgid "Assigned shortcut keys."
+msgstr "کلیدهای میانبر تعریف شده "
+
+msgid "Audio"
+msgstr "صدا"
+
+msgid "Audiocodec"
+msgstr "کدک صدا"
+
+msgid "Automatically"
+msgstr "خودکار"
+
+msgid "Available"
+msgstr "دردسترس است"
+
+msgid "Camera"
+msgstr "دوربین"
+
+msgid "Close this window and start Castrel again."
+msgstr "بستن پنجره و شروع دوباره برنامه"
+
+msgid "Continue"
+msgstr "ادامه"
+
+msgid "Copyright and license from pictures"
+msgstr "کپی رایت و مجوز برای عکس ها"
+
+msgid "Countdown"
+msgstr "شمارنده"
+
+msgid "Create images of tabs "
+msgstr "ایجاد تصاویر برای هر تب"
+
+msgid "Dialog"
+msgstr "گفتگو"
+
+msgid "Do not record mouse cursor"
+msgstr "نشانگر موس را ضبط نکن"
+
+msgid "Donate"
+msgstr "حمایت"
+
+msgid "Exit"
+msgstr "خروج"
+
+msgid "Folder"
+msgstr "پوشه"
+
+msgid "Format"
+msgstr "فرمت"
+
+msgid "Frames"
+msgstr "فریم‌ها"
+
+msgid "Free disk space:"
+msgstr "فضای آزاد حافظه:"
+
+msgid "Fullscreen"
+msgstr "تمام صفحه"
+
+msgid "Global keyboard shortcuts"
+msgstr "میانبرهای فراگیر صفحه کلید"
+
+msgid "Have fun with Castrel"
+msgstr "از وکواسکرین لذت ببرید"
+
+msgid "Help"
+msgstr "راهنما"
+
+msgid "Hide this window"
+msgstr "مخفی سازی پنجره"
+
+msgid "Homepage"
+msgstr "صفحه اصلی"
+
+msgid "Hour"
+msgstr "ساعت"
+
+msgid "Hours"
+msgstr "ساعت"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "اگر تعریف شده نشان داده شده اما کار نمیکند،توسط برنامه دیگری استفاده شده"
+
+msgid "Imagepath"
+msgstr "مسیر تصویر"
+
+msgid "Information"
+msgstr "اطلاعات"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "میانبر صفحه کلید تعریف نشده یا بیش از یکبار تعریف شده"
+
+msgid "License information"
+msgstr "اطلاعات لایسنس"
+
+msgid "Limit of free disk space"
+msgstr "محدودیت فضای خالی حافظه"
+
+msgid "Log"
+msgstr "لاگ"
+
+msgid "Look for updates"
+msgstr "بررسی برای بروزرسانی"
+
+msgid "Magnification"
+msgstr "بزرگنمایی"
+
+msgid "Megabyte"
+msgstr "مگابایت"
+
+msgid "Minimized when recording starts"
+msgstr "کوچک سازی هنگام شروع ضبط"
+
+msgid "Minute"
+msgstr "دقیقه"
+
+msgid "Minutes"
+msgstr "دقیقه"
+
+msgid "No filemanager found."
+msgstr "برنامه مدیریت فایل پیدا نشد."
+
+msgid "Not available"
+msgstr "دردسترس نیست"
+
+msgid "OFF"
+msgstr "خاموش"
+
+msgid "ON"
+msgstr "روشن"
+
+msgid "Open folder"
+msgstr "باز کرده پوشه"
+
+msgid "Pause"
+msgstr "وقفه"
+
+msgid "Play"
+msgstr "پخش"
+
+msgid "Play last record"
+msgstr "پخش آخرین ویدیو ضبط شده"
+
+msgid "Player"
+msgstr "پخش کننده"
+
+msgid "Please install a filemanager."
+msgstr "لطفا برنامه یک برنامه مدیریت فایل نصب کنید."
+
+msgid "Record Time:"
+msgstr "زمان ضبط:"
+
+msgid "Reset"
+msgstr "بازنشانی"
+
+msgid "Reset all settings at the next start"
+msgstr "بازنشانی همه تنظیمات در شروع بعدی"
+
+msgid "Screencast"
+msgstr "پخش فیلم"
+
+msgid "Second wait before recording"
+msgstr "ثانیه صبر کن قبل از شروع ضبط"
+
+msgid "Seconds"
+msgstr "ثانیه"
+
+msgid "Seconds wait before recording"
+msgstr "تعداد ثانیه‌هایی که باید قبل از شروع ضبط منتظر بمانید "
+
+msgid "Select one or more devices"
+msgstr "انتخاب یک یا چند دستگاه "
+
+msgid "Show in systray"
+msgstr "نمایش در systray"
+
+msgid "Snapshot"
+msgstr "عکس گرفتن فوری"
+
+msgid "Sourcecode"
+msgstr "کد منبع"
+
+msgid "Start"
+msgstr "شروع"
+
+msgid "Start the timer"
+msgstr "شروع تامیر"
+
+msgid "Starts minimized"
+msgstr "شروع به صورت کوچک شده"
+
+msgid "Stop"
+msgstr "پایان"
+
+msgid "Stop recording after"
+msgstr "پایان ضبط بعدی از"
+
+msgid "The free disk space limit is reached."
+msgstr "فضای خالی به محدودیت اش رسیده است."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "ضبط شروع نشد,\nچون فضای کافی وجود ندارد."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "ضبط متوقف شده است,\nچون فضای کافی وجود ندارد."
+
+msgid "The setup was successful."
+msgstr "تنظیمات موفقیت آمیز بود"
+
+msgid "Translations"
+msgstr "ترجمه ها"
+
+msgid "Video"
+msgstr "ویدیو"
+
+msgid "Video size:"
+msgstr "اندازه ویدیو:"
+
+msgid "Videocodec"
+msgstr "کدک ویدیو"
+
+msgid "Videopath"
+msgstr "مسیر ویدیو"
+
+msgid "Warning"
+msgstr "هشدار"
+
+msgid "Window"
+msgstr "پنجره"

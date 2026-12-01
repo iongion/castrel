@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sk_SK\n"
+"X-Language-Name: Slovak  ( Slovakia )\n"
+
+msgid "Area"
+msgstr "Oblasť"
+
+msgid "Assigned shortcut keys."
+msgstr "Priradené kľúčové skratky"
+
+msgid "Audio"
+msgstr "Zvuk"
+
+msgid "Audiocodec"
+msgstr "Audiokodek"
+
+msgid "Automatically"
+msgstr "Automaticky"
+
+msgid "Available"
+msgstr "Je k dispozícii"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Close this window and start Castrel again."
+msgstr "Zatvorte okno a znovu spustite Castrel"
+
+msgid "Continue"
+msgstr "Pokračovať"
+
+msgid "Copyright and license from pictures"
+msgstr "Autorské práva a licencie obrázkov"
+
+msgid "Countdown"
+msgstr "Odpočítavanie"
+
+msgid "Create images of tabs "
+msgstr "Vytvoriť obrázky tabuliek"
+
+msgid "Dialog"
+msgstr "Dialóg"
+
+msgid "Do not record mouse cursor"
+msgstr "Nenahrávať kurzor myši"
+
+msgid "Donate"
+msgstr "Podporiť"
+
+msgid "Exit"
+msgstr "Odísť"
+
+msgid "Folder"
+msgstr "Priečinok"
+
+msgid "Format"
+msgstr "Formát"
+
+msgid "Frames"
+msgstr "Snímky"
+
+msgid "Free disk space:"
+msgstr "Voľné miesto na disku:"
+
+msgid "Fullscreen"
+msgstr "Celá obrazovka"
+
+msgid "Global keyboard shortcuts"
+msgstr "Globálne klávesové skratky"
+
+msgid "Have fun with Castrel"
+msgstr "Veľa zábavy s Castrel"
+
+msgid "Help"
+msgstr "Pomocník"
+
+msgid "Hide this window"
+msgstr "Schovať okno"
+
+msgid "Homepage"
+msgstr "Domovská stránka"
+
+msgid "Hour"
+msgstr "Hodina"
+
+msgid "Hours"
+msgstr "Hodiny"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Ak sa zobrazuje ako priradené, ale nefunguje, používa ho iný program."
+
+msgid "Imagepath"
+msgstr "Cesta k obrázku"
+
+msgid "Information"
+msgstr "Informácia"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Klávesová skratka nie je priradená alebo je priradená viac ako raz"
+
+msgid "License information"
+msgstr "Informácie o licencii"
+
+msgid "Limit of free disk space"
+msgstr "Horná hranica pre voľné miesto na disku"
+
+msgid "Log"
+msgstr "Záznam o činnosti"
+
+msgid "Look for updates"
+msgstr "Kontrola aktualizácií"
+
+msgid "Magnification"
+msgstr "Zväčšenie"
+
+msgid "Megabyte"
+msgstr "Megabajt"
+
+msgid "Minimized when recording starts"
+msgstr "Minimalizovať pri štarte nahrávania"
+
+msgid "Minute"
+msgstr "Minúta"
+
+msgid "Minutes"
+msgstr "Minúty"
+
+msgid "No filemanager found."
+msgstr "Nenašiel sa správca súborov."
+
+msgid "Not available"
+msgstr "Nie je k dispozícii"
+
+msgid "OFF"
+msgstr "VYP."
+
+msgid "ON"
+msgstr "ZAP."
+
+msgid "Open folder"
+msgstr "Otvoriť priečinok"
+
+msgid "Pause"
+msgstr "Pauza"
+
+msgid "Play"
+msgstr "Prehrať"
+
+msgid "Play last record"
+msgstr "Prehrať poslednú nahrávku"
+
+msgid "Player"
+msgstr "Prehrávač"
+
+msgid "Please install a filemanager."
+msgstr "Prosím, nainštalujte správcu súborov."
+
+msgid "Record Time:"
+msgstr "Čas nahrávania:"
+
+msgid "Reset"
+msgstr "Resetovanie"
+
+msgid "Reset all settings at the next start"
+msgstr "Resetovať všetky nastavenia pri nasledujúcom štarte"
+
+msgid "Screencast"
+msgstr "Nahrávanie obrazovky"
+
+msgid "Second wait before recording"
+msgstr "Čakanie v sekundách pred nahrávaním"
+
+msgid "Seconds"
+msgstr "Sekundy"
+
+msgid "Seconds wait before recording"
+msgstr "Sekundy pred nahrávaním"
+
+msgid "Select one or more devices"
+msgstr "Vyberte jedno alebo viac zariadení"
+
+msgid "Show in systray"
+msgstr "Zobraziť v systémovom paneli"
+
+msgid "Snapshot"
+msgstr "Snímok obrazovky"
+
+msgid "Sourcecode"
+msgstr "Zdrojový kód"
+
+msgid "Start"
+msgstr "Štart"
+
+msgid "Start the timer"
+msgstr "Spustiť stopky"
+
+msgid "Starts minimized"
+msgstr "Spustiť minimalizované"
+
+msgid "Stop"
+msgstr "Stop"
+
+msgid "Stop recording after"
+msgstr "Zastaviť nahrávanie po"
+
+msgid "The free disk space limit is reached."
+msgstr "Dosiahli ste hraničnú veľkosť pre pridelené vám miesto na disku. "
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Nahrávanie sa nezačalo, nemáte dostatok voľného miesta na disku."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Nahrávanie je zastavené, nie je dosť miesta na disku."
+
+msgid "The setup was successful."
+msgstr "Nastavenie bolo úspešné."
+
+msgid "Translations"
+msgstr "Preklady"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video size:"
+msgstr "Veľkosť videa:"
+
+msgid "Videocodec"
+msgstr "Videokodek"
+
+msgid "Videopath"
+msgstr "Cesta k videu"
+
+msgid "Warning"
+msgstr "Upozornenie"
+
+msgid "Window"
+msgstr "Okno"

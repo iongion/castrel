@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el_GR\n"
+"X-Language-Name: Modern Greek  ( Greece )\n"
+
+msgid "Area"
+msgstr "Περιοχή"
+
+msgid "Assigned shortcut keys."
+msgstr "Πλήκτρα με αντιστοίχιση"
+
+msgid "Audio"
+msgstr "'Ηχος"
+
+msgid "Audiocodec"
+msgstr "Κωδικοποιητής ήχου"
+
+msgid "Automatically"
+msgstr "αυτόματα"
+
+msgid "Available"
+msgstr "Διαθέσιμο"
+
+msgid "Camera"
+msgstr "Κάμερα"
+
+msgid "Close this window and start Castrel again."
+msgstr "Κλείστε αυτό το παράθυρο και ξεκινήστε το Castrel ξανά."
+
+msgid "Continue"
+msgstr "Συνέχιση"
+
+msgid "Copyright and license from pictures"
+msgstr "Πνευματικά δικαιώματα και άδεια από τις φωτογραφίες"
+
+msgid "Countdown"
+msgstr "Αντίστροφη μέτρηση"
+
+msgid "Create images of tabs "
+msgstr "Δημιουργία εικόνων των καρτελών"
+
+msgid "Dialog"
+msgstr "Διάλογος"
+
+msgid "Do not record mouse cursor"
+msgstr "Μην καταγράφεις τον κέρσορα"
+
+msgid "Donate"
+msgstr "Δωρεά"
+
+msgid "Exit"
+msgstr "Έξοδος"
+
+msgid "Folder"
+msgstr "Φάκελος"
+
+msgid "Format"
+msgstr "Τύπος αρχείου"
+
+msgid "Frames"
+msgstr "Στιγμιότυπα"
+
+msgid "Free disk space:"
+msgstr "Ελεύθερος χώρος στο δίσκο:"
+
+msgid "Fullscreen"
+msgstr "Πλήρης οθόνη"
+
+msgid "Global keyboard shortcuts"
+msgstr "Συντομεύσεις πληκτρολογίου"
+
+msgid "Have fun with Castrel"
+msgstr "Διασκεδάστε με το Castrel"
+
+msgid "Help"
+msgstr "Βοήθεια"
+
+msgid "Hide this window"
+msgstr "Κρύψιμο αυτού του παραθύρου"
+
+msgid "Homepage"
+msgstr "Αρχική"
+
+msgid "Hour"
+msgstr "Ώρα"
+
+msgid "Hours"
+msgstr "Ώρες"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Αν έχει ένδειξη αντιστοίχισης αλλά δεν λειτουργεί, τότε χρησιμοποιείται από κάποιο άλλο πρόγραμμα."
+
+msgid "Imagepath"
+msgstr "Διαδρομή αποθήκευσης εικόνων"
+
+msgid "Information"
+msgstr "Πληροφορίες"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Δεν υπάρχει καμμία αντιστοίχηση πληκτρολογίου ή υπάρχουν περισσότερες από μία"
+
+msgid "License information"
+msgstr "Πληροφορίες για την άδεια χρήσης"
+
+msgid "Limit of free disk space"
+msgstr "Όριο ελεύθερου χώρου στο δίσκο."
+
+msgid "Log"
+msgstr "Αρχείο καταγραφής"
+
+msgid "Look for updates"
+msgstr "Έλεγχος για ενημερώσεις"
+
+msgid "Magnification"
+msgstr "Μεγένθυση"
+
+msgid "Megabyte"
+msgstr "Megabyte"
+
+msgid "Minimized when recording starts"
+msgstr "Ελαχιστοποίηση όταν ξεκινά η εγγραφή"
+
+msgid "Minute"
+msgstr "Λεπτό"
+
+msgid "Minutes"
+msgstr "Λεπτά"
+
+msgid "No filemanager found."
+msgstr "Δε βρέθηκε διαχειριστής αρχείων."
+
+msgid "Not available"
+msgstr "Μη διαθέσιμο"
+
+msgid "OFF"
+msgstr "ΟFF"
+
+msgid "ON"
+msgstr "ΟΝ"
+
+msgid "Open folder"
+msgstr "Άνοιγμα φακέλου"
+
+msgid "Pause"
+msgstr "Παύση"
+
+msgid "Play"
+msgstr "Αναπαραγωγή"
+
+msgid "Play last record"
+msgstr "Αναπαραγωγή τελευταίας εγγραφής"
+
+msgid "Player"
+msgstr "Αναπαραγωγή με"
+
+msgid "Please install a filemanager."
+msgstr "Παρακαλώ εγκαταστήστε ένα διαχειριστή αρχείων."
+
+msgid "Record Time:"
+msgstr "Χρόνος Εγγραφής:"
+
+msgid "Reset"
+msgstr "Επαναφορά"
+
+msgid "Reset all settings at the next start"
+msgstr "Επαναφορά όλων των ρυθμίσεων στην επόμενη εκκίνηση"
+
+msgid "Screencast"
+msgstr "Αναμετάδοση οθόνης"
+
+msgid "Second wait before recording"
+msgstr "Δευτερόλεπτα αναμονής πριν την εγγραφή"
+
+msgid "Seconds"
+msgstr "Δευτερόλεπτα"
+
+msgid "Seconds wait before recording"
+msgstr "Δευτερόλεπτα αναμονής πριν την έναρξη της εγγραφής"
+
+msgid "Select one or more devices"
+msgstr "Επιλογή μιας ή περισσότερων συσκευών"
+
+msgid "Show in systray"
+msgstr "Εμφάνιση στην περιοχή ειδοποιήσεων"
+
+msgid "Snapshot"
+msgstr "Στιγμιότυπο"
+
+msgid "Sourcecode"
+msgstr "Πηγαίος κώδικας"
+
+msgid "Start"
+msgstr "Έναρξη"
+
+msgid "Start the timer"
+msgstr "Ενεργοποίηση του χρονοδιακόπτη"
+
+msgid "Starts minimized"
+msgstr "Εκκίνηση σε ελαχιστοποίηση"
+
+msgid "Stop"
+msgstr "Διακοπή"
+
+msgid "Stop recording after"
+msgstr "Διακοπή εγγραφής μετά από"
+
+msgid "The free disk space limit is reached."
+msgstr "Φτάσατε το όριο ελεύθερου χώρου στο δίσκο."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Η εγγραφή δε ξεκίνησε, μη επαρκής ελεύθερος χώρος στο δίσκο."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Η εγγραφή σταμάτησε, μη επαρκής ελεύθερος χώρος στο δίσκο."
+
+msgid "The setup was successful."
+msgstr "Η εγκατάσταση ήταν επιτυχημένη"
+
+msgid "Translations"
+msgstr "Μεταφράσεις"
+
+msgid "Video"
+msgstr "Βίντεο"
+
+msgid "Video size:"
+msgstr "Μέγεθος βίντεο:"
+
+msgid "Videocodec"
+msgstr "Κωδικοποιητής βίντεο"
+
+msgid "Videopath"
+msgstr "Τοποθεσία αρχείου"
+
+msgid "Warning"
+msgstr "Προειδοποίηση"
+
+msgid "Window"
+msgstr "Παράθυρο"

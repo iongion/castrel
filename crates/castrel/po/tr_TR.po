@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr_TR\n"
+"X-Language-Name: Turkish  ( Türkiye )\n"
+
+msgid "Area"
+msgstr "Bölge"
+
+msgid "Assigned shortcut keys."
+msgstr "Atanan kısayol tuşları."
+
+msgid "Audio"
+msgstr "Ses"
+
+msgid "Audiocodec"
+msgstr "Ses çözücü"
+
+msgid "Automatically"
+msgstr "Otomatik olarak"
+
+msgid "Available"
+msgstr "Mevcut"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Close this window and start Castrel again."
+msgstr "Bu pencereyi kapatın ve Castrel'yi yeniden başlatın."
+
+msgid "Continue"
+msgstr "Devam"
+
+msgid "Copyright and license from pictures"
+msgstr "Resimlerin telif hakkı ve lisans"
+
+msgid "Countdown"
+msgstr "Geri sayım"
+
+msgid "Create images of tabs "
+msgstr "Sekmelerin ekran görüntülerini kaydet"
+
+msgid "Dialog"
+msgstr "Diyalog"
+
+msgid "Do not record mouse cursor"
+msgstr "Fare imlecini kayıtta gösterme"
+
+msgid "Donate"
+msgstr "Bağış"
+
+msgid "Exit"
+msgstr "Çıkış"
+
+msgid "Folder"
+msgstr "Klasör"
+
+msgid "Format"
+msgstr "Biçim"
+
+msgid "Frames"
+msgstr "Kare sayısı"
+
+msgid "Free disk space:"
+msgstr "Boş disk alanı:"
+
+msgid "Fullscreen"
+msgstr "Tam Ekran"
+
+msgid "Global keyboard shortcuts"
+msgstr "Genel klavye kısayolları"
+
+msgid "Have fun with Castrel"
+msgstr "Castrel ile iyi eğlenceler"
+
+msgid "Help"
+msgstr "Yardım"
+
+msgid "Hide this window"
+msgstr "Bu pencereyi gizle"
+
+msgid "Homepage"
+msgstr "Web Sayfası"
+
+msgid "Hour"
+msgstr "Saat"
+
+msgid "Hours"
+msgstr "Saat"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Atanmış görünüyor ancak çalışmıyorsa başka bir program tarafından kullanılıyordur."
+
+msgid "Imagepath"
+msgstr "Resim yolu"
+
+msgid "Information"
+msgstr "Bilgilendirme"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Klavye kısayolu atanmamış veya birden fazla atanmış."
+
+msgid "License information"
+msgstr "Lisans bilgisi"
+
+msgid "Limit of free disk space"
+msgstr "Boş disk alanı sınırı"
+
+msgid "Log"
+msgstr "Günlük"
+
+msgid "Look for updates"
+msgstr "Güncellemeleri ara"
+
+msgid "Magnification"
+msgstr "Büyüt"
+
+msgid "Megabyte"
+msgstr "Megabayt"
+
+msgid "Minimized when recording starts"
+msgstr "Kayıt başladığında simge durumuna küçült"
+
+msgid "Minute"
+msgstr "Dakika"
+
+msgid "Minutes"
+msgstr "Dakika"
+
+msgid "No filemanager found."
+msgstr "Dosya yöneticisi bulunamadı"
+
+msgid "Not available"
+msgstr "Mevcut değil"
+
+msgid "OFF"
+msgstr "KAPAT"
+
+msgid "ON"
+msgstr "AÇ"
+
+msgid "Open folder"
+msgstr "Klasörü aç"
+
+msgid "Pause"
+msgstr "Duraklat"
+
+msgid "Play"
+msgstr "Oynat"
+
+msgid "Play last record"
+msgstr "Son kaydı oynat"
+
+msgid "Player"
+msgstr "Oynatıcı"
+
+msgid "Please install a filemanager."
+msgstr "Lütfen bir dosya yöneticisi yükleyin."
+
+msgid "Record Time:"
+msgstr "Kayıt Süresi:"
+
+msgid "Reset"
+msgstr "Sıfırla"
+
+msgid "Reset all settings at the next start"
+msgstr "Bir sonraki başlangıçta tüm ayarları sıfırla"
+
+msgid "Screencast"
+msgstr "Ekran alıntılama"
+
+msgid "Second wait before recording"
+msgstr "Kayıttan önce biraz bekle"
+
+msgid "Seconds"
+msgstr "Saniye"
+
+msgid "Seconds wait before recording"
+msgstr "Kayıttan önce geri say"
+
+msgid "Select one or more devices"
+msgstr "Bir veya daha fazla aygıt seç"
+
+msgid "Show in systray"
+msgstr "Sistem tepsisinde göster"
+
+msgid "Snapshot"
+msgstr "Ekrançıktısı"
+
+msgid "Sourcecode"
+msgstr "Kaynak kodu"
+
+msgid "Start"
+msgstr "Başlat"
+
+msgid "Start the timer"
+msgstr "Zamanlayıcıyı başlat"
+
+msgid "Starts minimized"
+msgstr "Simge durumunda başlat"
+
+msgid "Stop"
+msgstr "Durdur"
+
+msgid "Stop recording after"
+msgstr "Sonra kaydı durdur"
+
+msgid "The free disk space limit is reached."
+msgstr "Boş disk alanı sınırına ulaşıldı."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Kayıt başlatılmadı, yeterli boş disk alanı yok."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Kayıt durduruldu, yeterli boş disk alanı yok."
+
+msgid "The setup was successful."
+msgstr "Kurulum başarılı oldu."
+
+msgid "Translations"
+msgstr "Çeviriler"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video size:"
+msgstr "Video boyutu:"
+
+msgid "Videocodec"
+msgstr "Video çözücü"
+
+msgid "Videopath"
+msgstr "Video yolu"
+
+msgid "Warning"
+msgstr "Uyarı"
+
+msgid "Window"
+msgstr "Pencere"

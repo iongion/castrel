@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: th\n"
+"X-Language-Name: Thai\n"
+
+msgid "Area"
+msgstr "พื้นที่"
+
+msgid "Assigned shortcut keys."
+msgstr "กำหนดปุ่มลัด"
+
+msgid "Audio"
+msgstr "เสียง"
+
+msgid "Audiocodec"
+msgstr "ตัวแปลงสัญญาณเสียง"
+
+msgid "Automatically"
+msgstr "อัตโนมัติ"
+
+msgid "Available"
+msgstr "ว่าง"
+
+msgid "Camera"
+msgstr "กล้อง"
+
+msgid "Close this window and start Castrel again."
+msgstr "ปิดหน้าต่างนี้และเริ่ม Castrel ใหม่อีกครั้ง"
+
+msgid "Continue"
+msgstr "ดำเนินการต่อ"
+
+msgid "Copyright and license from pictures"
+msgstr "ลิขสิทธิ์และใบอนุญาตจากรูปภาพ"
+
+msgid "Countdown"
+msgstr "นับถอยหลัง"
+
+msgid "Create images of tabs "
+msgstr "สร้างภาพของแท็บ"
+
+msgid "Dialog"
+msgstr "แสดงข้อมูล"
+
+msgid "Do not record mouse cursor"
+msgstr "ไม่ต้องบันทึกเคอร์เซอร์เมาส์"
+
+msgid "Donate"
+msgstr "บริจาค"
+
+msgid "Exit"
+msgstr "ออก"
+
+msgid "Folder"
+msgstr "โฟลเดอร์"
+
+msgid "Format"
+msgstr "รูปแบบ"
+
+msgid "Frames"
+msgstr "เฟรม"
+
+msgid "Free disk space:"
+msgstr "พื้นที่ว่างในดิสก์:"
+
+msgid "Fullscreen"
+msgstr "เต็มจอ"
+
+msgid "Global keyboard shortcuts"
+msgstr "แป้นลัดทั่วไป"
+
+msgid "Have fun with Castrel"
+msgstr "สนุกสนานไปกับ Castrel"
+
+msgid "Help"
+msgstr "ช่วยเหลือ"
+
+msgid "Hide this window"
+msgstr "ซ่อนหน้าต่างนี้"
+
+msgid "Homepage"
+msgstr "โฮมเพจ"
+
+msgid "Hour"
+msgstr "ชั่วโมง"
+
+msgid "Hours"
+msgstr "ชั่วโมง"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "หากแสดงว่าได้รับมอบหมายแล้วแต่ไม่ทำงาน หมายความว่ามีโปรแกรมอื่นใช้งานอยู่"
+
+msgid "Imagepath"
+msgstr "เส้นทางภาพ"
+
+msgid "Information"
+msgstr "ข้อมูล"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "แป้นลัดไม่ได้รับการกำหนดหรือกำหนดมากกว่าหนึ่งครั้ง"
+
+msgid "License information"
+msgstr "ข้อมูลใบอนุญาต"
+
+msgid "Limit of free disk space"
+msgstr "พื้นที่ว่างบนดิสก์ที่เหลือ"
+
+msgid "Log"
+msgstr "บันทึก"
+
+msgid "Look for updates"
+msgstr "ค้นหาการอัพเดท"
+
+msgid "Magnification"
+msgstr "อัตราขยาย"
+
+msgid "Megabyte"
+msgstr "เมกะไบต์"
+
+msgid "Minimized when recording starts"
+msgstr "ย่อขนาดเมื่อเริ่มบันทึก"
+
+msgid "Minute"
+msgstr "นาที"
+
+msgid "Minutes"
+msgstr "นาที"
+
+msgid "No filemanager found."
+msgstr "ไม่พบตัวจัดการไฟล์"
+
+msgid "Not available"
+msgstr "ไม่ว่าง"
+
+msgid "OFF"
+msgstr "ปิด"
+
+msgid "ON"
+msgstr "เปิด"
+
+msgid "Open folder"
+msgstr "เปิดโฟลเดอร์"
+
+msgid "Pause"
+msgstr "หยุดชั่วคราว"
+
+msgid "Play"
+msgstr "เล่น"
+
+msgid "Play last record"
+msgstr "เล่นบันทึกล่าสุด"
+
+msgid "Player"
+msgstr "ตัวเล่น"
+
+msgid "Please install a filemanager."
+msgstr "กรุณาติดตั้งตัวจัดการไฟล์"
+
+msgid "Record Time:"
+msgstr "เวลาที่บันทึก:"
+
+msgid "Reset"
+msgstr "รีเซ็ต"
+
+msgid "Reset all settings at the next start"
+msgstr "รีเซ็ตตั้งค่าทั้งหมดในการเริ่มต้นครั้งต่อไป"
+
+msgid "Screencast"
+msgstr "สกรีนแคสต์"
+
+msgid "Second wait before recording"
+msgstr "รอครั้งที่สองก่อนบันทึก"
+
+msgid "Seconds"
+msgstr "วินาที"
+
+msgid "Seconds wait before recording"
+msgstr "รอไม่กี่วินาทีก่อนบันทึก"
+
+msgid "Select one or more devices"
+msgstr "เลือกอุปกรณ์หนึ่งรายการหรือมากกว่า"
+
+msgid "Show in systray"
+msgstr "แสดงใน systray"
+
+msgid "Snapshot"
+msgstr "สแนปช็อต"
+
+msgid "Sourcecode"
+msgstr "ซอร์สโค้ด"
+
+msgid "Start"
+msgstr "เริ่ม"
+
+msgid "Start the timer"
+msgstr "เริ่มจับเวลา"
+
+msgid "Starts minimized"
+msgstr "เริ่มย่อขนาด"
+
+msgid "Stop"
+msgstr "หยุด"
+
+msgid "Stop recording after"
+msgstr "หยุดบันทึกหลังจาก"
+
+msgid "The free disk space limit is reached."
+msgstr "พื้นที่ว่างบนดิสก์ถึงขีดจำกัดแล้ว"
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "ไม่สามารถบันทึกยังได้ พื้นที่ว่างในดิสก์ไม่เพียงพอ"
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "การบันทึกหยุดลง พื้นที่ว่างในดิสก์ไม่เพียงพอ"
+
+msgid "The setup was successful."
+msgstr "ตั้งค่าสำเร็จ"
+
+msgid "Translations"
+msgstr "แปลภาษา"
+
+msgid "Video"
+msgstr "วีดีโอ"
+
+msgid "Video size:"
+msgstr "ขนาดวิดีโอ:"
+
+msgid "Videocodec"
+msgstr "ตัวแปลงสัญญาณวิดีโอ"
+
+msgid "Videopath"
+msgstr "เส้นทางวิดีโอ"
+
+msgid "Warning"
+msgstr "คำเตือน"
+
+msgid "Window"
+msgstr "หน้าต่าง"

@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_ZA\n"
+"X-Language-Name: English  ( South Africa )\n"
+
+msgid "Area"
+msgstr "Area"
+
+msgid "Assigned shortcut keys."
+msgstr "Assigned Shortcuts"
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Audiocodec"
+msgstr "Audio Codec"
+
+msgid "Automatically"
+msgstr "Automatic"
+
+msgid "Available"
+msgstr "Available"
+
+msgid "Camera"
+msgstr "Camera"
+
+msgid "Close this window and start Castrel again."
+msgstr "Close Window and Restart Castrel."
+
+msgid "Continue"
+msgstr "Continue"
+
+msgid "Copyright and license from pictures"
+msgstr "Copyright and Licenses from Images"
+
+msgid "Countdown"
+msgstr "Countdown"
+
+msgid "Create images of tabs "
+msgstr "Screenshot Settings"
+
+msgid "Dialog"
+msgstr "Dialog"
+
+msgid "Do not record mouse cursor"
+msgstr "Hide Mouse Cursor"
+
+msgid "Donate"
+msgstr "Donate"
+
+msgid "Exit"
+msgstr "Exit"
+
+msgid "Folder"
+msgstr "Folder"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Frames"
+msgstr "FPS"
+
+msgid "Free disk space:"
+msgstr "Usable Disk Space:"
+
+msgid "Fullscreen"
+msgstr "Fullscreen"
+
+msgid "Global keyboard shortcuts"
+msgstr "Global Keyboard Shortcuts"
+
+msgid "Have fun with Castrel"
+msgstr "Enjoy Castrel!"
+
+msgid "Help"
+msgstr "Help"
+
+msgid "Hide this window"
+msgstr "Hide This Window"
+
+msgid "Homepage"
+msgstr "Homepage"
+
+msgid "Hour"
+msgstr "Hour"
+
+msgid "Hours"
+msgstr "Hours"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "If shortcuts are assigned but doesn't work, another program may be using it."
+
+msgid "Imagepath"
+msgstr "Image Path"
+
+msgid "Information"
+msgstr "Information"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Shortcut not assigned or duplicated assigments."
+
+msgid "License information"
+msgstr "License Information"
+
+msgid "Limit of free disk space"
+msgstr "Set a Disk Space limit"
+
+msgid "Log"
+msgstr "Logs"
+
+msgid "Look for updates"
+msgstr "Check for Updates..."
+
+msgid "Magnification"
+msgstr "Magnification"
+
+msgid "Megabyte"
+msgstr "MB"
+
+msgid "Minimized when recording starts"
+msgstr "Minimize When Recording"
+
+msgid "Minute"
+msgstr "Minute"
+
+msgid "Minutes"
+msgstr "Minutes"
+
+msgid "No filemanager found."
+msgstr "No File Manager Found."
+
+msgid "Not available"
+msgstr "Not Available"
+
+msgid "OFF"
+msgstr "OFF"
+
+msgid "ON"
+msgstr "ON"
+
+msgid "Open folder"
+msgstr "Open Folder"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Play"
+msgstr "Play"
+
+msgid "Play last record"
+msgstr "Play Previous Recording"
+
+msgid "Player"
+msgstr "Player"
+
+msgid "Please install a filemanager."
+msgstr "Please install a File Manager."
+
+msgid "Record Time:"
+msgstr "Recording Duration:"
+
+msgid "Reset"
+msgstr "Reset"
+
+msgid "Reset all settings at the next start"
+msgstr "Reset all settings when reopening"
+
+msgid "Screencast"
+msgstr "Screencast"
+
+msgid "Second wait before recording"
+msgstr "Seconds to wait before Recording"
+
+msgid "Seconds"
+msgstr "Seconds"
+
+msgid "Seconds wait before recording"
+msgstr "Seconds to wait before recording"
+
+msgid "Select one or more devices"
+msgstr "Select one or more devices"
+
+msgid "Show in systray"
+msgstr "Show in System Tray"
+
+msgid "Snapshot"
+msgstr "Snapshots"
+
+msgid "Sourcecode"
+msgstr "Source Code"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Start the timer"
+msgstr "Start Timer"
+
+msgid "Starts minimized"
+msgstr "Start as Minimized"
+
+msgid "Stop"
+msgstr "Stop"
+
+msgid "Stop recording after"
+msgstr "Stop Recording After"
+
+msgid "The free disk space limit is reached."
+msgstr "You have reached your Disk Space Limit!"
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Recording cannot start. Please free up Disk Space."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Recording Stopped! Not enough Disk Space."
+
+msgid "The setup was successful."
+msgstr "The setup was successful."
+
+msgid "Translations"
+msgstr "Translations"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video size:"
+msgstr "Video Size:"
+
+msgid "Videocodec"
+msgstr "Video Codec"
+
+msgid "Videopath"
+msgstr "Video Path"
+
+msgid "Warning"
+msgstr "Warning"
+
+msgid "Window"
+msgstr "Window"

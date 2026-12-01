@@ -1,0 +1,13 @@
+<header class="headerbar">
+  <div class="wrap headerbar-inner">
+    <a class="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32"><span>{{ site.name }}</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="/features/"{% if active == "features" %} aria-current="page"{% endif %}>Features</a>
+      <a href="/install/"{% if active == "install" %} aria-current="page"{% endif %}>Install</a>
+      <a href="/help/"{% if active == "help" %} aria-current="page"{% endif %}>User Guide</a>
+      <a href="/faq/"{% if active == "faq" %} aria-current="page"{% endif %}>FAQ</a>
+      <a href="/build/"{% if active == "build" %} aria-current="page"{% endif %}>Build</a>
+      <a class="nav-source" href="{{ site.repo }}">Source Code</a>
+    </nav>
+  </div>
+</header>

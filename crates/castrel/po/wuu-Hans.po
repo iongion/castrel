@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: wuu-Hans\n"
+"X-Language-Name: Wu Chinese  ( China )\n"
+
+msgid "Area"
+msgstr "面积"
+
+msgid "Assigned shortcut keys."
+msgstr "设置快捷键"
+
+msgid "Audio"
+msgstr "音频"
+
+msgid "Audiocodec"
+msgstr "音频编码"
+
+msgid "Automatically"
+msgstr "自动的"
+
+msgid "Available"
+msgstr "支持"
+
+msgid "Camera"
+msgstr "摄像头"
+
+msgid "Close this window and start Castrel again."
+msgstr "关了该窗口，然后重启Castrel"
+
+msgid "Continue"
+msgstr "继续"
+
+msgid "Copyright and license from pictures"
+msgstr "图片的版权同许可证"
+
+msgid "Countdown"
+msgstr "剪落"
+
+msgid "Create images of tabs "
+msgstr "新建标签的图片"
+
+msgid "Dialog"
+msgstr "对话"
+
+msgid "Do not record mouse cursor"
+msgstr "弗录鼠标指针"
+
+msgid "Donate"
+msgstr "捐助"
+
+msgid "Exit"
+msgstr "退出"
+
+msgid "Folder"
+msgstr "文件夹"
+
+msgid "Format"
+msgstr "格式"
+
+msgid "Frames"
+msgstr "帧"
+
+msgid "Free disk space:"
+msgstr "空余磁盘空间"
+
+msgid "Fullscreen"
+msgstr "全屏"
+
+msgid "Global keyboard shortcuts"
+msgstr "全局快捷键"
+
+msgid "Have fun with Castrel"
+msgstr "享受Castrel吧"
+
+msgid "Help"
+msgstr "帮助"
+
+msgid "Hide this window"
+msgstr "隐藏该窗口"
+
+msgid "Homepage"
+msgstr "主页"
+
+msgid "Hour"
+msgstr "钟头"
+
+msgid "Hours"
+msgstr "钟头"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "要是看着已经分配了，但是弗工作，介应该是被其他程序占牢了"
+
+msgid "Imagepath"
+msgstr "图片路径"
+
+msgid "Information"
+msgstr "信息"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "快捷键没设置或者重复"
+
+msgid "License information"
+msgstr "许可证信息"
+
+msgid "Limit of free disk space"
+msgstr "磁盘空余空间大小"
+
+msgid "Log"
+msgstr "日志"
+
+msgid "Look for updates"
+msgstr "看有没更新"
+
+msgid "Magnification"
+msgstr "放大"
+
+msgid "Megabyte"
+msgstr "兆 MB"
+
+msgid "Minimized when recording starts"
+msgstr "开录辰光变至最小"
+
+msgid "Minute"
+msgstr "分钟"
+
+msgid "Minutes"
+msgstr "分钟"
+
+msgid "No filemanager found."
+msgstr "文件管理器没寻着"
+
+msgid "Not available"
+msgstr "弗支持"
+
+msgid "OFF"
+msgstr "关"
+
+msgid "ON"
+msgstr "开"
+
+msgid "Open folder"
+msgstr "打开文件夹"
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "Play"
+msgstr "播放"
+
+msgid "Play last record"
+msgstr "播放上回的录制"
+
+msgid "Player"
+msgstr "播放器"
+
+msgid "Please install a filemanager."
+msgstr "请载个文件管理器"
+
+msgid "Record Time:"
+msgstr "录制辰光"
+
+msgid "Reset"
+msgstr "重置"
+
+msgid "Reset all settings at the next start"
+msgstr "下次录制的辰光，重置所有东西"
+
+msgid "Screencast"
+msgstr "截屏"
+
+msgid "Second wait before recording"
+msgstr "录制前头再等等"
+
+msgid "Seconds"
+msgstr "秒"
+
+msgid "Seconds wait before recording"
+msgstr "录制前头再等等"
+
+msgid "Select one or more devices"
+msgstr "拣几只设备"
+
+msgid "Show in systray"
+msgstr "加至托盘"
+
+msgid "Snapshot"
+msgstr "快照"
+
+msgid "Sourcecode"
+msgstr "源码"
+
+msgid "Start"
+msgstr "开始"
+
+msgid "Start the timer"
+msgstr "开始计时"
+
+msgid "Starts minimized"
+msgstr "启动缩至最小"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Stop recording after"
+msgstr "该辰光后头停录"
+
+msgid "The free disk space limit is reached."
+msgstr "磁盘空余空间没了"
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "没录上，空间弗够了"
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "停录了，空间弗够了"
+
+msgid "The setup was successful."
+msgstr "设置成功"
+
+msgid "Translations"
+msgstr "翻译"
+
+msgid "Video"
+msgstr "视频"
+
+msgid "Video size:"
+msgstr "视频大小"
+
+msgid "Videocodec"
+msgstr "视频编码"
+
+msgid "Videopath"
+msgstr "视频路径"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Window"
+msgstr "窗口"

@@ -1,0 +1,16 @@
+{
+  "name": "castrel-website",
+  "description": "Castrel's website: presentation, install, user guide and FAQ",
+  "private": true,
+  "type": "module",
+  "license": "GPL-2.0-only",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve --port=8088",
+    "check": "eleventy && node check-links.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}

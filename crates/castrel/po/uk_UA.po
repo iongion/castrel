@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk_UA\n"
+"X-Language-Name: Ukrainian  ( Ukraine )\n"
+
+msgid "Area"
+msgstr "Довільна область"
+
+msgid "Assigned shortcut keys."
+msgstr "Призначені клавіші швидкого доступу."
+
+msgid "Audio"
+msgstr "Звук"
+
+msgid "Audiocodec"
+msgstr "Авдіокодек"
+
+msgid "Automatically"
+msgstr "Автоматично"
+
+msgid "Available"
+msgstr "Доступний"
+
+msgid "Camera"
+msgstr "Камера"
+
+msgid "Close this window and start Castrel again."
+msgstr "Закрийте це вікно та знову запустіть Castrel."
+
+msgid "Continue"
+msgstr "Продовжити"
+
+msgid "Copyright and license from pictures"
+msgstr "Авторські права та ліцензія на зображення"
+
+msgid "Countdown"
+msgstr "Зворотній відлік"
+
+msgid "Create images of tabs "
+msgstr "Створення зображень вкладок"
+
+msgid "Dialog"
+msgstr "Діалогове вікно"
+
+msgid "Do not record mouse cursor"
+msgstr "Не записувати вказівник миші"
+
+msgid "Donate"
+msgstr "Зробити внесок"
+
+msgid "Exit"
+msgstr "Вийти"
+
+msgid "Folder"
+msgstr "Тека"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "Frames"
+msgstr "Кадри"
+
+msgid "Free disk space:"
+msgstr "Вільне місце на диску: "
+
+msgid "Fullscreen"
+msgstr "Увесь екран"
+
+msgid "Global keyboard shortcuts"
+msgstr "Глобальні клавішні скорочення"
+
+msgid "Have fun with Castrel"
+msgstr "Розважайтеся з Castrel"
+
+msgid "Help"
+msgstr "Допомога"
+
+msgid "Hide this window"
+msgstr "Згорнути це вікно"
+
+msgid "Homepage"
+msgstr "Вебсайт"
+
+msgid "Hour"
+msgstr "Година"
+
+msgid "Hours"
+msgstr "Години"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Якщо показує призначено, але не працює, то використовується іншою програмою."
+
+msgid "Imagepath"
+msgstr "Шлях до зображення"
+
+msgid "Information"
+msgstr "Інформація"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Скорочення клавішів не призначено або призначено більше одного разу."
+
+msgid "License information"
+msgstr "Інформація про ліцензію"
+
+msgid "Limit of free disk space"
+msgstr "Ліміт вільного місця на диску"
+
+msgid "Log"
+msgstr "Лог"
+
+msgid "Look for updates"
+msgstr "Перевірити оновлення"
+
+msgid "Magnification"
+msgstr "Збільшення"
+
+msgid "Megabyte"
+msgstr "Мегабайт"
+
+msgid "Minimized when recording starts"
+msgstr "Згортати вікно при початку запису"
+
+msgid "Minute"
+msgstr "Хвилина"
+
+msgid "Minutes"
+msgstr "Хвилини"
+
+msgid "No filemanager found."
+msgstr "Не знайдено файлового менеджера"
+
+msgid "Not available"
+msgstr "Недоступний"
+
+msgid "OFF"
+msgstr "ВИМК"
+
+msgid "ON"
+msgstr "УВІМК"
+
+msgid "Open folder"
+msgstr "Відкрити теку"
+
+msgid "Pause"
+msgstr "Призупинити"
+
+msgid "Play"
+msgstr "Програти"
+
+msgid "Play last record"
+msgstr "Відтворити останній запис"
+
+msgid "Player"
+msgstr "Програвач"
+
+msgid "Please install a filemanager."
+msgstr "Будь ласка, встановіть файловий менеджер."
+
+msgid "Record Time:"
+msgstr "Час запису:"
+
+msgid "Reset"
+msgstr "Скинути"
+
+msgid "Reset all settings at the next start"
+msgstr "Скинути усі налаштування при наступному старті"
+
+msgid "Screencast"
+msgstr "Скрінкаст"
+
+msgid "Second wait before recording"
+msgstr "Зачекати секунд перед початком запису"
+
+msgid "Seconds"
+msgstr "Секунди"
+
+msgid "Seconds wait before recording"
+msgstr "Зачекати секунду перед записуванням"
+
+msgid "Select one or more devices"
+msgstr "Оберіть один або декілька пристроїв"
+
+msgid "Show in systray"
+msgstr "Показати значок на панелі"
+
+msgid "Snapshot"
+msgstr "Знімок"
+
+msgid "Sourcecode"
+msgstr "Джерельний код"
+
+msgid "Start"
+msgstr "Почати"
+
+msgid "Start the timer"
+msgstr "Запустити таймер"
+
+msgid "Starts minimized"
+msgstr "Запускати згорнутим"
+
+msgid "Stop"
+msgstr "Зупинити"
+
+msgid "Stop recording after"
+msgstr "Зупинити запис через"
+
+msgid "The free disk space limit is reached."
+msgstr "Досягнуто ліміту вільного місця на диску. "
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Запис не почато, бракує вільного місця на диску."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Запис зупинено, бракує вільного місця на диску. "
+
+msgid "The setup was successful."
+msgstr "Налаштування пройшло успішно."
+
+msgid "Translations"
+msgstr "Переклади"
+
+msgid "Video"
+msgstr "Відео"
+
+msgid "Video size:"
+msgstr "Розмір відеофайлу: "
+
+msgid "Videocodec"
+msgstr "Відеокодек"
+
+msgid "Videopath"
+msgstr "Зберегти до теки"
+
+msgid "Warning"
+msgstr "Попередження"
+
+msgid "Window"
+msgstr "Вікно"

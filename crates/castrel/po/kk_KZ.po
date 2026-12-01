@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: kk_KZ\n"
+"X-Language-Name: Kazakh  ( Kazakhstan )\n"
+
+msgid "Area"
+msgstr "Аудан"
+
+msgid "Assigned shortcut keys."
+msgstr "Тағайындалған пернелердің тіркесі."
+
+msgid "Audio"
+msgstr "Аудио"
+
+msgid "Audiocodec"
+msgstr "Аудиокодек"
+
+msgid "Automatically"
+msgstr "Автоматты түрде"
+
+msgid "Available"
+msgstr "Қол жетімді"
+
+msgid "Camera"
+msgstr "Камера"
+
+msgid "Close this window and start Castrel again."
+msgstr "Осы терезені жауып, Castrel қайта іске қосыңыз."
+
+msgid "Continue"
+msgstr "Жалғастыру"
+
+msgid "Copyright and license from pictures"
+msgstr "Суреттердің авторлық және лицензия құқығы"
+
+msgid "Countdown"
+msgstr "Кері санақ"
+
+msgid "Create images of tabs "
+msgstr "Қойындылардың кескіндерін жасаңыз"
+
+msgid "Dialog"
+msgstr "Диалог"
+
+msgid "Do not record mouse cursor"
+msgstr "Тінтуір курсорын жазбаңыз"
+
+msgid "Donate"
+msgstr "Садақа беру"
+
+msgid "Exit"
+msgstr "Шығу"
+
+msgid "Folder"
+msgstr "Қалта"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "Frames"
+msgstr "Жақтаулар"
+
+msgid "Free disk space:"
+msgstr "Бос дискілік кеңістік:"
+
+msgid "Fullscreen"
+msgstr "Толық экран"
+
+msgid "Global keyboard shortcuts"
+msgstr "Ғаламдық пернелер тіркесімдері"
+
+msgid "Have fun with Castrel"
+msgstr "Castrel арқылы көңіл көтеріңіз"
+
+msgid "Help"
+msgstr "Көмек"
+
+msgid "Hide this window"
+msgstr "Бұл терезені жасырыңыз"
+
+msgid "Homepage"
+msgstr "Негізгі бет"
+
+msgid "Hour"
+msgstr "Сағат"
+
+msgid "Hours"
+msgstr "Сағат"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Егер ол тағайындалып, бірақ жұмыс істемесе, онда оны басқа бағдарлама пайдаланып жатыр."
+
+msgid "Imagepath"
+msgstr "Кескін мекенжайы"
+
+msgid "Information"
+msgstr "Ақпарат"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Пернелер тіркесімі тағайындалмаған немесе бірнеше рет қайталанған."
+
+msgid "License information"
+msgstr "Лицензия туралы ақпарат"
+
+msgid "Limit of free disk space"
+msgstr "Бос дискілік кеңістіктің шегі"
+
+msgid "Log"
+msgstr "Журнал"
+
+msgid "Look for updates"
+msgstr "Жаңартуларды іздеңіз"
+
+msgid "Magnification"
+msgstr "Үлкейту"
+
+msgid "Megabyte"
+msgstr "Мегабайт"
+
+msgid "Minimized when recording starts"
+msgstr "Жазу басталған кезде кішірейтіледі"
+
+msgid "Minute"
+msgstr "Минут"
+
+msgid "Minutes"
+msgstr "Минуттар"
+
+msgid "No filemanager found."
+msgstr "Ешбір файл менеджері табылмады."
+
+msgid "Not available"
+msgstr "Қолжетімсіз"
+
+msgid "OFF"
+msgstr "ӨШІРУЛІ"
+
+msgid "ON"
+msgstr "ҚОСУЛЫ"
+
+msgid "Open folder"
+msgstr "Қалтаны ашу"
+
+msgid "Pause"
+msgstr "Кідірту"
+
+msgid "Play"
+msgstr "Ойнату"
+
+msgid "Play last record"
+msgstr "Соңғы жазбаны ойнату"
+
+msgid "Player"
+msgstr "Ойнатқыш"
+
+msgid "Please install a filemanager."
+msgstr "Файл менеджерін орнатыңыз."
+
+msgid "Record Time:"
+msgstr "Жазу уақыты:"
+
+msgid "Reset"
+msgstr "Қалпына келтіру"
+
+msgid "Reset all settings at the next start"
+msgstr "Келесі іске қосу кезінде барлық параметрлерді қалпына келтіріңіз"
+
+msgid "Screencast"
+msgstr "Скринкаст"
+
+msgid "Second wait before recording"
+msgstr "Жазу алдында екінші рет күту"
+
+msgid "Seconds"
+msgstr "Секундттар"
+
+msgid "Seconds wait before recording"
+msgstr "Жазу алдында секунд күтеді"
+
+msgid "Select one or more devices"
+msgstr "Бір немесе бірнеше құрылғыны таңдаңыз"
+
+msgid "Show in systray"
+msgstr "Жүйеде көрсетіңіз"
+
+msgid "Snapshot"
+msgstr "Сурет"
+
+msgid "Sourcecode"
+msgstr "Бастапқы код"
+
+msgid "Start"
+msgstr "Бастау"
+
+msgid "Start the timer"
+msgstr "Таймерді іске қосыңыз"
+
+msgid "Starts minimized"
+msgstr "Кішірейтілу басталады"
+
+msgid "Stop"
+msgstr "Тоқтату"
+
+msgid "Stop recording after"
+msgstr "Жазуды тоқтатқаннан кейін"
+
+msgid "The free disk space limit is reached."
+msgstr "Бос дискілік кеңістік шегіне жетті."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Жазу басталмаған, дискіде бос орын жеткіліксіз."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Жазу тоқтатылды, дискіде бос орын жеткіліксіз."
+
+msgid "The setup was successful."
+msgstr "Орнату сәтті аяқталды."
+
+msgid "Translations"
+msgstr "Аудармалар"
+
+msgid "Video"
+msgstr "Бейне"
+
+msgid "Video size:"
+msgstr "Бейне өлшемі:"
+
+msgid "Videocodec"
+msgstr "Бейнекодек"
+
+msgid "Videopath"
+msgstr "Бейнежол"
+
+msgid "Warning"
+msgstr "Ескерту"
+
+msgid "Window"
+msgstr "Терезе"

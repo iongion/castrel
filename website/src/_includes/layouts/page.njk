@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+---
+<div class="wrap page{% if sidebar %} with-sidebar{% endif %}">
+  {% if sidebar %}
+  <aside class="sidebar" aria-label="User Guide">
+    <div class="boxed-list nav-list">
+      <a href="/help/"{% if page.url == "/help/" %} aria-current="page"{% endif %}>{% icon "help-browser" %}Overview</a>
+      {%- for item in collections.help %}
+      <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{% icon item.data.icon %}{{ item.data.title }}</a>
+      {%- endfor %}
+    </div>
+  </aside>
+  {% endif %}
+  <article class="prose">
+    {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+    <h1>{{ heading or title }}</h1>
+    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+    {{ content | safe }}
+  </article>
+</div>

@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"X-Language-Name: Arabic\n"
+
+msgid "Area"
+msgstr "منطقة"
+
+msgid "Assigned shortcut keys."
+msgstr "مفاتيح الاختصار المعينة."
+
+msgid "Audio"
+msgstr "الصوت"
+
+msgid "Audiocodec"
+msgstr "ترميز الصوت"
+
+msgid "Automatically"
+msgstr "تلقائيا"
+
+msgid "Available"
+msgstr "المتاح"
+
+msgid "Camera"
+msgstr "الكاميرا"
+
+msgid "Close this window and start Castrel again."
+msgstr "أغلق هذه النافذة وابدأ تشغيل Castrel مرة أخرى."
+
+msgid "Continue"
+msgstr "واصل"
+
+msgid "Copyright and license from pictures"
+msgstr "حقوق الطبع والنشر والترخيص من الصور"
+
+msgid "Countdown"
+msgstr "عدّ تنازلي"
+
+msgid "Create images of tabs "
+msgstr "إنشاء صور لعلامات التبويب"
+
+msgid "Dialog"
+msgstr "الحوار"
+
+msgid "Do not record mouse cursor"
+msgstr "لا تسجل مؤشر الفأرة"
+
+msgid "Donate"
+msgstr "تبرع"
+
+msgid "Exit"
+msgstr "اُخرج"
+
+msgid "Folder"
+msgstr "دليل"
+
+msgid "Format"
+msgstr "الصيغة"
+
+msgid "Frames"
+msgstr "المشاهد"
+
+msgid "Free disk space:"
+msgstr "مساحه التخزين المتاحه:"
+
+msgid "Fullscreen"
+msgstr "شاشة كاملة"
+
+msgid "Global keyboard shortcuts"
+msgstr "اختصارات لوحة المفاتيح العامة"
+
+msgid "Have fun with Castrel"
+msgstr "استمتع مع Castrel"
+
+msgid "Help"
+msgstr "مساعده"
+
+msgid "Hide this window"
+msgstr "إخفاء النافذة"
+
+msgid "Homepage"
+msgstr "صفحة البرنامج"
+
+msgid "Hour"
+msgstr "ساعه"
+
+msgid "Hours"
+msgstr "ساعات"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "إذا ظهر أنه تم تعيينه ولكنه لا يعمل ، فهذا يعني أنه قيد الاستخدام من قبل برنامج آخر."
+
+msgid "Imagepath"
+msgstr "المسار"
+
+msgid "Information"
+msgstr "معلومه"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "لم يتم تعيين اختصار لوحة المفاتيح أو تم التعيين أكثر من مرة."
+
+msgid "License information"
+msgstr "معلومات الترخيص"
+
+msgid "Limit of free disk space"
+msgstr " مساحه التخزين المتاحه: "
+
+msgid "Log"
+msgstr "سجل"
+
+msgid "Look for updates"
+msgstr "ابحث عن التحديثات"
+
+msgid "Magnification"
+msgstr "المكبّرة"
+
+msgid "Megabyte"
+msgstr "ميغابايت"
+
+msgid "Minimized when recording starts"
+msgstr " تصغير البرنامج عند بدأ التسجيل "
+
+msgid "Minute"
+msgstr "دقيقه"
+
+msgid "Minutes"
+msgstr "دقائق"
+
+msgid "No filemanager found."
+msgstr "لا يمكن إيجاد مدير الملفات"
+
+msgid "Not available"
+msgstr "غير متاح"
+
+msgid "OFF"
+msgstr "إيقاف"
+
+msgid "ON"
+msgstr "تشغيل"
+
+msgid "Open folder"
+msgstr "افتح الدليل"
+
+msgid "Pause"
+msgstr "ألبِث"
+
+msgid "Play"
+msgstr "شغّل"
+
+msgid "Play last record"
+msgstr "شغل اخر تسجيل"
+
+msgid "Player"
+msgstr "المشغّل"
+
+msgid "Please install a filemanager."
+msgstr "الرجاء تثبيت مدير الملفاتالرجاء تنصيب اداره الملفات"
+
+msgid "Record Time:"
+msgstr "مده التسجيل"
+
+msgid "Reset"
+msgstr "أعاده للوضع "
+
+msgid "Reset all settings at the next start"
+msgstr "إعادة ضبط جميع الإعدادات في التشغيل القادم"
+
+msgid "Screencast"
+msgstr "القاء الشاشة"
+
+msgid "Second wait before recording"
+msgstr "الانتظار الثاني قبل التسجيل"
+
+msgid "Seconds"
+msgstr "ثواني"
+
+msgid "Seconds wait before recording"
+msgstr "ثواني الانتظار قبل بدء التسجيل"
+
+msgid "Select one or more devices"
+msgstr "اختر جهازًا واحدًا أو أكثر"
+
+msgid "Show in systray"
+msgstr "أظهِر البرنامج في مساحة التبليغ"
+
+msgid "Snapshot"
+msgstr "لقطة"
+
+msgid "Sourcecode"
+msgstr "الملف المصدري"
+
+msgid "Start"
+msgstr "اِبدأ"
+
+msgid "Start the timer"
+msgstr "بدأ الموقت"
+
+msgid "Starts minimized"
+msgstr " البدء بوضع التصغير "
+
+msgid "Stop"
+msgstr "أوقِف"
+
+msgid "Stop recording after"
+msgstr "اوقف التسجيل بعد"
+
+msgid "The free disk space limit is reached."
+msgstr "تم الوصول إلى الحد الأقصى لمساحة القرص الحرة."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "لم يبدأ التسجيل، لاتوجد مساحة حرة كافية على القرص."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "توقّف التسجيل، لاتوجد مساحة حرة كافية على القرص."
+
+msgid "The setup was successful."
+msgstr "كان الإعداد ناجحًا."
+
+msgid "Translations"
+msgstr "الترجمات"
+
+msgid "Video"
+msgstr "قيديو"
+
+msgid "Video size:"
+msgstr "حجم ملف الفيديو"
+
+msgid "Videocodec"
+msgstr "ترميز الفيديو"
+
+msgid "Videopath"
+msgstr "مسار الفيديو"
+
+msgid "Warning"
+msgstr "تحذير"
+
+msgid "Window"
+msgstr "نافذة"

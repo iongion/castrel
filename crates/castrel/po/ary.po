@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ary\n"
+"X-Language-Name: Moroccan Arabic\n"
+
+msgid "Area"
+msgstr "منطقة"
+
+msgid "Assigned shortcut keys."
+msgstr "مفاتيح ديال الإختصار المخصصة"
+
+msgid "Audio"
+msgstr "صوت"
+
+msgid "Audiocodec"
+msgstr "مشفر الصوت"
+
+msgid "Automatically"
+msgstr "تلقائياً"
+
+msgid "Available"
+msgstr "متوفر"
+
+msgid "Camera"
+msgstr "الكاميرا"
+
+msgid "Close this window and start Castrel again."
+msgstr "سد هاد النافذة وعاود حل"
+
+msgid "Continue"
+msgstr "كمل"
+
+msgid "Copyright and license from pictures"
+msgstr "حقوق الطبع والنشر وتراخيص الصور"
+
+msgid "Countdown"
+msgstr "العد التنازلي"
+
+msgid "Create images of tabs "
+msgstr "صاوب تصاور ديال التبويبات"
+
+msgid "Dialog"
+msgstr "حوار"
+
+msgid "Do not record mouse cursor"
+msgstr "ماتسجلش المؤشر ديال الماوس"
+
+msgid "Donate"
+msgstr "تبرع"
+
+msgid "Exit"
+msgstr "خروج"
+
+msgid "Folder"
+msgstr "ملف"
+
+msgid "Format"
+msgstr "صيغة"
+
+msgid "Frames"
+msgstr "إطارات"
+
+msgid "Free disk space:"
+msgstr "المساحة ليبقات في القرص"
+
+msgid "Fullscreen"
+msgstr "شاشة كاملة"
+
+msgid "Global keyboard shortcuts"
+msgstr "اختصارات لوحة المفاتيح العامة"
+
+msgid "Have fun with Castrel"
+msgstr " Castrel 15 بصحتك مع"
+
+msgid "Help"
+msgstr "المساعدة"
+
+msgid "Hide this window"
+msgstr "خبي هاد النافذة"
+
+msgid "Homepage"
+msgstr "الصفحةالرئيسية"
+
+msgid "Hour"
+msgstr "ساعة"
+
+msgid "Hours"
+msgstr "سوايع"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "إيلا كان كايبان باللي مخصص و ما خدامش، راه كايستعملو برنامج آخر"
+
+msgid "Imagepath"
+msgstr "مسار ديال الصورة"
+
+msgid "Information"
+msgstr "معلومة"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "اختصار لوحة المفاتيح ما مخصصش ولا مخصص كتر من مرة"
+
+msgid "License information"
+msgstr "معلومات ديال الترخيص"
+
+msgid "Limit of free disk space"
+msgstr "حد المساحةالكافية"
+
+msgid "Log"
+msgstr "سجل"
+
+msgid "Look for updates"
+msgstr "قلّب على التحديثات"
+
+msgid "Magnification"
+msgstr "تكبير"
+
+msgid "Megabyte"
+msgstr "ميغابايت"
+
+msgid "Minimized when recording starts"
+msgstr "كيتصغّر ملّي كيبدا التسجيل"
+
+msgid "Minute"
+msgstr "دقيقة"
+
+msgid "Minutes"
+msgstr "دقايق"
+
+msgid "No filemanager found."
+msgstr "ملقينا تا مدير ملفات"
+
+msgid "Not available"
+msgstr "غير متوفر"
+
+msgid "OFF"
+msgstr "طافي"
+
+msgid "ON"
+msgstr "خدام"
+
+msgid "Open folder"
+msgstr "فتح المجلد"
+
+msgid "Pause"
+msgstr "وقفة مؤقتة"
+
+msgid "Play"
+msgstr "بدا"
+
+msgid "Play last record"
+msgstr "بدا آخر تسجيل"
+
+msgid "Player"
+msgstr "مشغل"
+
+msgid "Please install a filemanager."
+msgstr "عفاك انستالي شي مدير ملفات"
+
+msgid "Record Time:"
+msgstr "وقت ديال التسجيل"
+
+msgid "Reset"
+msgstr "إعادة الضبط"
+
+msgid "Reset all settings at the next start"
+msgstr "إعادة ضبط جميع الإعدادات ملّي يعاود يخدم"
+
+msgid "Screencast"
+msgstr "تسجيل الشاشة"
+
+msgid "Second wait before recording"
+msgstr "ثانية ديال الإنتظار قبل التسجيل"
+
+msgid "Seconds"
+msgstr "ثواني"
+
+msgid "Seconds wait before recording"
+msgstr "ثواني ديال الإنتظار قبل ما يبدا التسجيل"
+
+msgid "Select one or more devices"
+msgstr "ختار جهاز واحد اولا كثر"
+
+msgid "Show in systray"
+msgstr "بيّن في علبة النظام"
+
+msgid "Snapshot"
+msgstr "لقطة ديال الشاشة"
+
+msgid "Sourcecode"
+msgstr "الكود مصڈر"
+
+msgid "Start"
+msgstr "بدا"
+
+msgid "Start the timer"
+msgstr "بدا الكرونومتر"
+
+msgid "Starts minimized"
+msgstr "كيبدا مصغّر"
+
+msgid "Stop"
+msgstr "وقف"
+
+msgid "Stop recording after"
+msgstr "وقف التسجيل من بعد"
+
+msgid "The free disk space limit is reached."
+msgstr "المساحة لي خاوية فالديسك وصلت للحد ديالها"
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "التسجيل مبداش مكاينش المساحة الكافية فالديسك"
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "التسجيل تحبس، مكاينش مساحة كافية"
+
+msgid "The setup was successful."
+msgstr "التنصيب داز بنجاح"
+
+msgid "Translations"
+msgstr "ترجمات"
+
+msgid "Video"
+msgstr "فيديو"
+
+msgid "Video size:"
+msgstr "حجم ديال الفيديو"
+
+msgid "Videocodec"
+msgstr "مشفر الفيديو"
+
+msgid "Videopath"
+msgstr "مسار ديال الفيديو"
+
+msgid "Warning"
+msgstr "تحذير"
+
+msgid "Window"
+msgstr "نافذة"

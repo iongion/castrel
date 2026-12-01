@@ -1,0 +1,30 @@
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="/"><img src="/icon.svg" alt="" width="28" height="28"><span>{{ site.name }}</span></a>
+      <p class="dim">Free software for GNOME, licensed under the GNU GPL version 2 only.</p>
+    </div>
+    <nav aria-label="Castrel">
+      <h2>Castrel</h2>
+      <a href="/features/">Features</a>
+      <a href="/install/">Install</a>
+      <a href="/build/">Build from Source</a>
+    </nav>
+    <nav aria-label="Help">
+      <h2>Help</h2>
+      <a href="/help/">User Guide</a>
+      <a href="/help/shortcuts/">Keyboard Shortcuts</a>
+      <a href="/faq/">FAQ and Troubleshooting</a>
+    </nav>
+    <nav aria-label="Project">
+      <h2>Project</h2>
+      <a href="{{ site.repo }}">Source Code</a>
+      <a href="{{ site.issues }}">Report an Issue</a>
+      <a href="{{ site.repo }}/blob/main/CREDITS.md">Credits</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bar dim">
+    <span>© 2026 the Castrel authors · {{ site.license }}</span>
+    <span>Version {{ site.version }}</span>
+  </div>
+</footer>

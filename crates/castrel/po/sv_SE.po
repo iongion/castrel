@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sv_SE\n"
+"X-Language-Name: Swedish  ( Sweden )\n"
+
+msgid "Area"
+msgstr "Område"
+
+msgid "Assigned shortcut keys."
+msgstr "Tilldelade snabbtangenter"
+
+msgid "Audio"
+msgstr "Ljud"
+
+msgid "Audiocodec"
+msgstr "Ljudkodek"
+
+msgid "Automatically"
+msgstr "Automatiskt"
+
+msgid "Available"
+msgstr "Tillgänglig"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Close this window and start Castrel again."
+msgstr "Stäng detta fönster och starta Castrel igen."
+
+msgid "Continue"
+msgstr "Fortsätt"
+
+msgid "Copyright and license from pictures"
+msgstr "Copyright och licens från bilder"
+
+msgid "Countdown"
+msgstr "Nedräkning"
+
+msgid "Create images of tabs "
+msgstr "Skapa bilder av flikar"
+
+msgid "Dialog"
+msgstr "Dialog"
+
+msgid "Do not record mouse cursor"
+msgstr "Spela inte in muspekaren"
+
+msgid "Donate"
+msgstr "Donera"
+
+msgid "Exit"
+msgstr "Avsluta"
+
+msgid "Folder"
+msgstr "Mapp"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Frames"
+msgstr "Bildrutor"
+
+msgid "Free disk space:"
+msgstr "Ledigt diskutrymme:"
+
+msgid "Fullscreen"
+msgstr "Helskärm"
+
+msgid "Global keyboard shortcuts"
+msgstr "Systemövergripande tangentbordsgenvägar"
+
+msgid "Have fun with Castrel"
+msgstr "Ha så kul med Castrel"
+
+msgid "Help"
+msgstr "Hjälp"
+
+msgid "Hide this window"
+msgstr "Dölj det här fönstret"
+
+msgid "Homepage"
+msgstr "Hemsida"
+
+msgid "Hour"
+msgstr "Timma"
+
+msgid "Hours"
+msgstr "Timmar"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Om den visas som tilldelad men inte fungerar, används den av ett annat program."
+
+msgid "Imagepath"
+msgstr "Bildsökväg"
+
+msgid "Information"
+msgstr "Information"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Ej tilldelade snabbtangenter eller tilldelade mer än en gång."
+
+msgid "License information"
+msgstr "Licensinformation"
+
+msgid "Limit of free disk space"
+msgstr "Gräns för ledigt diskutrymme"
+
+msgid "Log"
+msgstr "Logg"
+
+msgid "Look for updates"
+msgstr "Sök efter uppdateringar"
+
+msgid "Magnification"
+msgstr "Förstoringsglas"
+
+msgid "Megabyte"
+msgstr "Megabyte"
+
+msgid "Minimized when recording starts"
+msgstr "Minimerad när inspelning startar"
+
+msgid "Minute"
+msgstr "Minut"
+
+msgid "Minutes"
+msgstr "Minuter"
+
+msgid "No filemanager found."
+msgstr "Ingen filhanterare hittades."
+
+msgid "Not available"
+msgstr "Inte tillgänglig"
+
+msgid "OFF"
+msgstr "AV"
+
+msgid "ON"
+msgstr "PÅ"
+
+msgid "Open folder"
+msgstr "Öppna mapp"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Play"
+msgstr "Spela upp"
+
+msgid "Play last record"
+msgstr "Spela upp senaste inspelning"
+
+msgid "Player"
+msgstr "Spelare"
+
+msgid "Please install a filemanager."
+msgstr "Installera en filhanterare."
+
+msgid "Record Time:"
+msgstr "Inspelningstid:"
+
+msgid "Reset"
+msgstr "Återställ"
+
+msgid "Reset all settings at the next start"
+msgstr "Återställ alla inställningar vid nästa programstart"
+
+msgid "Screencast"
+msgstr "Skärminspelning"
+
+msgid "Second wait before recording"
+msgstr "Vänta x sekunder före inspelningsstart"
+
+msgid "Seconds"
+msgstr "Sekunder"
+
+msgid "Seconds wait before recording"
+msgstr "Sekunders väntetid före inspelning"
+
+msgid "Select one or more devices"
+msgstr "Välj en eller flera enheter"
+
+msgid "Show in systray"
+msgstr "Visa i systemfältet"
+
+msgid "Snapshot"
+msgstr "Ögonblicksbild"
+
+msgid "Sourcecode"
+msgstr "Källkod"
+
+msgid "Start"
+msgstr "Starta"
+
+msgid "Start the timer"
+msgstr "Starta tiduret"
+
+msgid "Starts minimized"
+msgstr "Starta minimerad"
+
+msgid "Stop"
+msgstr "Stoppa"
+
+msgid "Stop recording after"
+msgstr "Stoppa inspelningen efter"
+
+msgid "The free disk space limit is reached."
+msgstr "Det lediga diskutrymmet är slut."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Inspelningen är inte startad, det finns inte tillräckligt med ledigt diskutrymme."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Inspelningen har stoppats, det finns inte tillräckligt med ledigt diskutrymme."
+
+msgid "The setup was successful."
+msgstr "Installationen gick bra."
+
+msgid "Translations"
+msgstr "Översättningar"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video size:"
+msgstr "Videostorlek:"
+
+msgid "Videocodec"
+msgstr "Videokodek"
+
+msgid "Videopath"
+msgstr "Videosökväg"
+
+msgid "Warning"
+msgstr "Varning"
+
+msgid "Window"
+msgstr "Fönster"

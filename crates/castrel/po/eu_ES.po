@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: eu_ES\n"
+"X-Language-Name: Basque  ( Spain )\n"
+
+msgid "Area"
+msgstr "Eremua"
+
+msgid "Assigned shortcut keys."
+msgstr "Esleitutako laster-teklak"
+
+msgid "Audio"
+msgstr "Audioa"
+
+msgid "Audiocodec"
+msgstr "Audio-kodeka"
+
+msgid "Automatically"
+msgstr "Automatikoki"
+
+msgid "Available"
+msgstr "Eskuragarria"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Close this window and start Castrel again."
+msgstr "Itxi leiho hau eta hasi Castrel berriro."
+
+msgid "Continue"
+msgstr "Jarraitu"
+
+msgid "Copyright and license from pictures"
+msgstr "Irudien gaineko copyrighta eta lizentzia"
+
+msgid "Countdown"
+msgstr "Atzera-kontua"
+
+msgid "Create images of tabs "
+msgstr "Sortu fitxen irudiak"
+
+msgid "Dialog"
+msgstr "Elkarrizketa"
+
+msgid "Do not record mouse cursor"
+msgstr "Ez grabatu saguaren erakuslea"
+
+msgid "Donate"
+msgstr "Eman dirua"
+
+msgid "Exit"
+msgstr "Irten"
+
+msgid "Folder"
+msgstr "Karpeta"
+
+msgid "Format"
+msgstr "Formatua"
+
+msgid "Frames"
+msgstr "Fotogramak"
+
+msgid "Free disk space:"
+msgstr "Diskoko leku librea:"
+
+msgid "Fullscreen"
+msgstr "Pantaila osoa"
+
+msgid "Global keyboard shortcuts"
+msgstr "Laster-teklak"
+
+msgid "Have fun with Castrel"
+msgstr "Ondo pasa Castrel-rekin"
+
+msgid "Help"
+msgstr "Laguntza"
+
+msgid "Hide this window"
+msgstr "Ezkutatu leiho hau"
+
+msgid "Homepage"
+msgstr "Hasiera-orria"
+
+msgid "Hour"
+msgstr "Ordu"
+
+msgid "Hours"
+msgstr "Ordu"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Esleituta agertzen bada baina ez badabil, beste programa batek erabiltzen du."
+
+msgid "Imagepath"
+msgstr "Irudi-bidea"
+
+msgid "Information"
+msgstr "Informazioa"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Laster-tekla ez dago esleituta edo bat baino gehiago esleitu zaio."
+
+msgid "License information"
+msgstr "Lizentziaren informazioa"
+
+msgid "Limit of free disk space"
+msgstr "Diskoaren espazio librearen muga"
+
+msgid "Log"
+msgstr "Erregistroa"
+
+msgid "Look for updates"
+msgstr "Begiratu eguneraketak"
+
+msgid "Magnification"
+msgstr "Lupa"
+
+msgid "Megabyte"
+msgstr "Megabyte"
+
+msgid "Minimized when recording starts"
+msgstr "Minimizatu grabazioa hastean"
+
+msgid "Minute"
+msgstr "Minutu"
+
+msgid "Minutes"
+msgstr "Minutu"
+
+msgid "No filemanager found."
+msgstr "Ez da fitxategi-arakatzailerik aurkitu"
+
+msgid "Not available"
+msgstr "Ez eskuragarria"
+
+msgid "OFF"
+msgstr "ITZALI"
+
+msgid "ON"
+msgstr "PIZTU"
+
+msgid "Open folder"
+msgstr "Ireki karpeta"
+
+msgid "Pause"
+msgstr "Pausatu"
+
+msgid "Play"
+msgstr "Erreproduzitu"
+
+msgid "Play last record"
+msgstr "Erreproduzitu grabatutako azkena"
+
+msgid "Player"
+msgstr "Erreproduzigailua"
+
+msgid "Please install a filemanager."
+msgstr "Instalatu fitxategi-arakatzaile bat."
+
+msgid "Record Time:"
+msgstr "Grabazio denbora:"
+
+msgid "Reset"
+msgstr "Berrezarri"
+
+msgid "Reset all settings at the next start"
+msgstr "Leheneratu ezarpen guztiak abiatzen den hurrengoan"
+
+msgid "Screencast"
+msgstr "Pantaila-grabazioa"
+
+msgid "Second wait before recording"
+msgstr "Segundo hauen ondoren hasi grabatzen"
+
+msgid "Seconds"
+msgstr "Segundo"
+
+msgid "Seconds wait before recording"
+msgstr "Segundo hauen ondoren hasi grabatzen"
+
+msgid "Select one or more devices"
+msgstr "Hautatu gailu bat edo gehiago"
+
+msgid "Show in systray"
+msgstr "Erakutsi erretiluan"
+
+msgid "Snapshot"
+msgstr "Pantaila argazkia"
+
+msgid "Sourcecode"
+msgstr "Iturburu-kodea"
+
+msgid "Start"
+msgstr "Hasi"
+
+msgid "Start the timer"
+msgstr "Abiatu tenporizadorea"
+
+msgid "Starts minimized"
+msgstr "Abiatu minimizatuta"
+
+msgid "Stop"
+msgstr "Gelditu"
+
+msgid "Stop recording after"
+msgstr "Gelditu grabazioa denbora honen ondoren"
+
+msgid "The free disk space limit is reached."
+msgstr "Diskoaren espazio librea bukatu da."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Grabazioa ez da hasi, ez dago nahikoa tokirik diskoan."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Grabazioa gelditu da, ez dago espazio libre nahikorik."
+
+msgid "The setup was successful."
+msgstr "Konfigurazioa arrakastatsua izan da."
+
+msgid "Translations"
+msgstr "Itzulpenak"
+
+msgid "Video"
+msgstr "Bideoa"
+
+msgid "Video size:"
+msgstr "Bideoaren tamaina:"
+
+msgid "Videocodec"
+msgstr "Bideo-kodeka"
+
+msgid "Videopath"
+msgstr "Bideoaren bidea"
+
+msgid "Warning"
+msgstr "Abisua"
+
+msgid "Window"
+msgstr "Leihoa"

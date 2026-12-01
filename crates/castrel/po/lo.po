@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lo\n"
+"X-Language-Name: Lao\n"
+
+msgid "Area"
+msgstr "ພື້ນທີ່"
+
+msgid "Assigned shortcut keys."
+msgstr "ໄດ້ກຳນົດຄີລັດແລ້ວ."
+
+msgid "Audio"
+msgstr "ສຽງ"
+
+msgid "Audiocodec"
+msgstr "ຕົວເຂົ້າລະຫັດສຽງ (Audiocodec)"
+
+msgid "Automatically"
+msgstr "ອັດຕະໂນມັດ"
+
+msgid "Available"
+msgstr "ໃຊ້ງານໄດ້"
+
+msgid "Camera"
+msgstr "ກ້ອງ"
+
+msgid "Close this window and start Castrel again."
+msgstr "ປິດໜ້າຕ່າງນີ້ ແລະ ເລີ່ມ Castrel ໃໝ່ອີກຄັ້ງ."
+
+msgid "Continue"
+msgstr "ສືບຕໍ່"
+
+msgid "Copyright and license from pictures"
+msgstr "ລິຂະສິດ ແລະ ໃບອະນຸຍາດຈາກຮູບພາບ"
+
+msgid "Countdown"
+msgstr "ນັບຖອຍຫຼັງ"
+
+msgid "Create images of tabs "
+msgstr "ສ້າງຮູບພາບຈາກແຖບ "
+
+msgid "Dialog"
+msgstr "ກ່ອງໂຕ້ຕອບ"
+
+msgid "Do not record mouse cursor"
+msgstr "ບໍ່ບັນທຶກເຄີເຊີເມົ້າສ໌"
+
+msgid "Donate"
+msgstr "ບໍລິຈາກ"
+
+msgid "Exit"
+msgstr "ອອກ"
+
+msgid "Folder"
+msgstr "ໂຟລເດີ"
+
+msgid "Format"
+msgstr "ຮູບແບບ"
+
+msgid "Frames"
+msgstr "ເຟຣມ"
+
+msgid "Free disk space:"
+msgstr "ເນື້ອທີ່ວ່າງໃນດິສກ໌:"
+
+msgid "Fullscreen"
+msgstr "ເຕັມຈໍ"
+
+msgid "Global keyboard shortcuts"
+msgstr "ຄີລັດທົ່ວລະບົບ"
+
+msgid "Have fun with Castrel"
+msgstr "ຂໍໃຫ້ມີຄວາມສຸກກັບ Castrel"
+
+msgid "Help"
+msgstr "ຊ່ວຍເຫຼືອ"
+
+msgid "Hide this window"
+msgstr "ເຊື່ອງໜ້າຕ່າງນີ້"
+
+msgid "Homepage"
+msgstr "ໜ້າຫຼັກ"
+
+msgid "Hour"
+msgstr "ຊົ່ວໂມງ"
+
+msgid "Hours"
+msgstr "ຊົ່ວໂມງ"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "ຖ້າມັນສະແດງວ່າກຳນົດແລ້ວແຕ່ໃຊ້ບໍ່ໄດ້, ໝາຍຄວາມວ່າມັນຖືກໃຊ້ໂດຍໂປຣແກຣມອື່ນຢູ່."
+
+msgid "Imagepath"
+msgstr "ທີ່ຢູ່ເກັບຮູບພາບ"
+
+msgid "Information"
+msgstr "ຂໍ້ມູນ"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "ຄີລັດຍັງບໍ່ຖືກກຳນົດ ຫຼື ຖືກກຳນົດຊ້ຳກັນ."
+
+msgid "License information"
+msgstr "ຂໍ້ມູນໃບອະນຸຍາດ"
+
+msgid "Limit of free disk space"
+msgstr "ຈຳກັດເນື້ອທີ່ວ່າງໃນດິສກ໌"
+
+msgid "Log"
+msgstr "ບັນທຶກ (Log)"
+
+msgid "Look for updates"
+msgstr "ກວດຫາອັບເດດ"
+
+msgid "Magnification"
+msgstr "ແວ່ນຂະຫຍາຍ"
+
+msgid "Megabyte"
+msgstr "ເມກາໄບຕ໌"
+
+msgid "Minimized when recording starts"
+msgstr "ຫຍໍ້ລົງເມື່ອເລີ່ມການບັນທຶກ"
+
+msgid "Minute"
+msgstr "ນາທີ"
+
+msgid "Minutes"
+msgstr "ນາທີ"
+
+msgid "No filemanager found."
+msgstr "ບໍ່ພົບໂປຣແກຣມຈັດການໄຟລ໌."
+
+msgid "Not available"
+msgstr "ໃຊ້ງານບໍ່ໄດ້"
+
+msgid "OFF"
+msgstr "ປິດ"
+
+msgid "ON"
+msgstr "ເປີດ"
+
+msgid "Open folder"
+msgstr "ເປີດໂຟລເດີ"
+
+msgid "Pause"
+msgstr "ພັກໄວ້"
+
+msgid "Play"
+msgstr "ຫຼິ້ນ"
+
+msgid "Play last record"
+msgstr "ຫຼິ້ນວິດີໂອທີ່ບັນທຶກລ່າສຸດ"
+
+msgid "Player"
+msgstr "ເຄື່ອງຫຼິ້ນ"
+
+msgid "Please install a filemanager."
+msgstr "ກະລຸນາຕິດຕັ້ງໂປຣແກຣມຈັດການໄຟລ໌."
+
+msgid "Record Time:"
+msgstr "ເວລາບັນທຶກ:"
+
+msgid "Reset"
+msgstr "ຕັ້ງຄ່າໃໝ່"
+
+msgid "Reset all settings at the next start"
+msgstr "ລ້າງການຕັ້ງຄ່າທັງໝົດໃນການເປີດຄັ້ງຕໍ່ໄປ"
+
+msgid "Screencast"
+msgstr "ການບັນທຶກໜ້າຈໍ"
+
+msgid "Second wait before recording"
+msgstr "ລໍຖ້າ (ວິນາທີ) ກ່ອນບັນທຶກ"
+
+msgid "Seconds"
+msgstr "ວິນາທີ"
+
+msgid "Seconds wait before recording"
+msgstr "ລໍຖ້າ (ວິນາທີ) ກ່ອນການບັນທຶກ"
+
+msgid "Select one or more devices"
+msgstr "ເລືອກອຸປະກອນໜຶ່ງ ຫຼື ຫຼາຍກວ່ານັ້ນ"
+
+msgid "Show in systray"
+msgstr "ສະແດງໃນຖາດລະບົບ (systray)"
+
+msgid "Snapshot"
+msgstr "ຖ່າຍພາບໜ້າຈໍ"
+
+msgid "Sourcecode"
+msgstr "ລະຫັດຕົ້ນສະບັບ (Sourcecode)"
+
+msgid "Start"
+msgstr "ເລີ່ມ"
+
+msgid "Start the timer"
+msgstr "ເລີ່ມຈັບເວລາ"
+
+msgid "Starts minimized"
+msgstr "ເລີ່ມແບບຫຍໍ້ລົງ"
+
+msgid "Stop"
+msgstr "ຢຸດ"
+
+msgid "Stop recording after"
+msgstr "ຢຸດການບັນທຶກຫຼັງຈາກ"
+
+msgid "The free disk space limit is reached."
+msgstr "ຮອດຂີດຈຳກັດຂອງເນື້ອທີ່ວ່າງໃນດິສກ໌ແລ້ວ."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "ການບັນທຶກບໍ່ໄດ້ເລີ່ມ, ເນື້ອທີ່ວ່າງໃນດິສກ໌ບໍ່ພຽງພໍ."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "ການບັນທຶກໄດ້ຢຸດລົງ, ເນື້ອທີ່ວ່າງໃນດິສກ໌ບໍ່ພຽງພໍ."
+
+msgid "The setup was successful."
+msgstr "ການຕິດຕັ້ງສຳເລັດແລ້ວ."
+
+msgid "Translations"
+msgstr "ການແປ"
+
+msgid "Video"
+msgstr "ວິດີໂອ"
+
+msgid "Video size:"
+msgstr "ຂະໜາດວິດີໂອ:"
+
+msgid "Videocodec"
+msgstr "ຕົວເຂົ້າລະຫັດວິດີໂອ (Videocodec)"
+
+msgid "Videopath"
+msgstr "ທີ່ຢູ່ເກັບວິດີໂອ"
+
+msgid "Warning"
+msgstr "ຄຳເຕືອນ"
+
+msgid "Window"
+msgstr "ໜ້າຕ່າງ"

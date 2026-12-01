@@ -1,0 +1,59 @@
+# Castrel on the GNOME 50 runtime (libadwaita 1.9, GTK 4.22, GStreamer 1.26 with pipewiresrc, gtk4paintablesink and the
+# VA plugin; x264enc through the runtime's codecs-extra extension, no openh264enc). Built with Meson, as GNOME apps
+# are; from the repository root: `make flatpak` (build and install for this user) or `make flatpak-bundle`.
+# The crates come vendored from cargo-sources.json (no network in the build, as on Flathub); after any change to
+# Cargo.lock: `make flatpak-sources`.
+id: io.github.iongion.Castrel
+runtime: org.gnome.Platform
+runtime-version: '50'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+  # libclang for bindgen (the PipeWire bindings the cursor halo reads the pointer with).
+  - org.freedesktop.Sdk.Extension.llvm21
+command: castrel
+finish-args:
+  - --socket=wayland
+  # The area overlay, the countdown bubble and the window pick card are XWayland windows above every other.
+  - --socket=x11
+  - --share=ipc
+  # GPU encoders (NVENC needs /dev/nvidia*, VA-API and Vulkan /dev/dri) and V4L2 cameras (/dev/video*): no narrower
+  # device covers them all.
+  - --device=all
+  # Sound devices, level meters and the mutter streams go straight to PipeWire.
+  - --filesystem=xdg-run/pipewire-0
+  # Recordings go to Videos, screenshots are re-saved next to the system tool's file in Pictures.
+  - --filesystem=xdg-videos
+  - --filesystem=xdg-pictures
+  # Area and "Click a Window" record through mutter without the share dialog, and the cursor halo reads the pointer
+  # from a second mutter stream (checked in a local build on GNOME 50: Area recorded with no dialog, halo drawn,
+  # NVENC through the NVIDIA GL extension); without it Castrel uses the portal and draws no halo.
+  - --talk-name=org.gnome.Mutter.ScreenCast
+  # The status icon.
+  - --talk-name=org.kde.StatusNotifierWatcher
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/llvm21/bin
+  prepend-ld-library-path: /usr/lib/sdk/llvm21/lib
+  env:
+    LIBCLANG_PATH: /usr/lib/sdk/llvm21/lib
+    # cargo/config.toml (from cargo-sources.json) points crates.io at the vendored copies.
+    CARGO_HOME: /run/build/castrel/cargo
+    CARGO_NET_OFFLINE: 'true'
+modules:
+  - name: castrel
+    buildsystem: meson
+    config-opts:
+      - --buildtype=release
+    sources:
+      - cargo-sources.json
+      - type: dir
+        path: ../..
+        skip:
+          - target
+          - temp
+          - website/node_modules
+          - website/dist
+          - build-flatpak
+          - .flatpak-builder
+          - _build
+          - dist

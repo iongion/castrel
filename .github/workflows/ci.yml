@@ -1,0 +1,71 @@
+name: CI
+
+# The gate for every pull request and push to main: rustfmt, clippy with warnings as errors, and the tests, built
+# against GNOME 50's libraries (libadwaita 1.9, GTK 4.22) in a Fedora 44 container, with the floor's Rust (1.92)
+# and the current stable, plus the 700-line rule. A second job (with Node.js) validates the desktop entry, the
+# AppStream metadata, the Markdown style and spelling, and the website. Every step is a Makefile target, so a local
+# `make check` runs the same gates.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust:
+    name: Rust ${{ matrix.rust }} — fmt, clippy, tests
+    runs-on: ubuntu-latest
+    container: fedora:44
+    strategy:
+      fail-fast: false
+      matrix:
+        rust: ["1.92", stable]
+    steps:
+      - name: Install the GNOME 50 development libraries
+        run: >-
+          dnf install -y --setopt=install_weak_deps=False
+          git gcc make python3 pkgconf-pkg-config libadwaita-devel gtk4-devel gstreamer1-devel
+          gstreamer1-plugins-base-devel pipewire-devel clang-devel
+      - name: Clone repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Use Rust ${{ matrix.rust }} (with rustfmt and clippy)
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: ${{ matrix.rust }}
+          components: rustfmt, clippy
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: ${{ matrix.rust }}
+      - name: Format
+        run: make format-check
+      - name: Clippy (warnings are errors)
+        run: make clippy
+      - name: No Rust file over 700 lines
+        run: make code-shape
+      - name: Tests
+        run: make test-unit
+
+  metadata:
+    name: Desktop entry, AppStream, docs, website
+    runs-on: ubuntu-latest
+    container: fedora:44
+    steps:
+      - name: Install the validators and Node.js
+        run: dnf install -y --setopt=install_weak_deps=False git make desktop-file-utils appstream nodejs npm
+      - name: Clone repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Desktop entry, AppStream metadata, versions
+        run: make qa
+      - name: Use the website's pnpm
+        run: npm install -g "$(node -p "require('./website/package.json').packageManager")"
+      - name: Markdown style and spelling
+        run: make markdownlint spell
+      - name: Website builds and its internal links resolve
+        run: make website-check

@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: th_TH\n"
+"X-Language-Name: Thai  ( Thailand )\n"
+
+msgid "Area"
+msgstr "พื้นที่"
+
+msgid "Assigned shortcut keys."
+msgstr "ปุ่ม shotcut ได้ถูกสร้างขึ้นแล้ว"
+
+msgid "Audio"
+msgstr "เสียง"
+
+msgid "Audiocodec"
+msgstr "ตัวถอดรหัสเสียง"
+
+msgid "Automatically"
+msgstr "อัตโนมัติ"
+
+msgid "Available"
+msgstr "พร้อม"
+
+msgid "Camera"
+msgstr "กล้อง"
+
+msgid "Close this window and start Castrel again."
+msgstr "ปิดหน้าต่างนี้และเปิดโปรแกรม Castrel ใหม่ "
+
+msgid "Continue"
+msgstr "ต่อ"
+
+msgid "Copyright and license from pictures"
+msgstr "Copyright and license from pictures"
+
+msgid "Countdown"
+msgstr "นับถอยหลัง"
+
+msgid "Create images of tabs "
+msgstr "สร้างภาพตัวอย่างดีไซน์ "
+
+msgid "Dialog"
+msgstr "ไดอะล็อก"
+
+msgid "Do not record mouse cursor"
+msgstr "ไม่ต้องแสดงเคอร์เซอร์"
+
+msgid "Donate"
+msgstr "บริจาค"
+
+msgid "Exit"
+msgstr "ออก"
+
+msgid "Folder"
+msgstr "โฟลเดอร์"
+
+msgid "Format"
+msgstr "รูปแบบ"
+
+msgid "Frames"
+msgstr "เฟรม"
+
+msgid "Free disk space:"
+msgstr "เพิ่มเนื้อที่ดิส"
+
+msgid "Fullscreen"
+msgstr "เต็มจอ"
+
+msgid "Global keyboard shortcuts"
+msgstr "ปุ่ม shotcut ทางลัด"
+
+msgid "Have fun with Castrel"
+msgstr "ขอให้สนุกกับการใช้งานโปรแกรม Castrel"
+
+msgid "Help"
+msgstr "ช่วยเหลือ"
+
+msgid "Hide this window"
+msgstr "ซ่อนหน้าต่างนี้ไว้"
+
+msgid "Homepage"
+msgstr "โฮมเพจ"
+
+msgid "Hour"
+msgstr "ชั่วโมง"
+
+msgid "Hours"
+msgstr "ชั่วโมง"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "หากปุ่ม shotcut ทางลัดถูกสร้างขึ้นแล้วและกดใช้งานไม่ได้ มันอาจทับกับโปรแกรมอื่นอยู่"
+
+msgid "Imagepath"
+msgstr "ตำแหน่งที่ใช้เก็บไฟล์ภาพ"
+
+msgid "Information"
+msgstr "สารสนเทศ"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "ปุ่ม shotcut นี้ยังไม่ได้กำหนดขึ้น หรืออาจถูกตั้งเป็นปุ่มคำสั่งทางลัดมากกว่า 1 คำสั่ง"
+
+msgid "License information"
+msgstr "ข้อมูลใบอนุญาตของโปรแกรม "
+
+msgid "Limit of free disk space"
+msgstr "จำกัดพื้นที่เหลือของดิส"
+
+msgid "Log"
+msgstr "ล็อค"
+
+msgid "Look for updates"
+msgstr "ตรวจการอัพเดท"
+
+msgid "Magnification"
+msgstr "เกาะติด"
+
+msgid "Megabyte"
+msgstr "เมกะไบต์"
+
+msgid "Minimized when recording starts"
+msgstr "ย่อหน้าต่างเมื่อเริ่มอัด"
+
+msgid "Minute"
+msgstr "นาที"
+
+msgid "Minutes"
+msgstr "นาที"
+
+msgid "No filemanager found."
+msgstr "ไม่พบ filemanager"
+
+msgid "Not available"
+msgstr "ไม่พร้อม"
+
+msgid "OFF"
+msgstr "ปิด"
+
+msgid "ON"
+msgstr "เปิด"
+
+msgid "Open folder"
+msgstr "เปิดโฟลเดอร์"
+
+msgid "Pause"
+msgstr "หยุดชั่วคราว"
+
+msgid "Play"
+msgstr "เล่น"
+
+msgid "Play last record"
+msgstr "เล่นวีดีโอล่าสุด"
+
+msgid "Player"
+msgstr "เครื่องเล่น"
+
+msgid "Please install a filemanager."
+msgstr "โปรดติดตั้ง filemanager"
+
+msgid "Record Time:"
+msgstr "เวลาอัด"
+
+msgid "Reset"
+msgstr "รีเซต"
+
+msgid "Reset all settings at the next start"
+msgstr "รีเซตเมื่อเริ่มโปรแกรมใหม่"
+
+msgid "Screencast"
+msgstr "แชร์หน้าจอ"
+
+msgid "Second wait before recording"
+msgstr "Second wait before recording"
+
+msgid "Seconds"
+msgstr "วินาที"
+
+msgid "Seconds wait before recording"
+msgstr "ตัวช่วยหน่วงเวลาก่อนกดบันทึกหน้าจอ"
+
+msgid "Select one or more devices"
+msgstr "เลือกอุปกรณ์"
+
+msgid "Show in systray"
+msgstr "แสดงในถาดระบบ"
+
+msgid "Snapshot"
+msgstr "จับภาพนิ่ง"
+
+msgid "Sourcecode"
+msgstr "รหัสต้นฉบับ"
+
+msgid "Start"
+msgstr "เริ่ม"
+
+msgid "Start the timer"
+msgstr "เวลาเริ่ม"
+
+msgid "Starts minimized"
+msgstr "เริ่มโปรแกรมแบบย่อ"
+
+msgid "Stop"
+msgstr "หยุด"
+
+msgid "Stop recording after"
+msgstr "หยุดอัดภาพก่อนที่"
+
+msgid "The free disk space limit is reached."
+msgstr "ดิสใกล้เต็ม"
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "การอัดภาพเริ่มไม่ได้ ไม่เหลือเนื้อที่สำหรับบันทึก"
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "หยุดอัดภาพ ไม่เหลือเนื้อที่สำหรับบันทึก"
+
+msgid "The setup was successful."
+msgstr "การติดตั้งเสร็จสมบูรณ์!"
+
+msgid "Translations"
+msgstr "การแปล"
+
+msgid "Video"
+msgstr "วีดีโอ"
+
+msgid "Video size:"
+msgstr "ขนาดวีดีโอ"
+
+msgid "Videocodec"
+msgstr "ตัวถอดรหัสวิดีโอ"
+
+msgid "Videopath"
+msgstr "พาธของวิดีโอ"
+
+msgid "Warning"
+msgstr "คำเตือน"
+
+msgid "Window"
+msgstr "หน้าต่าง"

@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: id_ID\n"
+"X-Language-Name: Indonesian  ( Indonesia )\n"
+
+msgid "Area"
+msgstr "Area"
+
+msgid "Assigned shortcut keys."
+msgstr "Tombol pintasan yang ditetapkan."
+
+msgid "Audio"
+msgstr "Suara"
+
+msgid "Audiocodec"
+msgstr "AudioCodec"
+
+msgid "Automatically"
+msgstr "Secara otomatis"
+
+msgid "Available"
+msgstr "Tersedia"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Close this window and start Castrel again."
+msgstr "Tutup jendela ini dan jalankan Castrel lagi."
+
+msgid "Continue"
+msgstr "Lanjutkan"
+
+msgid "Copyright and license from pictures"
+msgstr "Hak cipta dan lisensi dari gambar"
+
+msgid "Countdown"
+msgstr "Hitung Mundur"
+
+msgid "Create images of tabs "
+msgstr "Buat gambar tab"
+
+msgid "Dialog"
+msgstr "Percakapan"
+
+msgid "Do not record mouse cursor"
+msgstr "Jangan rekam kursor mouse"
+
+msgid "Donate"
+msgstr "Donasi"
+
+msgid "Exit"
+msgstr "Keluar"
+
+msgid "Folder"
+msgstr "Folder"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Frames"
+msgstr "Bingkai"
+
+msgid "Free disk space:"
+msgstr "Ruang disk kosong:"
+
+msgid "Fullscreen"
+msgstr "Layar penuh"
+
+msgid "Global keyboard shortcuts"
+msgstr "Pintasan keyboard global"
+
+msgid "Have fun with Castrel"
+msgstr "Bersenang-senanglah dengan Castrel"
+
+msgid "Help"
+msgstr "Bantuan"
+
+msgid "Hide this window"
+msgstr "Sembunyikan jendela ini"
+
+msgid "Homepage"
+msgstr "Beranda"
+
+msgid "Hour"
+msgstr "Jam"
+
+msgid "Hours"
+msgstr "Jam"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Jika ditampilkan ditugaskan tetapi tidak berfungsi, itu sedang digunakan oleh program lain."
+
+msgid "Imagepath"
+msgstr "Fotopath"
+
+msgid "Information"
+msgstr "Informasi"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Pintasan keyboard tidak ditetapkan atau ditetapkan lebih dari satu kali."
+
+msgid "License information"
+msgstr "Informasi lisensi"
+
+msgid "Limit of free disk space"
+msgstr "Batas ruang disk kosong"
+
+msgid "Log"
+msgstr "Catatan"
+
+msgid "Look for updates"
+msgstr "Cari pembaruan"
+
+msgid "Magnification"
+msgstr "Pembesaran"
+
+msgid "Megabyte"
+msgstr "Megabita"
+
+msgid "Minimized when recording starts"
+msgstr "Minimalkan jendela saat perekaman dimulai"
+
+msgid "Minute"
+msgstr "Menit"
+
+msgid "Minutes"
+msgstr "Menit"
+
+msgid "No filemanager found."
+msgstr "Tidak ada pengelola file yang ditemukan."
+
+msgid "Not available"
+msgstr "Tidak Tersedia"
+
+msgid "OFF"
+msgstr "MATI"
+
+msgid "ON"
+msgstr "NYALA"
+
+msgid "Open folder"
+msgstr "Buka folder"
+
+msgid "Pause"
+msgstr "Jeda"
+
+msgid "Play"
+msgstr "Mainkan"
+
+msgid "Play last record"
+msgstr "Putar rekaman terakhir"
+
+msgid "Player"
+msgstr "Pemain"
+
+msgid "Please install a filemanager."
+msgstr "Silakan instal pengelola file."
+
+msgid "Record Time:"
+msgstr "Waktu rekam:"
+
+msgid "Reset"
+msgstr "Atur Ulang"
+
+msgid "Reset all settings at the next start"
+msgstr "Setel ulang semua pengaturan di awal berikutnya"
+
+msgid "Screencast"
+msgstr "Siaran layar"
+
+msgid "Second wait before recording"
+msgstr "Tunggu kedua sebelum merekam"
+
+msgid "Seconds"
+msgstr "Detik"
+
+msgid "Seconds wait before recording"
+msgstr "Beberapa detik menunggu sebelum merekam"
+
+msgid "Select one or more devices"
+msgstr "Pilih satu atau lebih perangkat"
+
+msgid "Show in systray"
+msgstr "Tampilkan di systray"
+
+msgid "Snapshot"
+msgstr "Foto"
+
+msgid "Sourcecode"
+msgstr "Kode sumber"
+
+msgid "Start"
+msgstr "Mulai"
+
+msgid "Start the timer"
+msgstr "Mulai Timer"
+
+msgid "Starts minimized"
+msgstr "Mulai minimalkan jendela"
+
+msgid "Stop"
+msgstr "Berhenti"
+
+msgid "Stop recording after"
+msgstr "Berhenti merekam setelah"
+
+msgid "The free disk space limit is reached."
+msgstr "Batas ruang disk kosong tercapai."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Perekaman tidak dimulai, ruang disk kosong tidak cukup."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Perekaman dihentikan, ruang disk kosong tidak cukup."
+
+msgid "The setup was successful."
+msgstr "Penyiapan berhasil."
+
+msgid "Translations"
+msgstr "Terjemahan"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video size:"
+msgstr "Ukuran video:"
+
+msgid "Videocodec"
+msgstr "VideoCodec"
+
+msgid "Videopath"
+msgstr "Videopath"
+
+msgid "Warning"
+msgstr "Peringatan"
+
+msgid "Window"
+msgstr "Jendela"

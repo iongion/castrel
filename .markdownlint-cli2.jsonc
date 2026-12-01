@@ -1,0 +1,7 @@
+{
+  // Generated, downloaded and scratch trees are never linted; the website's pages are Nunjucks templates with
+  // shortcodes and raw HTML headings (linted as the built site by `make website-check` instead). CLAUDE.md is the one
+  // line that imports AGENTS.md.
+  "gitignore": ".gitignore",
+  "ignores": ["temp/**", "target/**", "_build/**", "dist/**", "website/**", "po/**", "CLAUDE.md"]
+}

@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja_JP\n"
+"X-Language-Name: Japanese  ( Japan )\n"
+
+msgid "Area"
+msgstr "範囲"
+
+msgid "Assigned shortcut keys."
+msgstr "割り当てられたショートカットキー"
+
+msgid "Audio"
+msgstr "オーディオ"
+
+msgid "Audiocodec"
+msgstr "音声コーデック"
+
+msgid "Automatically"
+msgstr "自動的に"
+
+msgid "Available"
+msgstr "利用可能"
+
+msgid "Camera"
+msgstr "カメラ"
+
+msgid "Close this window and start Castrel again."
+msgstr "このウィンドウを閉じてCastrelを再度起動してください。"
+
+msgid "Continue"
+msgstr "持続する"
+
+msgid "Copyright and license from pictures"
+msgstr "画像の著作権およびライセンス"
+
+msgid "Countdown"
+msgstr "カウントダウン"
+
+msgid "Create images of tabs "
+msgstr "タブのイメージを作成"
+
+msgid "Dialog"
+msgstr "ダイアログ"
+
+msgid "Do not record mouse cursor"
+msgstr "マウスカーソルを録画しない"
+
+msgid "Donate"
+msgstr "寄付"
+
+msgid "Exit"
+msgstr "終了する"
+
+msgid "Folder"
+msgstr "フォルダー"
+
+msgid "Format"
+msgstr "形式"
+
+msgid "Frames"
+msgstr "フレーム"
+
+msgid "Free disk space:"
+msgstr "空きディスク領域:"
+
+msgid "Fullscreen"
+msgstr "全画面"
+
+msgid "Global keyboard shortcuts"
+msgstr "共通キーボードショートカット"
+
+msgid "Have fun with Castrel"
+msgstr "Castrelをお楽しみください"
+
+msgid "Help"
+msgstr "ヘルプ"
+
+msgid "Hide this window"
+msgstr "このウィンドウを隠す"
+
+msgid "Homepage"
+msgstr "ホームページ"
+
+msgid "Hour"
+msgstr "時間"
+
+msgid "Hours"
+msgstr "時"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "もし、割り当てられたように見えるのに動作しない場合は、他のプログラムによって使用されている可能性があります。"
+
+msgid "Imagepath"
+msgstr "画像のパス"
+
+msgid "Information"
+msgstr "情報"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "一度割り当てられたキーを他のショートカットに割り当てることはできません。"
+
+msgid "License information"
+msgstr "ライセンス情報"
+
+msgid "Limit of free disk space"
+msgstr "空きディスク容量の制限"
+
+msgid "Log"
+msgstr "ログ"
+
+msgid "Look for updates"
+msgstr "更新を確認"
+
+msgid "Magnification"
+msgstr "拡大"
+
+msgid "Megabyte"
+msgstr "メガバイト"
+
+msgid "Minimized when recording starts"
+msgstr "録画開始時に最小化"
+
+msgid "Minute"
+msgstr "分"
+
+msgid "Minutes"
+msgstr "分"
+
+msgid "No filemanager found."
+msgstr "ファイルマネージャーが見つかりません"
+
+msgid "Not available"
+msgstr "利用不可"
+
+msgid "OFF"
+msgstr "オフ"
+
+msgid "ON"
+msgstr "オン"
+
+msgid "Open folder"
+msgstr "フォルダーを開く"
+
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "Play"
+msgstr "再生"
+
+msgid "Play last record"
+msgstr "最後の録画を再生する"
+
+msgid "Player"
+msgstr "プレーヤー"
+
+msgid "Please install a filemanager."
+msgstr "ファイルマネージャーをインストールしてください"
+
+msgid "Record Time:"
+msgstr "録画時間:"
+
+msgid "Reset"
+msgstr "リセット"
+
+msgid "Reset all settings at the next start"
+msgstr "次回起動時にすべての設定をリセットする"
+
+msgid "Screencast"
+msgstr "スクリーンキャスト"
+
+msgid "Second wait before recording"
+msgstr "録画前の秒数"
+
+msgid "Seconds"
+msgstr "秒"
+
+msgid "Seconds wait before recording"
+msgstr "記録開始までの待機秒数"
+
+msgid "Select one or more devices"
+msgstr "一つ以上のデバイスを選択"
+
+msgid "Show in systray"
+msgstr "システムトレイに表示"
+
+msgid "Snapshot"
+msgstr "スナップショット"
+
+msgid "Sourcecode"
+msgstr "ソースコード"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Start the timer"
+msgstr "指定時刻に開始"
+
+msgid "Starts minimized"
+msgstr "最小化して開始"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Stop recording after"
+msgstr "指定時間後に録画終了"
+
+msgid "The free disk space limit is reached."
+msgstr "空きディスク領域が制限に達しました。"
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "録画が開始できません。十分なディスク領域がありません。"
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "録画を中止しました。ディスク領域が不足しています。"
+
+msgid "The setup was successful."
+msgstr "初期設定は完了しました。"
+
+msgid "Translations"
+msgstr "翻訳"
+
+msgid "Video"
+msgstr "ビデオ"
+
+msgid "Video size:"
+msgstr "動画サイズ"
+
+msgid "Videocodec"
+msgstr "動画コーデック"
+
+msgid "Videopath"
+msgstr "ビデオ保存パス"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Window"
+msgstr "ウィンドウ"

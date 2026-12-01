@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nb\n"
+"X-Language-Name: Norwegian Bokmål\n"
+
+msgid "Area"
+msgstr "Område"
+
+msgid "Assigned shortcut keys."
+msgstr "Tildelte snarvei taster."
+
+msgid "Audio"
+msgstr "Lyd"
+
+msgid "Audiocodec"
+msgstr "Lydkodek"
+
+msgid "Automatically"
+msgstr "Automatisk"
+
+msgid "Available"
+msgstr "Tilgjengelig"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Close this window and start Castrel again."
+msgstr "Lukk dette vinduet og start Castrel på nytt."
+
+msgid "Continue"
+msgstr "Fortsett"
+
+msgid "Copyright and license from pictures"
+msgstr "Opphavsrett og lisens fra bilder"
+
+msgid "Countdown"
+msgstr "Nedtelling"
+
+msgid "Create images of tabs "
+msgstr "Lag bilder av faner"
+
+msgid "Dialog"
+msgstr "Dialog"
+
+msgid "Do not record mouse cursor"
+msgstr "ikke ta opp musepeker"
+
+msgid "Donate"
+msgstr "Donasjon"
+
+msgid "Exit"
+msgstr "Avslutt"
+
+msgid "Folder"
+msgstr "Mappe"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Frames"
+msgstr "Rammer"
+
+msgid "Free disk space:"
+msgstr "Ledig diskplass:"
+
+msgid "Fullscreen"
+msgstr "Fullskjerm"
+
+msgid "Global keyboard shortcuts"
+msgstr "Globale tastatur snarveier"
+
+msgid "Have fun with Castrel"
+msgstr "Ha det gøy med Castrel"
+
+msgid "Help"
+msgstr "Hjelp"
+
+msgid "Hide this window"
+msgstr "Skjul dette vinduet"
+
+msgid "Homepage"
+msgstr "Hjemmeside"
+
+msgid "Hour"
+msgstr "Time"
+
+msgid "Hours"
+msgstr "Timer"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Hvis den vises som tildelt, men ikke virker, er den i bruk av et annet program."
+
+msgid "Imagepath"
+msgstr "Bildesti"
+
+msgid "Information"
+msgstr "Informasjon"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Tastesnarvei ikke tildelt eller tildelt mer enn en gang."
+
+msgid "License information"
+msgstr "Lisensinformasjon"
+
+msgid "Limit of free disk space"
+msgstr "Grense for ledig diskplass."
+
+msgid "Log"
+msgstr "Logg"
+
+msgid "Look for updates"
+msgstr "Se etter oppdateringer"
+
+msgid "Magnification"
+msgstr "Forstørrelse"
+
+msgid "Megabyte"
+msgstr "Megabyte"
+
+msgid "Minimized when recording starts"
+msgstr "Minimert når opptak starter"
+
+msgid "Minute"
+msgstr "Minutt"
+
+msgid "Minutes"
+msgstr "Minutter"
+
+msgid "No filemanager found."
+msgstr "Ingen filutforsker funnet."
+
+msgid "Not available"
+msgstr "Ikke tilgjengelig"
+
+msgid "OFF"
+msgstr "AV"
+
+msgid "ON"
+msgstr "PÅ"
+
+msgid "Open folder"
+msgstr "Åpne mappe"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Play"
+msgstr "Spille"
+
+msgid "Play last record"
+msgstr "Spill av siste opptak"
+
+msgid "Player"
+msgstr "Spiller"
+
+msgid "Please install a filemanager."
+msgstr "Vennligst installere en filutforsker."
+
+msgid "Record Time:"
+msgstr "Opptakstid:"
+
+msgid "Reset"
+msgstr "Nullstille"
+
+msgid "Reset all settings at the next start"
+msgstr "Nullstille alle innstillinger ved neste oppstart"
+
+msgid "Screencast"
+msgstr "Skjermopptak"
+
+msgid "Second wait before recording"
+msgstr "Sekund venting før opptak"
+
+msgid "Seconds"
+msgstr "Sekunder"
+
+msgid "Seconds wait before recording"
+msgstr "Sekunder venter før opptak"
+
+msgid "Select one or more devices"
+msgstr "Velg én til flere enheter"
+
+msgid "Show in systray"
+msgstr "Vis i systemstatusfeltet"
+
+msgid "Snapshot"
+msgstr "Øyeblikksbilde"
+
+msgid "Sourcecode"
+msgstr "Sourcekode"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Start the timer"
+msgstr "Start timeren"
+
+msgid "Starts minimized"
+msgstr "Starter minimert"
+
+msgid "Stop"
+msgstr "Stoppe"
+
+msgid "Stop recording after"
+msgstr "Stopp opptak etter"
+
+msgid "The free disk space limit is reached."
+msgstr "Ledig diskplass grense nådd."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Opptaket har ikke startet, for lite ledig diskplass."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Opptaket ble stoppet, for lite ledig diskplass."
+
+msgid "The setup was successful."
+msgstr "Oppsettet var vellykket."
+
+msgid "Translations"
+msgstr "Oversettelser"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video size:"
+msgstr "Videostørrelse:"
+
+msgid "Videocodec"
+msgstr "Videokodek"
+
+msgid "Videopath"
+msgstr "Video Sti"
+
+msgid "Warning"
+msgstr "Advarsel"
+
+msgid "Window"
+msgstr "Vindu"

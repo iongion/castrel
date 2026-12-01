@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ro\n"
+"X-Language-Name: Romanian\n"
+
+msgid "Area"
+msgstr "Arie"
+
+msgid "Assigned shortcut keys."
+msgstr "Tastele de comandă rapidă alocate."
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Audiocodec"
+msgstr "Codec audio"
+
+msgid "Automatically"
+msgstr "Automat"
+
+msgid "Available"
+msgstr "Disponibil"
+
+msgid "Camera"
+msgstr "Cameră"
+
+msgid "Close this window and start Castrel again."
+msgstr "Închide fereastra și repornește Castrel "
+
+msgid "Continue"
+msgstr "Continuă"
+
+msgid "Copyright and license from pictures"
+msgstr "Drepturi de autor și licență din imagini"
+
+msgid "Countdown"
+msgstr "Numărătoare inversă"
+
+msgid "Create images of tabs "
+msgstr "Creați imagini cu file"
+
+msgid "Dialog"
+msgstr "Dialog"
+
+msgid "Do not record mouse cursor"
+msgstr "Nu înregistra cursorul de maus"
+
+msgid "Donate"
+msgstr "Donează"
+
+msgid "Exit"
+msgstr "Ieșire"
+
+msgid "Folder"
+msgstr "Dosar"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Frames"
+msgstr "Cadre"
+
+msgid "Free disk space:"
+msgstr "Spațiu liber pe disc"
+
+msgid "Fullscreen"
+msgstr "Pe tot ecranul"
+
+msgid "Global keyboard shortcuts"
+msgstr "Comenzi rapide globale de la tastatură"
+
+msgid "Have fun with Castrel"
+msgstr "Bucura-te de Castrel"
+
+msgid "Help"
+msgstr "Ajutor"
+
+msgid "Hide this window"
+msgstr "Ascunde fereastra"
+
+msgid "Homepage"
+msgstr "Pagina de pornire"
+
+msgid "Hour"
+msgstr "Oră"
+
+msgid "Hours"
+msgstr "Ore"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Dacă arată atribuit, dar nu funcționează, este folosit de un alt program."
+
+msgid "Imagepath"
+msgstr "Calea către imagine"
+
+msgid "Information"
+msgstr "Informaţii"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Comandă rapidă de la tastatură nu a fost atribuită sau atribuită de mai multe ori."
+
+msgid "License information"
+msgstr "Informații despre licență"
+
+msgid "Limit of free disk space"
+msgstr "Limită spaţiu liber pe disc"
+
+msgid "Log"
+msgstr "Jurnal"
+
+msgid "Look for updates"
+msgstr "Se caută actualizări"
+
+msgid "Magnification"
+msgstr "Mărire"
+
+msgid "Megabyte"
+msgstr "Megabyte"
+
+msgid "Minimized when recording starts"
+msgstr "Minimizează în timpul înregistrării"
+
+msgid "Minute"
+msgstr "Minut"
+
+msgid "Minutes"
+msgstr "Minute"
+
+msgid "No filemanager found."
+msgstr "Manager de fișiere lipsă"
+
+msgid "Not available"
+msgstr "Indisponibil"
+
+msgid "OFF"
+msgstr "Oprit"
+
+msgid "ON"
+msgstr "Pornit"
+
+msgid "Open folder"
+msgstr "Deschide dosar"
+
+msgid "Pause"
+msgstr "Pauză"
+
+msgid "Play"
+msgstr "Redă"
+
+msgid "Play last record"
+msgstr "Pornește ultima înregistrare"
+
+msgid "Player"
+msgstr "Player"
+
+msgid "Please install a filemanager."
+msgstr "Va rog să instalați un manager de fișiere"
+
+msgid "Record Time:"
+msgstr "Timp înregistrare:"
+
+msgid "Reset"
+msgstr "Reset"
+
+msgid "Reset all settings at the next start"
+msgstr "Resetează setările la următoarea pornire"
+
+msgid "Screencast"
+msgstr "Screencast"
+
+msgid "Second wait before recording"
+msgstr "Secunde înainte să pornească înregistrarea"
+
+msgid "Seconds"
+msgstr "Secunde"
+
+msgid "Seconds wait before recording"
+msgstr "Secunde înainte de înregistrare"
+
+msgid "Select one or more devices"
+msgstr "Selectează unul sau mai multe dispozitive"
+
+msgid "Show in systray"
+msgstr "Arată în tava de sistem"
+
+msgid "Snapshot"
+msgstr "Instantaneu"
+
+msgid "Sourcecode"
+msgstr "Cod sursă"
+
+msgid "Start"
+msgstr "Începe"
+
+msgid "Start the timer"
+msgstr "Pornește timpul"
+
+msgid "Starts minimized"
+msgstr "Pornește minimizat"
+
+msgid "Stop"
+msgstr "Oprește"
+
+msgid "Stop recording after"
+msgstr "Oprește înregistrarea după"
+
+msgid "The free disk space limit is reached."
+msgstr "Spațiu pe disc la limită"
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Spațiu insuficient pentru înregistrare"
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Înregistrare oprită, lipsă spațiu liber pe disc"
+
+msgid "The setup was successful."
+msgstr "Setare încheiată cu succes"
+
+msgid "Translations"
+msgstr "Traduceri"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video size:"
+msgstr "Dimensiune video:"
+
+msgid "Videocodec"
+msgstr "Codec video"
+
+msgid "Videopath"
+msgstr "Calea video"
+
+msgid "Warning"
+msgstr "Atenţie"
+
+msgid "Window"
+msgstr "Fereastră"

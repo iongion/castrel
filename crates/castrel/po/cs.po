@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+"X-Language-Name: Czech\n"
+
+msgid "Area"
+msgstr "Oblast"
+
+msgid "Assigned shortcut keys."
+msgstr "Přiřazené klávesové zkratky."
+
+msgid "Audio"
+msgstr "Zvuk"
+
+msgid "Audiocodec"
+msgstr "Audiokodek"
+
+msgid "Automatically"
+msgstr "Automaticky"
+
+msgid "Available"
+msgstr "Dostupné"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Close this window and start Castrel again."
+msgstr "Zavřete toto okno a spusťte Castrel znovu."
+
+msgid "Continue"
+msgstr "Pokračovat"
+
+msgid "Copyright and license from pictures"
+msgstr "Autorská práva a licence k obrázkům"
+
+msgid "Countdown"
+msgstr "Odpočet"
+
+msgid "Create images of tabs "
+msgstr "Vytvořit snímky karet"
+
+msgid "Dialog"
+msgstr "Dialog"
+
+msgid "Do not record mouse cursor"
+msgstr "Nenahrávat kurzor myši"
+
+msgid "Donate"
+msgstr "Přispět"
+
+msgid "Exit"
+msgstr "Odejít"
+
+msgid "Folder"
+msgstr "Složka"
+
+msgid "Format"
+msgstr "Formát"
+
+msgid "Frames"
+msgstr "Snímky"
+
+msgid "Free disk space:"
+msgstr "Volné místo na disku:"
+
+msgid "Fullscreen"
+msgstr "Celá obrazovka"
+
+msgid "Global keyboard shortcuts"
+msgstr "Globální klávesové zkratky"
+
+msgid "Have fun with Castrel"
+msgstr "Hezkou zábavu s Castrel"
+
+msgid "Help"
+msgstr "Nápověda"
+
+msgid "Hide this window"
+msgstr "Skrýt toto okno"
+
+msgid "Homepage"
+msgstr "Domovská stránka"
+
+msgid "Hour"
+msgstr "Hodiny"
+
+msgid "Hours"
+msgstr "hodinách"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Pokud je zobrazena jako přiřazená, ale nefunguje, používá ji jiný program."
+
+msgid "Imagepath"
+msgstr "Složka pro snímky"
+
+msgid "Information"
+msgstr "Informace"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Nepřiřazená nebo více než jednou přiřazená klávesová zkratka."
+
+msgid "License information"
+msgstr "Informace o licenci"
+
+msgid "Limit of free disk space"
+msgstr "Limit volného místa na disku"
+
+msgid "Log"
+msgstr "Provozní záznam"
+
+msgid "Look for updates"
+msgstr "Vyhledat aktualizace"
+
+msgid "Magnification"
+msgstr "Zvětšení"
+
+msgid "Megabyte"
+msgstr "megabajty"
+
+msgid "Minimized when recording starts"
+msgstr "Minimalizovat začátkem záznamu"
+
+msgid "Minute"
+msgstr "Minuty"
+
+msgid "Minutes"
+msgstr "minutách"
+
+msgid "No filemanager found."
+msgstr "Nebyl nalezen žádný správce souborů."
+
+msgid "Not available"
+msgstr "Nedostupné"
+
+msgid "OFF"
+msgstr "VYP"
+
+msgid "ON"
+msgstr "ZAP"
+
+msgid "Open folder"
+msgstr "Otevřít složku"
+
+msgid "Pause"
+msgstr "Pauza"
+
+msgid "Play"
+msgstr "Přehrát"
+
+msgid "Play last record"
+msgstr "Přehrát poslední záznam"
+
+msgid "Player"
+msgstr "Přehrávač"
+
+msgid "Please install a filemanager."
+msgstr "Nainstalujte správce souborů, prosím."
+
+msgid "Record Time:"
+msgstr "Doba záznamu:"
+
+msgid "Reset"
+msgstr "Resetovat"
+
+msgid "Reset all settings at the next start"
+msgstr "Obnovit při dalším spuštění všechna nastavení"
+
+msgid "Screencast"
+msgstr "Záznam obrazovky"
+
+msgid "Second wait before recording"
+msgstr "Prodleva spuštění záznamu v sekundách"
+
+msgid "Seconds"
+msgstr "sekundách"
+
+msgid "Seconds wait before recording"
+msgstr "Prodleva spuštění záznamu v sekundách"
+
+msgid "Select one or more devices"
+msgstr "Zvolte jedno nebo více zařízení"
+
+msgid "Show in systray"
+msgstr "Zobrazit v liště"
+
+msgid "Snapshot"
+msgstr "Momentka"
+
+msgid "Sourcecode"
+msgstr "Zdrojový kód"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Start the timer"
+msgstr "Spustit časovač"
+
+msgid "Starts minimized"
+msgstr "Spustit minimalizované"
+
+msgid "Stop"
+msgstr "Stop"
+
+msgid "Stop recording after"
+msgstr "Ukončit záznam po"
+
+msgid "The free disk space limit is reached."
+msgstr "Bylo dosaženo limitu volného místa na disku."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Záznam nebyl spuštěn z důvodu nedostatku volného místa na disku."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Záznam byl zastaven, na disku není volné místo."
+
+msgid "The setup was successful."
+msgstr "Nastavení proběhlo úspěšně."
+
+msgid "Translations"
+msgstr "Překlady"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video size:"
+msgstr "Velikost videa:"
+
+msgid "Videocodec"
+msgstr "Videokodek"
+
+msgid "Videopath"
+msgstr "Videostopa"
+
+msgid "Warning"
+msgstr "Varování"
+
+msgid "Window"
+msgstr "Okno"

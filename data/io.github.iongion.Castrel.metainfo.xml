@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.iongion.Castrel</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-only</project_license>
+  <name>Castrel</name>
+  <summary>Record the screen, a window or an area</summary>
+  <developer id="io.github.iongion">
+    <name>iongion</name>
+  </developer>
+  <description>
+    <p>
+      Castrel records your screen, a single window or an area of it, with sound from any PipeWire device and an
+      optional camera window, on GNOME with Wayland.
+    </p>
+    <ul>
+      <li>Pick a window by clicking it, or choose it from the system list</li>
+      <li>Draw an area that stays above every window and moves between monitors</li>
+      <li>Record any number of microphones and outputs, mixed or as separate tracks</li>
+      <li>MP4 or MKV, with H.264, H.265 or AV1; hardware encoders first, each tested before it is offered</li>
+      <li>Countdown, pause and resume, and a status icon with the recording controls</li>
+      <li>Screenshots through the system screenshot tool, in the image format you choose</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.iongion.Castrel.desktop</launchable>
+  <url type="homepage">https://iongion.github.io/castrel/</url>
+  <url type="help">https://iongion.github.io/castrel/help/</url>
+  <url type="bugtracker">https://github.com/iongion/castrel/issues</url>
+  <url type="vcs-browser">https://github.com/iongion/castrel</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Choose what to record, the sound devices and the video format</caption>
+      <image>https://iongion.github.io/castrel/img/screencast-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The camera window's look, shown inline before it opens</caption>
+      <image>https://iongion.github.io/castrel/img/camera-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Screenshot settings</caption>
+      <image>https://iongion.github.io/castrel/img/screenshot-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Dark style</caption>
+      <image>https://iongion.github.io/castrel/img/screencast-dark.png</image>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#99c1f1</color>
+    <color type="primary" scheme_preference="dark">#1a5fb4</color>
+  </branding>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.1" date="2026-12-01" type="stable">
+      <description>
+        <p>Records the screen, a window or an area with sound and a camera, and broadcasts live over RTMP or SRT.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl_NL\n"
+"X-Language-Name: Dutch  ( Netherlands )\n"
+
+msgid "Area"
+msgstr "Gebied"
+
+msgid "Assigned shortcut keys."
+msgstr "De sneltoetsen zijn toegewezen."
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Audiocodec"
+msgstr "Audiocodec"
+
+msgid "Automatically"
+msgstr "Automatisch"
+
+msgid "Available"
+msgstr "Beschikbaar"
+
+msgid "Camera"
+msgstr "Camera"
+
+msgid "Close this window and start Castrel again."
+msgstr "Sluit dit venster en herstart Castrel."
+
+msgid "Continue"
+msgstr "Hervatten"
+
+msgid "Copyright and license from pictures"
+msgstr "Copyright en licentie uit beelden"
+
+msgid "Countdown"
+msgstr "Aftellen"
+
+msgid "Create images of tabs "
+msgstr "Afbeeldingen maken van tabbladen"
+
+msgid "Dialog"
+msgstr "Dialoogvenster"
+
+msgid "Do not record mouse cursor"
+msgstr "Cursor verbergen"
+
+msgid "Donate"
+msgstr "Doneren"
+
+msgid "Exit"
+msgstr "Afsluiten"
+
+msgid "Folder"
+msgstr "Map"
+
+msgid "Format"
+msgstr "Formaat"
+
+msgid "Frames"
+msgstr "Frames"
+
+msgid "Free disk space:"
+msgstr "Vrije schijfruimte:"
+
+msgid "Fullscreen"
+msgstr "Schermvullend"
+
+msgid "Global keyboard shortcuts"
+msgstr "Globale sneltoetsen"
+
+msgid "Have fun with Castrel"
+msgstr "Veel plezier met Castrel"
+
+msgid "Help"
+msgstr "Hulp"
+
+msgid "Hide this window"
+msgstr "Venster verbergen"
+
+msgid "Homepage"
+msgstr "Website"
+
+msgid "Hour"
+msgstr "Uur"
+
+msgid "Hours"
+msgstr "Uur"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Als de sneltoets wordt aangeduid als toegewezen maar niet werkt, dan is de sneltoets reeds in gebruik door een ander programma."
+
+msgid "Imagepath"
+msgstr "Afbeeldingslocatie"
+
+msgid "Information"
+msgstr "Informatie"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "De sneltoets is niet of meer dan eens toegewezen."
+
+msgid "License information"
+msgstr "Licentie-informatie"
+
+msgid "Limit of free disk space"
+msgstr "Vrijeschijfruimtelimiet"
+
+msgid "Log"
+msgstr "Logboek"
+
+msgid "Look for updates"
+msgstr "Controleren op updates"
+
+msgid "Magnification"
+msgstr "Vergroting"
+
+msgid "Megabyte"
+msgstr "Megabyte"
+
+msgid "Minimized when recording starts"
+msgstr "Minimaliseren zodra opname start"
+
+msgid "Minute"
+msgstr "Minuut"
+
+msgid "Minutes"
+msgstr "Minuten"
+
+msgid "No filemanager found."
+msgstr "Er is geen bestandsbeheerder aangetroffen."
+
+msgid "Not available"
+msgstr "Niet beschikbaar"
+
+msgid "OFF"
+msgstr "UIT"
+
+msgid "ON"
+msgstr "AAN"
+
+msgid "Open folder"
+msgstr "Map openen"
+
+msgid "Pause"
+msgstr "Onderbreken"
+
+msgid "Play"
+msgstr "Afspelen"
+
+msgid "Play last record"
+msgstr "Recentste opname afspelen"
+
+msgid "Player"
+msgstr "Speler"
+
+msgid "Please install a filemanager."
+msgstr "Installeer een bestandsbeheerder."
+
+msgid "Record Time:"
+msgstr "Opnametijd:"
+
+msgid "Reset"
+msgstr "Standaardwaarden"
+
+msgid "Reset all settings at the next start"
+msgstr "Alle instellingen herstellen bij opnieuw opstarten"
+
+msgid "Screencast"
+msgstr "Screencast"
+
+msgid "Second wait before recording"
+msgstr "Aantal seconden voordat opname start"
+
+msgid "Seconds"
+msgstr "Seconden"
+
+msgid "Seconds wait before recording"
+msgstr "Aantal seconden voordat opname start"
+
+msgid "Select one or more devices"
+msgstr "Selecteer een of meerdere apparaten"
+
+msgid "Show in systray"
+msgstr "Tonen in systeemvak"
+
+msgid "Snapshot"
+msgstr "Schermfoto"
+
+msgid "Sourcecode"
+msgstr "Broncode"
+
+msgid "Start"
+msgstr "Starten"
+
+msgid "Start the timer"
+msgstr "Tijdklok starten"
+
+msgid "Starts minimized"
+msgstr "Geminimaliseerd starten"
+
+msgid "Stop"
+msgstr "Stoppen"
+
+msgid "Stop recording after"
+msgstr "Opname stoppen na"
+
+msgid "The free disk space limit is reached."
+msgstr "Het vrijeschijfruimtelimiet is bereikt."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "De opname kan niet worden gestart omdat er onvoldoende vrije schijfruimte is."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "De opname is gestopt omdat er onvoldoende vrije schijfruimte is."
+
+msgid "The setup was successful."
+msgstr "Het instellen is voltooid."
+
+msgid "Translations"
+msgstr "Vertalingen"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video size:"
+msgstr "Videoformaat:"
+
+msgid "Videocodec"
+msgstr "Videocodec"
+
+msgid "Videopath"
+msgstr "Videomap"
+
+msgid "Warning"
+msgstr "Waarschuwing"
+
+msgid "Window"
+msgstr "Venster"

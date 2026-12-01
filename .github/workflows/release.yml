@@ -1,0 +1,174 @@
+name: Release
+
+# Builds Castrel's Linux packages from a version tag (v<version from Cargo.toml>) and attaches them to a draft GitHub
+# release, which the owner reviews and publishes; publishing it deploys the website (pages.yml). Run by hand (workflow_dispatch) it
+# only builds the packages and keeps them as workflow artifacts.
+#   Flatpak bundle  GNOME 50 runtime (the primary format)
+#   .deb            Ubuntu 26.04 build: Ubuntu 26.04+, Debian testing/unstable
+#   .rpm            Fedora 44 build: Fedora 44+
+#   Arch package    from packaging/arch/PKGBUILD
+#   SHA256SUMS      the SHA-256 of each package (sha256sum -c --ignore-missing SHA256SUMS)
+# Each package is built for x86_64 and aarch64, natively on GitHub's x86_64 and arm64 runners.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  flatpak:
+    name: Flatpak bundle (GNOME 50, ${{ matrix.arch }})
+    strategy:
+      matrix:
+        include:
+          - { arch: x86_64, runner: ubuntu-latest }
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-50
+      options: --privileged
+    steps:
+      - name: Clone repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Read the version
+        run: echo "VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)" >> "$GITHUB_ENV"
+      - name: Build the bundle
+        uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3 # v6.8
+        with:
+          bundle: castrel-${{ env.VERSION }}-${{ matrix.arch }}.flatpak
+          manifest-path: packaging/flatpak/io.github.iongion.Castrel.yml
+          arch: ${{ matrix.arch }}
+          cache-key: flatpak-builder-${{ matrix.arch }}-${{ github.sha }}
+
+  deb:
+    name: Debian package (Ubuntu 26.04, ${{ matrix.arch }})
+    strategy:
+      matrix:
+        include:
+          - { arch: x86_64, runner: ubuntu-latest }
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    container: ubuntu:26.04
+    steps:
+      - name: Install the build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates curl git build-essential pkg-config dpkg-dev \
+            libadwaita-1-dev libgtk-4-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libpipewire-0.3-dev \
+            libclang-dev
+      - name: Clone repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Use Rust stable
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: stable
+      - name: Build
+        run: cargo build --release --locked -p castrel
+      - name: Package
+        run: |
+          cargo install cargo-deb --version 3.8.0 --locked
+          cargo deb -p castrel --no-build
+      - name: Keep the package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: deb-${{ matrix.arch }}
+          path: target/debian/*.deb
+          if-no-files-found: error
+
+  rpm:
+    name: RPM package (Fedora 44, ${{ matrix.arch }})
+    strategy:
+      matrix:
+        include:
+          - { arch: x86_64, runner: ubuntu-latest }
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    container: fedora:44
+    steps:
+      - name: Install the build dependencies
+        run: >-
+          dnf install -y --setopt=install_weak_deps=False git gcc pkgconf-pkg-config
+          libadwaita-devel gtk4-devel gstreamer1-devel gstreamer1-plugins-base-devel pipewire-devel clang-devel
+      - name: Clone repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Use Rust stable
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: stable
+      - name: Build
+        run: cargo build --release --locked -p castrel
+      - name: Package
+        run: |
+          cargo install cargo-generate-rpm --version 0.21.1 --locked
+          cargo generate-rpm -p crates/castrel
+      - name: Keep the package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: rpm-${{ matrix.arch }}
+          path: target/generate-rpm/*.rpm
+          if-no-files-found: error
+
+  arch:
+    name: Arch Linux package (${{ matrix.arch }})
+    strategy:
+      matrix:
+        include:
+          - { arch: x86_64, runner: ubuntu-latest, image: "archlinux:latest" }
+          # The official image is x86_64 only; Arch Linux ARM's own image runs natively on the arm64 runner.
+          - { arch: aarch64, runner: ubuntu-24.04-arm, image: "menci/archlinuxarm:latest" }
+    runs-on: ${{ matrix.runner }}
+    container: ${{ matrix.image }}
+    steps:
+      - name: Install git for the checkout
+        run: pacman -Syu --noconfirm --needed git
+      - name: Clone repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the package (support/package-arch.sh, as make arch does)
+        run: |
+          VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)
+          SRC="$GITHUB_WORKSPACE" DIST="$GITHUB_WORKSPACE/dist" VERSION="$VERSION" sh support/package-arch.sh
+      - name: Keep the package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: arch-${{ matrix.arch }}
+          path: dist/*.pkg.tar.zst
+          if-no-files-found: error
+
+  publish:
+    name: Draft the GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [flatpak, deb, rpm, arch]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Clone repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: The tag matches Cargo.toml's version
+        run: |
+          VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)
+          test "$GITHUB_REF_NAME" = "v$VERSION" || { echo "tag $GITHUB_REF_NAME, Cargo.toml $VERSION"; exit 1; }
+      - name: Collect the packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums of the packages (SHA256SUMS)
+        run: make checksums
+      - name: Draft the release with the packages
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        with:
+          draft: true
+          generate_release_notes: true
+          files: |
+            dist/*.flatpak
+            dist/*.deb
+            dist/*.rpm
+            dist/*.pkg.tar.zst
+            dist/SHA256SUMS

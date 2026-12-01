@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nn_NO\n"
+"X-Language-Name: Norwegian Nynorsk  ( Norway )\n"
+
+msgid "Area"
+msgstr "Område"
+
+msgid "Assigned shortcut keys."
+msgstr "Tildelte snarvegstastar"
+
+msgid "Audio"
+msgstr "Lyd"
+
+msgid "Audiocodec"
+msgstr "Lydkodek"
+
+msgid "Automatically"
+msgstr "Automatisk"
+
+msgid "Available"
+msgstr "Tilggjengeleg"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Close this window and start Castrel again."
+msgstr "Lat att vindauget og start Castrel på nytt."
+
+msgid "Continue"
+msgstr "Hald fram"
+
+msgid "Copyright and license from pictures"
+msgstr "Opphavsrett og lisens frå bilde"
+
+msgid "Countdown"
+msgstr "Nedteljing"
+
+msgid "Create images of tabs "
+msgstr "Lag bilde av faner"
+
+msgid "Dialog"
+msgstr "Dialog"
+
+msgid "Do not record mouse cursor"
+msgstr "Ikkje spel inn musepeikaren"
+
+msgid "Donate"
+msgstr "Donasjon"
+
+msgid "Exit"
+msgstr "Avslutt"
+
+msgid "Folder"
+msgstr "Mappe"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Frames"
+msgstr "Rammer"
+
+msgid "Free disk space:"
+msgstr "Ledig diskplass:"
+
+msgid "Fullscreen"
+msgstr "Fullskjerm"
+
+msgid "Global keyboard shortcuts"
+msgstr "Globale tastatursnarvegar"
+
+msgid "Have fun with Castrel"
+msgstr "Ha det artig med Castrel"
+
+msgid "Help"
+msgstr "Hjelp"
+
+msgid "Hide this window"
+msgstr "Gøym dette vindauget"
+
+msgid "Homepage"
+msgstr "Omsettingar"
+
+msgid "Hour"
+msgstr "Time"
+
+msgid "Hours"
+msgstr "Timar"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Om han blir vist som tildelt, men ikkje verkar, er han i bruk av eit anna program."
+
+msgid "Imagepath"
+msgstr "Bildesti"
+
+msgid "Information"
+msgstr "Informasjon"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Tastesnarveg ikkje tildelt, eller tildelt meir enn ein gong."
+
+msgid "License information"
+msgstr "Lisensinformasjon"
+
+msgid "Limit of free disk space"
+msgstr "Grense for ledig diskplass."
+
+msgid "Log"
+msgstr "Logg"
+
+msgid "Look for updates"
+msgstr "Sjå etter oppdateringar"
+
+msgid "Magnification"
+msgstr "Forstørring"
+
+msgid "Megabyte"
+msgstr "Megabyte"
+
+msgid "Minimized when recording starts"
+msgstr "Minimert når opptak startar"
+
+msgid "Minute"
+msgstr "Minutt"
+
+msgid "Minutes"
+msgstr "Minutt"
+
+msgid "No filemanager found."
+msgstr "Fann ingen filhandsamar."
+
+msgid "Not available"
+msgstr "Ikkje tilgjengeleg"
+
+msgid "OFF"
+msgstr "AV"
+
+msgid "ON"
+msgstr "PÅ"
+
+msgid "Open folder"
+msgstr "Opne mappe"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Play"
+msgstr "Spel av"
+
+msgid "Play last record"
+msgstr "Spel av siste opptak"
+
+msgid "Player"
+msgstr "Spelar"
+
+msgid "Please install a filemanager."
+msgstr "Installer ein filhandsamar."
+
+msgid "Record Time:"
+msgstr "Opptakstid:"
+
+msgid "Reset"
+msgstr "Still tilbake"
+
+msgid "Reset all settings at the next start"
+msgstr "Still tilbake alle innstillingar ved neste oppstart"
+
+msgid "Screencast"
+msgstr "Skjerminnspeling"
+
+msgid "Second wait before recording"
+msgstr "Sekund å vente før opptak"
+
+msgid "Seconds"
+msgstr "Sekund"
+
+msgid "Seconds wait before recording"
+msgstr "Sekund å vente før opptak"
+
+msgid "Select one or more devices"
+msgstr "Vel ei eller fleire einingar"
+
+msgid "Show in systray"
+msgstr "Vis i systemstatusfeltet"
+
+msgid "Snapshot"
+msgstr "Augeblinksbilde"
+
+msgid "Sourcecode"
+msgstr "Kjeldekode"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Start the timer"
+msgstr "Start the taimaren"
+
+msgid "Starts minimized"
+msgstr "Startar minimert"
+
+msgid "Stop"
+msgstr "Stopp"
+
+msgid "Stop recording after"
+msgstr "Stopp opptak etter"
+
+msgid "The free disk space limit is reached."
+msgstr "Grensa for ledig diskplass er nådd."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Opptaket har ikkje starta, det er ikkje nok ledig diskplass."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Opptaket vart stoppa, det er ikkje nok ledig diskplass"
+
+msgid "The setup was successful."
+msgstr "Vellykka oppsett."
+
+msgid "Translations"
+msgstr "Omsettingar"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video size:"
+msgstr "Videostorleik:"
+
+msgid "Videocodec"
+msgstr "Videokodek"
+
+msgid "Videopath"
+msgstr "Video-sti"
+
+msgid "Warning"
+msgstr "Åtvaring"
+
+msgid "Window"
+msgstr "Vindauge"

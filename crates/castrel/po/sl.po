@@ -1,0 +1,240 @@
+# Castrel translation; where it came from and its credits: CREDITS.md.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sl\n"
+"X-Language-Name: Slovenian\n"
+
+msgid "Area"
+msgstr "Območje"
+
+msgid "Assigned shortcut keys."
+msgstr "Dodeljene bližnjice tipk."
+
+msgid "Audio"
+msgstr "Zvok"
+
+msgid "Audiocodec"
+msgstr "Zvokovni kodek"
+
+msgid "Automatically"
+msgstr "Avtomatsko"
+
+msgid "Available"
+msgstr "Na voljo"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Close this window and start Castrel again."
+msgstr "Zapri to okno in ponovno zaženi Castrel."
+
+msgid "Continue"
+msgstr "Nadaljuj"
+
+msgid "Copyright and license from pictures"
+msgstr "Avtorske pravice in dovoljenja slik"
+
+msgid "Countdown"
+msgstr "Odštevalnik"
+
+msgid "Create images of tabs "
+msgstr "Ustvari slike zavihkov"
+
+msgid "Dialog"
+msgstr "Pogovorno okno"
+
+msgid "Do not record mouse cursor"
+msgstr "Ne snemaj kazalke miške"
+
+msgid "Donate"
+msgstr "Doniraj"
+
+msgid "Exit"
+msgstr "Končaj"
+
+msgid "Folder"
+msgstr "Mapa"
+
+msgid "Format"
+msgstr "Zapis"
+
+msgid "Frames"
+msgstr "Sličice"
+
+msgid "Free disk space:"
+msgstr "Prostor na disku:"
+
+msgid "Fullscreen"
+msgstr "Celozaslonski način"
+
+msgid "Global keyboard shortcuts"
+msgstr "Globalne bližnjice tipkovnice"
+
+msgid "Have fun with Castrel"
+msgstr "Zabavaj se z Castrel"
+
+msgid "Help"
+msgstr "Pomoč"
+
+msgid "Hide this window"
+msgstr "Skrij to okno"
+
+msgid "Homepage"
+msgstr "Spletna stran"
+
+msgid "Hour"
+msgstr "Ura"
+
+msgid "Hours"
+msgstr "H"
+
+msgid "If it shows assigned but does not work, it is being used by another program."
+msgstr "Če je prikazana dodeljena, ampak ne deluje, je v uporabi od drugega programa"
+
+msgid "Imagepath"
+msgstr "Pot datoteke"
+
+msgid "Information"
+msgstr "Podrobnosti"
+
+msgid "Keyboard shortcut not assigned or assigned more than once."
+msgstr "Bližnjica tipkovnice ni dodeljena ali pa je dodeljena več kot enkrat."
+
+msgid "License information"
+msgstr "Licenčne informacije"
+
+msgid "Limit of free disk space"
+msgstr "Omejitev prostora na disku"
+
+msgid "Log"
+msgstr "Dnevnik"
+
+msgid "Look for updates"
+msgstr "Poišči posodobitve"
+
+msgid "Magnification"
+msgstr "Povečava"
+
+msgid "Megabyte"
+msgstr "Megabajt"
+
+msgid "Minimized when recording starts"
+msgstr "Pomanjšaj, ko se snemanje začne"
+
+msgid "Minute"
+msgstr "Minuta"
+
+msgid "Minutes"
+msgstr "M"
+
+msgid "No filemanager found."
+msgstr "Ni najdenega upravljalnika datotek."
+
+msgid "Not available"
+msgstr "Ni na voljo"
+
+msgid "OFF"
+msgstr "IZKLJUČENO"
+
+msgid "ON"
+msgstr "VKLJUČENO"
+
+msgid "Open folder"
+msgstr "Odpri mapo"
+
+msgid "Pause"
+msgstr "Premor"
+
+msgid "Play"
+msgstr "Predvajaj"
+
+msgid "Play last record"
+msgstr "Predvajaj zadnji posnetek"
+
+msgid "Player"
+msgstr "Predvajalnik"
+
+msgid "Please install a filemanager."
+msgstr "Program za urejanje datotek je treba namestiti."
+
+msgid "Record Time:"
+msgstr "Čas snemanja"
+
+msgid "Reset"
+msgstr "Ponastavi"
+
+msgid "Reset all settings at the next start"
+msgstr "Ponastavi nastavitve ob naslednjem zagonu"
+
+msgid "Screencast"
+msgstr "Zaslonski posnetek"
+
+msgid "Second wait before recording"
+msgstr "Čas čakanja pred začetkom snemanja"
+
+msgid "Seconds"
+msgstr "S"
+
+msgid "Seconds wait before recording"
+msgstr "Čakanje v sekundah pred snemanjem"
+
+msgid "Select one or more devices"
+msgstr "Izbor ene ali več naprav"
+
+msgid "Show in systray"
+msgstr "Pokaži v sistemski vrstici"
+
+msgid "Snapshot"
+msgstr "Posnetek"
+
+msgid "Sourcecode"
+msgstr "Izvorna koda"
+
+msgid "Start"
+msgstr "Začni"
+
+msgid "Start the timer"
+msgstr "Začni časomer"
+
+msgid "Starts minimized"
+msgstr "Začni pomanjšano"
+
+msgid "Stop"
+msgstr "Zaustavi"
+
+msgid "Stop recording after"
+msgstr "Zaustavi snemanje po"
+
+msgid "The free disk space limit is reached."
+msgstr "Dosežena je omejitev prostora na disku."
+
+msgid "The recording is not started, not enough free disk space."
+msgstr "Snemanje ni začeto, ker ni dovolj prostora na disku."
+
+msgid "The recording was stopped, not enough free disk space."
+msgstr "Snemanje je zaustavljeno, ker ni dovolj prostora na disku."
+
+msgid "The setup was successful."
+msgstr "Namestitev je bila uspešna."
+
+msgid "Translations"
+msgstr "Prevodi"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video size:"
+msgstr "Velikost videa:"
+
+msgid "Videocodec"
+msgstr "Video kodek"
+
+msgid "Videopath"
+msgstr "Pot do videa"
+
+msgid "Warning"
+msgstr "Opozorilo"
+
+msgid "Window"
+msgstr "Okno"
