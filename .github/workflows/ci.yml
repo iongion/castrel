@@ -2,7 +2,7 @@ name: CI
 
 # The gate for every pull request and push to main: rustfmt, clippy with warnings as errors, and the tests, built
 # against GNOME 50's libraries (libadwaita 1.9, GTK 4.22) in a Fedora 44 container, with the floor's Rust (1.92)
-# and the current stable, plus the 700-line rule. A second job (with Node.js) validates the desktop entry, the
+# and the current stable, plus the 700-line rule. A second job (with nodejs.org's Node.js) validates the desktop entry, the
 # AppStream metadata, the Markdown style and spelling, and the website. Every step is a Makefile target, so a local
 # `make check` runs the same gates.
 on:
@@ -57,10 +57,16 @@ jobs:
     runs-on: ubuntu-latest
     container: fedora:44
     steps:
-      - name: Install the validators and Node.js
-        run: dnf install -y --setopt=install_weak_deps=False git make desktop-file-utils appstream nodejs npm
+      - name: Install the validators
+        run: dnf install -y --setopt=install_weak_deps=False git make desktop-file-utils appstream
       - name: Clone repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Node.js from nodejs.org, as pages.yml has it: Fedora's own build segfaults in markdownlint-cli2 on some of the
+      # docs (nodejs 22.23.1 and 24.22.3 alike), while nodejs.org's build of the same version passes.
+      - name: Use Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
       - name: Desktop entry, AppStream metadata, versions
         run: make qa
       - name: Use the website's pnpm

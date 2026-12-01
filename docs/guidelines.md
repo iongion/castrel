@@ -77,7 +77,7 @@ No duplicates, no huge files: both are settled as the code is written, never lef
     [--kbps N] [--dynamic] [--record <mp4>] [--halo]`: a broadcast through the app's own `broadcast::Session` (link
     judging, reconnects, dynamic bitrate), its live view printed; exits 1 when the link did not hold.
   - `snapshot_smoke -- <connector> <dir>`: a Screen and an Area screenshot from mutter, their PNG sizes checked.
-  - `halo_smoke`, `halo_look`, `area_look`: [pointer halo](pointer-halo.md), [overlays](overlays.md).
+  - `halo_smoke`, `halo_look`, `area_look`, `region_look`: [pointer halo](pointer-halo.md), [overlays](overlays.md).
 - **Integration** (`make test-integration`): MediaMTX in containers (`compose.yml`, Docker, or Podman when Docker is
   missing or `CONTAINER=podman`; Podman's compose needs `systemctl --user enable --now podman.socket` once; loopback
   ports RTMP 19355, SRT 19890, API 19997, every stream recorded in `temp/e2e/recordings`): RTMP with the halo read back

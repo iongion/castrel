@@ -50,3 +50,5 @@ Castrel's own window is hidden. Code: `xwayland.rs` (`xwayland_display`, `make_o
 
 - `cargo run --example area_look -- [idle | record | countdown] [<png> [light | dark]]` shows the area or the bubble
   in a plain window, and with a path saves the website's pictures.
+- `cargo run --example region_look -- [<png> [light | dark]]` draws the region overlay with marks over the Screencast
+  page's picture (`make screenshots` runs it after taking that page).

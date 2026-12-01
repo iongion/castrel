@@ -67,7 +67,7 @@ impl Default for RegionTools {
         for (_, button) in &tools {
             let gesture = gtk::GestureClick::new();
             gesture.set_propagation_phase(gtk::PropagationPhase::Capture);
-            gesture.connect_pressed(untoggle_on_press(button));
+            gesture.connect_pressed(turn_off_on_press(button));
             button.add_controller(gesture);
         }
 
@@ -117,6 +117,13 @@ impl Default for RegionTools {
 }
 
 impl RegionTools {
+    /// Turn `tool` on (or every tool off).
+    pub fn set_tool(&self, tool: Option<Tool>) {
+        for (each, button) in &self.tools {
+            button.set_active(Some(*each) == tool);
+        }
+    }
+
     /// The tool on, if any.
     pub fn tool(&self) -> Option<Tool> {
         self.tools.iter().find(|(_, button)| button.is_active()).map(|(tool, _)| *tool)
@@ -136,7 +143,7 @@ impl RegionTools {
 }
 
 /// A press on the active toggle turns it off (a toggle group alone would keep it on).
-fn untoggle_on_press(button: &gtk::ToggleButton) -> impl Fn(&gtk::GestureClick, i32, f64, f64) + 'static {
+fn turn_off_on_press(button: &gtk::ToggleButton) -> impl Fn(&gtk::GestureClick, i32, f64, f64) + 'static {
     let weak = button.downgrade();
     move |gesture, _, _, _| {
         if let Some(button) = weak.upgrade()

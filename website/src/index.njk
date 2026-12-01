@@ -45,7 +45,7 @@ layout: layouts/base.njk
     <a class="card" href="/features/#video">{% icon "applications-engineering" %}<h3>Hardware encoders first</h3><p>NVENC, VA-API, Quick Sync, Vulkan Video and V4L2 are tried before x264 and OpenH264, and only encoders that pass a test encode are offered.</p></a>
     <a class="card" href="/features/#capture">{% icon "media-playback-pause" %}<h3>Countdown and pause</h3><p>A countdown bubble above every window, an extra delay before the first frame, pause and resume, and Stop even while paused.</p></a>
     <a class="card" href="/features/#camera">{% icon "camera-web" %}<h3>A camera window</h3><p>Your camera in a frameless window that the recording picks up: rectangle, circle or ellipse, mirrored, sized and zoomed.</p></a>
-    <a class="card" href="/features/#screenshots">{% icon "camera-photo" %}<h3>Screenshots</h3><p>The Screen, a Window or an Area, after a delay, with or without Castrel in the picture, in the image format you pick.</p></a>
+    <a class="card" href="/features/#screenshots">{% icon "camera-photo" %}<h3>Screenshots</h3><p>The Screen, a Window or an Area, after a delay, in the image format you pick, saved or copied. Or drag a region on any monitor and mark it up first.</p></a>
     <a class="card" href="/features/#feedback">{% icon "preferences-system-notifications" %}<h3>Toasts and a status icon</h3><p>A toast when a file is saved, a notification while the window is hidden, and a status icon with the recording controls.</p></a>
     <a class="card" href="/help/shortcuts/">{% icon "input-keyboard" %}<h3>Keyboard shortcuts</h3><p>From any app: <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> starts and stops, <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd> pauses, <kbd>Super</kbd>+<kbd>Print</kbd> takes a screenshot. In Castrel: <kbd>Ctrl</kbd>+<kbd>R</kbd>, <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Esc</kbd> cancels the countdown.</p></a>
     <a class="card" href="/features/#log">{% icon "text-x-generic" %}<h3>A live log</h3><p>One log file per run, shown as it grows, with the encoder test results. Copy it into a bug report in one click.</p></a>
@@ -60,6 +60,12 @@ layout: layouts/base.njk
     <figure class="shot plain"><img src="/img/area-record-dark.png" alt="A red frame around the area, with Recording and the elapsed time under it" loading="lazy"><figcaption>Recording</figcaption></figure>
     <figure class="shot plain"><img src="/img/area-countdown-dark.png" alt="The countdown bubble with the seconds left and a Cancel button" loading="lazy"><figcaption>The countdown</figcaption></figure>
   </div>
+</section>
+
+<section class="section wrap">
+  <h2 class="section-title">Mark up a screenshot</h2>
+  <p class="section-lead">Screenshot of a Region freezes every monitor: drag the region, then point, box, number, write and pixelate before you copy or save it.</p>
+  <figure class="shot plain"><img src="/img/region-dark.png" alt="A region drawn over Castrel's Screencast page with a red box, numbered markers, a yellow arrow and a note, and the toolbar of drawing tools, Copy and Save under it" loading="lazy"><figcaption>Drawing on a region before taking it</figcaption></figure>
 </section>
 
 <section class="section wrap">

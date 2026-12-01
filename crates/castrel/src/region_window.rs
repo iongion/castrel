@@ -407,6 +407,9 @@ glib::wrapper! {
 impl RegionCanvas {
     /// A canvas over `frame`, a monitor's frame with `scale` stream pixels per logical pixel.
     pub fn new(frame: Pixbuf, scale: f64, actions: RegionActions) -> Self {
+        // GTK 4.22 crashes in a worker thread drawing a texture without alpha (seen on X11, GL and
+        // cairo alike): give the frame an alpha channel.
+        let frame = if frame.has_alpha() { frame } else { frame.add_alpha(false, 0, 0, 0).unwrap_or(frame) };
         let canvas: Self = glib::Object::new();
         let imp = canvas.imp();
         imp.texture.replace(Some(gdk::Texture::for_pixbuf(&frame)));
@@ -427,6 +430,25 @@ impl RegionCanvas {
             Action::Cancel => (actions.cancel)(),
             Action::Begin => (actions.begin)(),
             Action::Copy | Action::Save => {}
+        }
+    }
+
+    /// Show `region` (logical pixels) as drawn: `region_look`'s pictures.
+    pub fn set_region(&self, region: Rect) {
+        self.imp().region.set(Some(region));
+        self.queue_allocate();
+        self.queue_draw();
+    }
+
+    /// Add a mark as if drawn: `region_look`'s pictures.
+    pub fn add_mark(&self, mark: Mark) {
+        self.imp().add(mark);
+    }
+
+    /// Turn `tool` on (or every tool off).
+    pub fn set_tool(&self, tool: Option<Tool>) {
+        if let Some(tools) = self.imp().tools.get() {
+            tools.set_tool(tool);
         }
     }
 

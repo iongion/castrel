@@ -40,8 +40,8 @@ MARKDOWNLINT = $(PNPM) --reporter=silent dlx markdownlint-cli2@0.23.3
 CSPELL = $(PNPM) --reporter=silent dlx cspell@9.6.2
 JSCPD = $(PNPM) --reporter=silent dlx jscpd@5.4.3
 DUPLICATES_TOKENS ?= 30
-# Tracked files worth spelling: not the translations, lock files, vendored lists or pictures.
-SPELL_FILES = git ls-files | grep -v -E '(^|/)po/|\.(svg|png)$$|Cargo\.lock|pnpm-lock|cargo-sources\.json|cspell\.json|metainfo\.xml|gresource\.xml|^LICENSE$$|^CREDITS\.md$$'
+# Tracked and new (not ignored) files worth spelling: not the translations, lock files, vendored lists or pictures.
+SPELL_FILES = git ls-files --cached --others --exclude-standard | grep -v -E '(^|/)po/|\.(svg|png)$$|Cargo\.lock|pnpm-lock|cargo-sources\.json|cspell\.json|metainfo\.xml|gresource\.xml|^LICENSE$$|^CREDITS\.md$$'
 
 # The packaging tools, at the versions release.yml installs.
 CARGO_DEB_VERSION := 3.8.0
@@ -324,6 +324,7 @@ website-check: website/node_modules ## Build the website and check its internal 
 
 .PHONY: screenshots
 screenshots: build ## Retake the page pictures of the website and README (Xvfb, xdotool, ImageMagick, dbus-run-session)
+	cargo build --example region_look
 	sh support/screenshots.sh
 
 .PHONY: docs

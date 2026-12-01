@@ -78,5 +78,6 @@ package format has its own path. CI and the release call the same targets.
 - `make screenshots` retakes the page pictures (light and dark) from the real app on a virtual X server, with its own
   D-Bus session, empty keyring, throwaway home and a PipeWire of its own with neutral devices (Microphone, Speakers,
   Camera; no V4L2 or libcamera plugin), so no personal setting, secret, path or device shows
-  (`support/screenshots.sh`); `area_look` makes the overlay pictures ([overlays](overlays.md)).
+  (`support/screenshots.sh`); `area_look` makes the overlay pictures and `region_look` the region screenshot with
+  marks, over the Screencast page's picture ([overlays](overlays.md)).
 - Every claim on the website and in the README comes from the code.

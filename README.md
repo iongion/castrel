@@ -32,7 +32,9 @@ A screencast recorder for GNOME on Wayland, made with Rust, GTK 4 and libadwaita
 - **Camera window**: frameless, recorded with the screen; rectangle, circle or ellipse, mirror, size, zoom.
 - **Broadcast** live over RTMP or SRT: reconnects on a lost link, lowers the bitrate on a slow one, and can record
   while broadcasting; stream keys stay in the system keyring.
-- **Screenshots** of the Screen, a Window or an Area, in any format GdkPixbuf writes.
+- **Screenshots** of the Screen, a Window or an Area, in any format GdkPixbuf writes, saved or copied to the clipboard;
+  and a region drawn across every monitor from the status icon, marked up with arrows, boxes, text, numbered markers
+  and pixelation before it is copied or saved.
 - **Feedback**: toasts, notifications while hidden, a status icon with the recording controls, keyboard shortcuts, and a
   live log.
 

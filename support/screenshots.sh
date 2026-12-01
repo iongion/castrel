@@ -58,6 +58,9 @@ if [ "${1:-}" = "--shoot" ]; then
     shoot shortcuts
     kill "$app"
     wait "$app" 2>/dev/null || true
+    # The region screenshot with marks, over the Screencast page just taken (examples/region_look.rs).
+    "$ROOT/target/debug/examples/region_look" "$OUT/region-$style.png" "$style" >/dev/null 2>&1 \
+        || echo "region_look: no picture for $style" >&2
     exit 0
 fi
 

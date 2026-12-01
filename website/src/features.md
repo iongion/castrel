@@ -116,7 +116,17 @@ takes the Screen, a Window or an Area, chosen on the Screenshot page as on the S
 {% row "Notification", "Notifies when a screenshot is saved while Castrel is hidden.", "On" %}
 {% endboxed %}
 
-The picture is saved as `Castrel-<date and time>.<format>` in Pictures/Screenshots (or Pictures).
+The picture is saved as `Castrel-<date and time>.<format>` in Pictures/Screenshots (or Pictures). On the area's
+toolbar, the copy button beside Take Screenshot puts it on the clipboard instead.
+
+<h3 id="region">A region, marked up</h3>
+
+**Screenshot of a Region**, in the status icon's menu, freezes every monitor and dims it. Drag the region with the area
+frame's handles, then draw on it: Pen, Line, Arrow, Rectangle, Ellipse, Text, Pixelate and numbered Counter markers,
+in eight colours and three widths, with Undo and Redo. **Copy** puts it on the clipboard, **Save** writes it in the
+Screenshot page's folder and format.
+
+<figure class="shot plain"><img src="/img/region-dark.png" alt="A region drawn over Castrel's Screencast page with a red box, numbered markers, a yellow arrow and a note, and the toolbar of drawing tools, Copy and Save under it" loading="lazy"><figcaption>A region with marks, before Copy or Save</figcaption></figure>
 
 <h2 id="feedback">Toasts, notifications and a status icon</h2>
 
