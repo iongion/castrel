@@ -3,7 +3,7 @@ name: Deploy website to GitHub Pages
 # Builds the Eleventy site in website/ and publishes it at https://iongion.github.io/castrel/ (no custom domain).
 # Pages deploys when a release is published (its download links then resolve; a draft's assets are private) or when
 # run by hand; there is no push trigger, so website changes merged to main wait for the next release or a manual run.
-# A release runs on its tag: the github-pages environment must allow tags (`v*`) besides main.
+# A release runs on its tag: the github-pages environment must allow version tags (`*.*.*`) besides main.
 
 on:
   release:

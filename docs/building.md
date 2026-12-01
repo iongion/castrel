@@ -62,12 +62,12 @@ package format has its own path. CI and the release call the same targets.
 
 - `ci.yml`: fmt, clippy, the 700-line rule and tests in a Fedora 44 container with Rust 1.92 and stable; QA,
   markdownlint, spelling and the website in a second job. Every step is a Makefile target.
-- `release.yml`: on a `v<version>` tag, builds the Flatpak bundle, `.deb`, `.rpm` and Arch package for x86_64 and
-  aarch64 (natively, on GitHub's arm64 runners; Arch Linux ARM's image for the aarch64 Arch package) and attaches them to
-  a draft release with their `SHA256SUMS` (`make checksums`). By hand
-  (`workflow_dispatch`) it only builds.
+- `release.yml`: on a version tag (`1.0.1`, no prefix), builds the Flatpak bundle, `.deb`, `.rpm` and Arch package for
+  x86_64 and aarch64 (natively, on GitHub's arm64 runners; Arch Linux ARM's image for the aarch64 Arch package) and
+  attaches them to a draft release with their `SHA256SUMS` (`make checksums`). By hand (`workflow_dispatch`) it only
+  builds.
 - `pages.yml`: the website to GitHub Pages when a release is published, or by hand; the `github-pages` environment
-  must allow `v*` tags (Settings › Environments), since a release runs on its tag.
+  must allow version tags, `*.*.*` (Settings › Environments), since a release runs on its tag.
 
 ## Website
 

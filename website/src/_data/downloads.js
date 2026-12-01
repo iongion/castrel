@@ -3,7 +3,7 @@
 import site from "./site.js";
 
 const v = site.version;
-const base = `${site.releases}/download/v${v}`;
+const base = `${site.releases}/download/${v}`;
 
 const packages = [
   {

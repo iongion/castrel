@@ -32,7 +32,7 @@ makedepends=('cargo' 'clang')
 # makepkg's link-time optimisation turns the C shims of the PipeWire crates into GCC LTO objects, which the lld linker rustc uses
 # can not read (undefined spa_buffer_find_meta_data_libspa_rs). No separate debug package.
 options=('!lto' '!debug')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/iongion/castrel/archive/refs/tags/v$pkgver.tar.gz")
+source=("$pkgname-$pkgver.tar.gz::https://github.com/iongion/castrel/archive/refs/tags/$pkgver.tar.gz")
 sha256sums=('SKIP')
 
 prepare() {
