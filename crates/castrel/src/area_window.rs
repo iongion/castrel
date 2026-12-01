@@ -219,7 +219,7 @@ mod imp {
             let active = |handle| {
                 pressed == Some(handle) || self.hover.get() == Some(handle) || self.armed.get() == Some(handle)
             };
-            frame_look::frame(snapshot, area, pressed, active, accent);
+            frame_look::frame(snapshot, area, pressed, active, accent, true);
             let (_, physical) = self.placement();
             frame_look::size_pill(snapshot, &*obj, area, physical);
             if let Some(handle) = pressed {

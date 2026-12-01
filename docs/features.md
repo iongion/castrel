@@ -51,7 +51,8 @@ What Castrel 1.0.1 does, page by page, and what it does not do yet. How each par
 - Screenshot of a Region (status icon): every monitor is grabbed first (mutter, no dialog), then a fullscreen
   window over each frozen frame, dimmed; dragging draws the region with the area frame's look (handles, move, size),
   Copy (Ctrl+C) puts it on the clipboard, Save (Enter, Ctrl+S) saves it in the folder and format, Escape cancels.
-  Hide Window and Show Pointer apply. Without mutter: the system's screenshot UI through the Screenshot portal.
+  Hide Window and Show Pointer apply. Marks on the region before taking it: Pen, Line, Arrow, Rectangle, Ellipse,
+  Text, Pixelate, Counter; eight colours, three widths; Undo and Redo (Ctrl+Z, Ctrl+Shift+Z). Without mutter: the system's screenshot UI through the Screenshot portal.
 
 ## Camera
 

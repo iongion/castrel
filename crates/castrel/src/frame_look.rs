@@ -77,13 +77,14 @@ pub fn frame_rects(area: Rect) -> (graphene::Rect, graphene::Rect) {
 }
 
 /// The frame around `area` with its handles: `pressed` is the handle held (accent fill), `active`
-/// says which handles are drawn larger (hovered, pressed, armed).
+/// says which handles are drawn larger (hovered, pressed, armed); `show_move` draws the move disc.
 pub fn frame(
     snapshot: &gtk::Snapshot,
     area: Rect,
     pressed: Option<Handle>,
     active: impl Fn(Handle) -> bool,
     accent: gdk::RGBA,
+    show_move: bool,
 ) {
     let fw = FRAME_WIDTH as f32;
     let (outer, band) = frame_rects(area);
@@ -94,6 +95,9 @@ pub fn frame(
         let (cx, cy) = handle.center(area);
         let (cx, cy) = (cx as f32, cy as f32);
         if handle == Handle::Move {
+            if !show_move {
+                continue;
+            }
             let fill = if pressed == Some(handle) { accent } else { OSD };
             snapshot.append_fill(&circle(cx, cy, HANDLE_RADIUS as f32), gsk::FillRule::Winding, &fill);
             let stroke = gsk::Stroke::new(2.0);

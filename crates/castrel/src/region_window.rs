@@ -2,12 +2,16 @@
 //! frame (docs/overlays.md). A normal Wayland window, not an XWayland overlay, so it has the
 //! keyboard (Escape, Enter) and the clipboard. Dragging anywhere draws the region with the area
 //! frame's look (`frame_look`); its handles resize it, a drag inside moves it, a drag outside
-//! starts a new one. The rest of the frame is dimmed.
+//! starts a new one. The rest of the frame is dimmed. With a tool on (`region_tools`), a drag or
+//! a click inside the region draws a mark (`region_marks`) instead; Save and Copy render the region
+//! with its marks (`RegionCanvas::render`).
 
 use std::cell::{Cell, OnceCell, RefCell};
 
+use castrel_core::annotate::{self, History, Mark, Shape, Tool};
 use castrel_core::area::{self, Handle, MIN_REGION, Rect};
 use gtk::gdk;
+use gtk::gdk_pixbuf::Pixbuf;
 use gtk::glib;
 use gtk::graphene;
 use gtk::prelude::*;
@@ -15,6 +19,8 @@ use gtk::subclass::prelude::*;
 
 use crate::frame_look;
 use crate::i18n::tr;
+use crate::region_marks;
+use crate::region_tools::RegionTools;
 use crate::widgets;
 
 /// The dimming over everything but the region.
@@ -38,11 +44,13 @@ pub struct RegionActions {
     pub begin: Box<dyn Fn()>,
 }
 
-/// What a drag holds: a new region from its press point, or a handle of the region as it was.
+/// What a drag holds: a new region from its press point, a handle of the region as it was, or a
+/// mark being drawn from its press point.
 #[derive(Clone, Copy, Debug)]
 pub enum Grip {
     New(f64, f64),
     Handle(Handle, Rect),
+    Draw(f64, f64),
 }
 
 fn canvas_of(controller: &impl IsA<gtk::EventController>) -> Option<RegionCanvas> {
@@ -54,16 +62,23 @@ mod imp {
 
     #[derive(Default)]
     pub struct RegionCanvas {
-        /// The monitor's frozen frame, in stream pixels.
+        /// The monitor's frozen frame, in stream pixels, and as a texture to draw.
+        pub frame: RefCell<Option<Pixbuf>>,
         pub texture: RefCell<Option<gdk::Texture>>,
         /// Stream pixels per logical pixel on this monitor.
         pub scale: Cell<f64>,
         pub region: Cell<Option<Rect>>,
         pub grip: Cell<Option<Grip>>,
         pub hover: Cell<Option<Handle>>,
-        /// Copy, Save and Cancel, under the region.
-        pub bar: OnceCell<gtk::Box>,
+        /// The tools, Undo and Redo, Copy, Save and Cancel, under the region.
+        pub tools: OnceCell<RegionTools>,
         pub actions: OnceCell<RegionActions>,
+        pub history: RefCell<History>,
+        /// The mark being dragged.
+        pub drawing: RefCell<Option<Mark>>,
+        /// The Text tool's entry, and where its text goes.
+        pub text: OnceCell<(gtk::Popover, gtk::Entry)>,
+        pub text_at: Cell<(f64, f64)>,
     }
 
     #[glib::object_subclass]
@@ -112,40 +127,35 @@ mod imp {
             });
             obj.add_controller(motion);
 
-            // Copy and Save as one linked pill, Cancel apart (GNOME's osd toolbar).
-            let copy = gtk::Button::from_icon_name("edit-copy-symbolic");
-            copy.set_tooltip_text(Some(&tr("Copy to Clipboard")));
-            copy.connect_clicked(widgets::while_alive(obj, |obj| obj.act(Action::Copy)));
-            let save = gtk::Button::builder()
-                .child(&adw::ButtonContent::builder().icon_name("document-save-symbolic").label(tr("Save")).build())
-                .tooltip_text(tr("Save the Screenshot"))
-                .build();
-            save.connect_clicked(widgets::while_alive(obj, |obj| obj.act(Action::Save)));
-            let group = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-            group.add_css_class("linked");
-            group.add_css_class("castrel-split-pill");
-            for button in [&copy, &save] {
-                button.add_css_class("suggested-action");
-                group.append(button);
-            }
-            let close = widgets::icon_button("window-close-symbolic", &tr("Cancel"));
-            close.add_css_class("circular");
-            close.connect_clicked(widgets::while_alive(obj, |obj| obj.act(Action::Cancel)));
-            let bar = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-            for class in ["osd", "toolbar", "castrel-osd-bar"] {
-                bar.add_css_class(class);
-            }
-            bar.append(&group);
-            bar.append(&close);
-            bar.set_cursor_from_name(Some("default"));
-            bar.set_visible(false);
-            bar.set_parent(obj);
-            let _ = self.bar.set(bar);
+            let tools = RegionTools::default();
+            tools.copy.connect_clicked(widgets::while_alive(obj, |obj| obj.act(Action::Copy)));
+            tools.save.connect_clicked(widgets::while_alive(obj, |obj| obj.act(Action::Save)));
+            tools.cancel.connect_clicked(widgets::while_alive(obj, |obj| obj.act(Action::Cancel)));
+            tools.undo.connect_clicked(widgets::while_alive(obj, super::RegionCanvas::undo));
+            tools.redo.connect_clicked(widgets::while_alive(obj, super::RegionCanvas::redo));
+            let weak = obj.downgrade();
+            tools.connect_tool_changed(move || {
+                if let Some(obj) = weak.upgrade() {
+                    obj.queue_draw();
+                }
+            });
+            tools.bar.set_visible(false);
+            tools.bar.set_parent(obj);
+            let _ = self.tools.set(tools);
+
+            let entry = gtk::Entry::builder().placeholder_text(tr("Text")).width_chars(24).build();
+            let popover = gtk::Popover::builder().child(&entry).build();
+            popover.set_parent(obj);
+            entry.connect_activate(widgets::while_alive(obj, |obj| obj.imp().place_text()));
+            let _ = self.text.set((popover, entry));
         }
 
         fn dispose(&self) {
-            if let Some(bar) = self.bar.get() {
-                bar.unparent();
+            if let Some(tools) = self.tools.get() {
+                tools.bar.unparent();
+            }
+            if let Some((popover, _)) = self.text.get() {
+                popover.unparent();
             }
         }
     }
@@ -153,7 +163,10 @@ mod imp {
     impl WidgetImpl for RegionCanvas {
         fn size_allocate(&self, width: i32, height: i32, baseline: i32) {
             self.parent_size_allocate(width, height, baseline);
-            let Some(bar) = self.bar.get() else { return };
+            if let Some((popover, _)) = self.text.get() {
+                popover.present();
+            }
+            let Some(bar) = self.tools.get().map(|tools| &tools.bar) else { return };
             let region = self.region.get().filter(|_| self.grip.get().is_none());
             bar.set_visible(region.is_some());
             if let Some(region) = region {
@@ -188,20 +201,30 @@ mod imp {
             ] {
                 snapshot.append_color(&DIM, &rect);
             }
+            // The marks, inside the region only.
+            snapshot.push_clip(&graphene::Rect::new(x, y, w, h));
+            if let Some(frame) = self.frame.borrow().as_ref() {
+                let scale = self.scale.get();
+                for mark in self.history.borrow().marks().iter().chain(self.drawing.borrow().as_ref()) {
+                    region_marks::draw(snapshot, &*obj, mark, frame, scale);
+                }
+            }
+            snapshot.pop();
             let pressed = match self.grip.get() {
                 Some(Grip::Handle(handle, _)) => Some(handle),
                 _ => None,
             };
             let accent = adw::StyleManager::for_display(&obj.display()).accent_color_rgba();
             let active = |handle| pressed == Some(handle) || self.hover.get() == Some(handle);
-            frame_look::frame(snapshot, region, pressed, active, accent);
+            // While a tool is on, the move disc would sit on the drawing: the handles only.
+            frame_look::frame(snapshot, region, pressed, active, accent, self.tool().is_none());
             let physical = area::to_physical(region, self.scale.get());
             frame_look::size_pill(snapshot, &*obj, region, physical);
             if let Some(handle) = pressed.filter(|handle| *handle != Handle::Move) {
                 frame_look::drag_pill(snapshot, &*obj, region, handle, physical);
             }
-            if let Some(bar) = self.bar.get() {
-                obj.snapshot_child(bar, snapshot);
+            if let Some(tools) = self.tools.get() {
+                obj.snapshot_child(&tools.bar, snapshot);
             }
         }
     }
@@ -210,8 +233,9 @@ mod imp {
         /// Is `(x, y)` on the toolbar?
         pub fn on_bar(&self, x: f64, y: f64) -> bool {
             let obj = self.obj();
-            self.bar
+            self.tools
                 .get()
+                .map(|tools| &tools.bar)
                 .filter(|bar| bar.is_visible())
                 .and_then(|bar| bar.compute_bounds(&*obj))
                 .is_some_and(|bounds| bounds.contains_point(&graphene::Point::new(x as f32, y as f32)))
@@ -222,9 +246,23 @@ mod imp {
             Rect::new(0, 0, obj.width(), obj.height())
         }
 
-        /// The handle under `(x, y)`; anywhere inside the region moves it.
+        pub fn tool(&self) -> Option<Tool> {
+            self.tools.get().and_then(RegionTools::tool)
+        }
+
+        fn inside(&self, x: f64, y: f64) -> bool {
+            self.region.get().is_some_and(|r| {
+                x >= f64::from(r.x) && x < f64::from(r.right()) && y >= f64::from(r.y) && y < f64::from(r.bottom())
+            })
+        }
+
+        /// The handle under `(x, y)`; anywhere inside the region moves it, unless a tool is on (then
+        /// only the resize handles adjust it).
         fn handle_at(&self, x: f64, y: f64) -> Option<Handle> {
             let region = self.region.get()?;
+            if self.tool().is_some() {
+                return area::hit_test(region, x, y).filter(|handle| *handle != Handle::Move);
+            }
             area::hit_test(region, x, y).or_else(|| {
                 let inside = x >= f64::from(region.x)
                     && x < f64::from(region.right())
@@ -235,6 +273,13 @@ mod imp {
         }
 
         fn begin_drag(&self, x: f64, y: f64) {
+            if let Some(tool) = self.tool()
+                && self.inside(x, y)
+                && self.handle_at(x, y).is_none()
+            {
+                self.begin_mark(tool, x, y);
+                return;
+            }
             match (self.region.get(), self.handle_at(x, y)) {
                 (Some(region), Some(handle)) => self.grip.set(Some(Grip::Handle(handle, region))),
                 _ => {
@@ -253,6 +298,13 @@ mod imp {
                 Some(Grip::Handle(handle, start)) => {
                     area::drag_min(handle, start, dx, dy, self.bounds(), (MIN_REGION, MIN_REGION))
                 }
+                Some(Grip::Draw(x, y)) => {
+                    if let Some(mark) = self.drawing.borrow_mut().as_mut() {
+                        mark.shape.extend((x + dx, y + dy));
+                    }
+                    self.obj().queue_draw();
+                    return;
+                }
                 None => return,
             };
             self.region.set(Some(next));
@@ -260,7 +312,13 @@ mod imp {
         }
 
         fn end_drag(&self) {
-            if self.grip.take().is_none() {
+            let Some(grip) = self.grip.take() else { return };
+            if let Grip::Draw(..) = grip {
+                if let Some(mark) = self.drawing.take().filter(|mark| !mark.shape.is_empty()) {
+                    self.add(mark);
+                }
+                self.obj().queue_allocate();
+                self.obj().queue_draw();
                 return;
             }
             // A press that hardly moved is a click, not a region.
@@ -282,6 +340,61 @@ mod imp {
                 self.obj().queue_draw();
             }
         }
+
+        /// A press with `tool` on inside the region: a placed mark goes down at once (Counter) or
+        /// asks for its text (Text); a dragged one follows the pointer.
+        fn begin_mark(&self, tool: Tool, x: f64, y: f64) {
+            let Some((color, width)) = self.tools.get().map(RegionTools::style) else { return };
+            match tool {
+                Tool::Counter => {
+                    let n = annotate::next_counter(self.history.borrow().marks());
+                    self.add(Mark { shape: Shape::Counter((x, y), n), color, width });
+                }
+                Tool::Text => {
+                    self.text_at.set((x, y));
+                    if let Some((popover, entry)) = self.text.get() {
+                        entry.set_text("");
+                        let at = gdk::Rectangle::new(x.round() as i32, y.round() as i32, 1, 1);
+                        popover.set_pointing_to(Some(&at));
+                        popover.popup();
+                        entry.grab_focus();
+                    }
+                }
+                _ => {
+                    if let Some(shape) = Shape::dragged(tool, (x, y), (x, y)) {
+                        self.drawing.replace(Some(Mark { shape, color, width }));
+                        self.grip.set(Some(Grip::Draw(x, y)));
+                    }
+                }
+            }
+            self.obj().queue_draw();
+        }
+
+        /// The Text entry's Enter: the text goes where the Text tool was pressed.
+        fn place_text(&self) {
+            let Some((popover, entry)) = self.text.get() else { return };
+            let text = entry.text().to_string();
+            popover.popdown();
+            let Some((color, width)) = self.tools.get().map(RegionTools::style) else { return };
+            let mark = Mark { shape: Shape::Text(self.text_at.get(), text), color, width };
+            if !mark.shape.is_empty() {
+                self.add(mark);
+            }
+        }
+
+        pub fn add(&self, mark: Mark) {
+            self.history.borrow_mut().push(mark);
+            self.history_changed();
+        }
+
+        pub fn history_changed(&self) {
+            if let Some(tools) = self.tools.get() {
+                let history = self.history.borrow();
+                tools.undo.set_sensitive(history.can_undo());
+                tools.redo.set_sensitive(history.can_redo());
+            }
+            self.obj().queue_draw();
+        }
     }
 }
 
@@ -292,11 +405,12 @@ glib::wrapper! {
 }
 
 impl RegionCanvas {
-    /// A canvas over `texture`, a monitor's frame with `scale` stream pixels per logical pixel.
-    pub fn new(texture: gdk::Texture, scale: f64, actions: RegionActions) -> Self {
+    /// A canvas over `frame`, a monitor's frame with `scale` stream pixels per logical pixel.
+    pub fn new(frame: Pixbuf, scale: f64, actions: RegionActions) -> Self {
         let canvas: Self = glib::Object::new();
         let imp = canvas.imp();
-        imp.texture.replace(Some(texture));
+        imp.texture.replace(Some(gdk::Texture::for_pixbuf(&frame)));
+        imp.frame.replace(Some(frame));
         imp.scale.set(scale);
         let _ = imp.actions.set(actions);
         canvas
@@ -316,9 +430,58 @@ impl RegionCanvas {
         }
     }
 
-    /// The region in this monitor's stream pixels, once one is drawn.
-    pub fn physical_region(&self) -> Option<Rect> {
-        self.imp().region.get().map(|region| area::to_physical(region, self.imp().scale.get()))
+    /// A region is drawn.
+    pub fn has_region(&self) -> bool {
+        self.imp().region.get().is_some()
+    }
+
+    /// Undo the last mark (Ctrl+Z).
+    pub fn undo(&self) {
+        if self.imp().history.borrow_mut().undo() {
+            self.imp().history_changed();
+        }
+    }
+
+    /// Redo the last undone mark (Ctrl+Shift+Z).
+    pub fn redo(&self) {
+        if self.imp().history.borrow_mut().redo() {
+            self.imp().history_changed();
+        }
+    }
+
+    /// The Text entry is open: the keys are its own.
+    pub fn editing_text(&self) -> bool {
+        self.imp().text.get().is_some_and(|(popover, _)| popover.is_visible())
+    }
+
+    /// The region with its marks, in this monitor's stream pixels, drawn by the window's renderer
+    /// with the same code as on screen.
+    pub fn render(&self) -> Option<gdk::Texture> {
+        let imp = self.imp();
+        let region = imp.region.get()?;
+        let scale = imp.scale.get();
+        let physical = area::to_physical(region, scale);
+        let snapshot = gtk::Snapshot::new();
+        snapshot.scale(scale as f32, scale as f32);
+        snapshot.translate(&graphene::Point::new(-region.x as f32, -region.y as f32));
+        snapshot.push_clip(&graphene::Rect::new(
+            region.x as f32,
+            region.y as f32,
+            region.width as f32,
+            region.height as f32,
+        ));
+        if let Some(texture) = imp.texture.borrow().as_ref() {
+            snapshot.append_texture(texture, &graphene::Rect::new(0.0, 0.0, self.width() as f32, self.height() as f32));
+        }
+        if let Some(frame) = imp.frame.borrow().as_ref() {
+            for mark in imp.history.borrow().marks() {
+                region_marks::draw(&snapshot, self, mark, frame, scale);
+            }
+        }
+        snapshot.pop();
+        let node = snapshot.to_node()?;
+        let viewport = graphene::Rect::new(0.0, 0.0, physical.width as f32, physical.height as f32);
+        Some(self.native()?.renderer()?.render_texture(&node, Some(&viewport)))
     }
 
     /// Drop the region (another monitor started one).
@@ -337,9 +500,9 @@ pub struct RegionWindow {
 }
 
 impl RegionWindow {
-    /// A window over `texture` for the monitor it is later shown on.
-    pub fn new(app: Option<&gtk::Application>, texture: gdk::Texture, scale: f64, actions: RegionActions) -> Self {
-        let canvas = RegionCanvas::new(texture, scale, actions);
+    /// A window over `frame` for the monitor it is later shown on.
+    pub fn new(app: Option<&gtk::Application>, frame: Pixbuf, scale: f64, actions: RegionActions) -> Self {
+        let canvas = RegionCanvas::new(frame, scale, actions);
         let window = gtk::Window::builder().title(tr("Screenshot of a Region")).decorated(false).child(&canvas).build();
         window.set_application(app);
         let keys = gtk::EventControllerKey::new();
@@ -350,8 +513,14 @@ impl RegionWindow {
             #[upgrade_or]
             glib::Propagation::Proceed,
             move |_, key, _, state| {
+                if canvas.editing_text() {
+                    return glib::Propagation::Proceed;
+                }
                 let ctrl = state.contains(gdk::ModifierType::CONTROL_MASK);
+                let shift = state.contains(gdk::ModifierType::SHIFT_MASK);
                 match key {
+                    gdk::Key::z | gdk::Key::Z if ctrl && shift => canvas.redo(),
+                    gdk::Key::z | gdk::Key::Z if ctrl => canvas.undo(),
                     gdk::Key::Escape => canvas.act(Action::Cancel),
                     gdk::Key::Return | gdk::Key::KP_Enter => canvas.act(Action::Save),
                     gdk::Key::s | gdk::Key::S if ctrl => canvas.act(Action::Save),

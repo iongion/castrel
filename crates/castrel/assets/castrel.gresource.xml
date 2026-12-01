@@ -6,5 +6,10 @@
     <file>icons/scalable/actions/castrel-shape-ellipse-symbolic.svg</file>
     <file>icons/scalable/actions/castrel-area-symbolic.svg</file>
     <file>icons/scalable/actions/castrel-window-symbolic.svg</file>
+    <file>icons/scalable/actions/castrel-pen-symbolic.svg</file>
+    <file>icons/scalable/actions/castrel-line-symbolic.svg</file>
+    <file>icons/scalable/actions/castrel-arrow-symbolic.svg</file>
+    <file>icons/scalable/actions/castrel-pixelate-symbolic.svg</file>
+    <file>icons/scalable/actions/castrel-counter-symbolic.svg</file>
   </gresource>
 </gresources>

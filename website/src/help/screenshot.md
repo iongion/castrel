@@ -41,3 +41,9 @@ pick card shows.
 it gets the area frame's handles, so you can resize it, drag it to move it, or drag elsewhere to start again. **Copy**
 (Ctrl+C) puts it on the clipboard, **Save** (Enter or Ctrl+S) saves it in your Screenshots Folder and Format; Escape
 cancels. Hide Window and Show Pointer apply. Outside GNOME, the system's own screenshot tool picks the region instead.
+
+Before taking it, draw on the region with the tools on the same toolbar: **Pen**, **Line**, **Arrow**, **Rectangle**,
+**Ellipse**, **Text** (click where it goes, type, press Enter), **Pixelate** (hides what is under it for good) and
+**Counter** (numbered markers, one more each click). The colour button picks one of eight colours and a Thin, Medium
+or Thick line. Press the tool that is on to go back to adjusting the region. **Undo** and **Redo** (Ctrl+Z,
+Ctrl+Shift+Z) step through the marks.

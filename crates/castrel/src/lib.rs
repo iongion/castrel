@@ -27,6 +27,8 @@ mod pipeline_run;
 pub mod portal;
 pub mod probe;
 pub mod recorder;
+pub mod region_marks;
+pub mod region_tools;
 pub mod region_window;
 pub mod settings;
 pub mod tab_images;

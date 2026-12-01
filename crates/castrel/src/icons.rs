@@ -11,6 +11,11 @@ pub const OWN_ICONS: &[(&str, &str)] = &[
     ("castrel-shape-ellipse-symbolic", "Castrel, GPL-3.0-or-later"),
     ("castrel-area-symbolic", "Castrel, GPL-3.0-or-later"),
     ("castrel-window-symbolic", "Castrel, GPL-3.0-or-later"),
+    ("castrel-pen-symbolic", "Castrel, GPL-3.0-or-later"),
+    ("castrel-line-symbolic", "Castrel, GPL-3.0-or-later"),
+    ("castrel-arrow-symbolic", "Castrel, GPL-3.0-or-later"),
+    ("castrel-pixelate-symbolic", "Castrel, GPL-3.0-or-later"),
+    ("castrel-counter-symbolic", "Castrel, GPL-3.0-or-later"),
 ];
 
 /// Register the compiled icon bundle; call once before the application starts.

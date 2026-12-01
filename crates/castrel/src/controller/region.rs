@@ -2,8 +2,6 @@
 //! overlay over each frozen frame (`region_window`); the region goes to the clipboard and to
 //! Castrel's folder and format. Without mutter, the system's screenshot UI through the portal.
 
-use castrel_core::area::Rect;
-
 use super::snapshot::{GRAB_TIMEOUT, SETTLE};
 use super::*;
 use crate::region_window::{RegionActions, RegionWindow};
@@ -88,8 +86,8 @@ impl Controller {
         let app = self.window.application();
         let mut shots = Vec::new();
         for (index, (monitor, png)) in frames.into_iter().enumerate() {
-            let texture = match gdk::Texture::from_filename(&png) {
-                Ok(texture) => texture,
+            let frame = match Pixbuf::from_file(&png) {
+                Ok(frame) => frame,
                 Err(err) => {
                     log::line(format!("[Snapshot] Region: can not read {}: {err}", png.display()));
                     let _ = std::fs::remove_file(&png);
@@ -97,7 +95,7 @@ impl Controller {
                 }
             };
             let logical = monitor.geometry().width().max(1);
-            let scale = f64::from(texture.width()) / f64::from(logical);
+            let scale = f64::from(frame.width()) / f64::from(logical);
             let weak = Rc::downgrade(self);
             let call = move |action: fn(&Self, usize)| {
                 let weak = weak.clone();
@@ -113,7 +111,7 @@ impl Controller {
                 cancel: Box::new(call(|this, _| this.close_regions())),
                 begin: Box::new(call(Self::clear_other_regions)),
             };
-            let window = RegionWindow::new(app.as_ref(), texture, scale, actions);
+            let window = RegionWindow::new(app.as_ref(), frame, scale, actions);
             window.show_on(&monitor);
             shots.push(RegionShot { png, window });
         }
@@ -132,12 +130,20 @@ impl Controller {
         }
     }
 
-    /// The region drawn on monitor `index`, cut from its frozen frame.
+    /// The region drawn on monitor `index` with its marks, as the overlay shows it.
     fn region_pixbuf(&self, index: usize) -> Option<Result<Pixbuf, String>> {
         let shots = self.regions.borrow();
         let shot = shots.as_ref()?.get(index)?;
-        let rect = shot.window.canvas.physical_region()?;
-        Some(crop(&shot.png, rect))
+        if !shot.window.canvas.has_region() {
+            return None;
+        }
+        Some(
+            shot.window
+                .canvas
+                .render()
+                .map(|texture| pixbuf_of(&texture))
+                .ok_or_else(|| "the region could not be drawn".into()),
+        )
     }
 
     /// Copy: the region to the clipboard, while the overlay still has the keyboard.
@@ -199,12 +205,18 @@ impl Controller {
     }
 }
 
-/// `rect` (stream pixels) of the frame at `png`, kept inside the frame.
-fn crop(png: &std::path::Path, rect: Rect) -> Result<Pixbuf, String> {
-    let frame = Pixbuf::from_file(png).map_err(|err| format!("can not read {}: {err}", png.display()))?;
-    let x = rect.x.clamp(0, frame.width() - 1);
-    let y = rect.y.clamp(0, frame.height() - 1);
-    let width = rect.width.min(frame.width() - x).max(1);
-    let height = rect.height.min(frame.height() - y).max(1);
-    Ok(frame.new_subpixbuf(x, y, width, height))
+/// `texture`'s pixels as a pixbuf (for the image formats GdkPixbuf writes).
+fn pixbuf_of(texture: &gdk::Texture) -> Pixbuf {
+    let mut downloader = gdk::TextureDownloader::new(texture);
+    downloader.set_format(gdk::MemoryFormat::R8g8b8a8);
+    let (bytes, stride) = downloader.download_bytes();
+    Pixbuf::from_bytes(
+        &bytes,
+        gtk::gdk_pixbuf::Colorspace::Rgb,
+        true,
+        8,
+        texture.width(),
+        texture.height(),
+        i32::try_from(stride).unwrap_or(i32::MAX),
+    )
 }

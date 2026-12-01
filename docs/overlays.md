@@ -40,6 +40,9 @@ Castrel's own window is hidden. Code: `xwayland.rs` (`xwayland_display`, `make_o
 - It draws the frozen frame at the monitor's scale, dimmed except the region; the frame, handles, size pill and osd
   toolbar come from `frame_look.rs`, shared with the area overlay; the toolbar is Copy and Save as one linked pill, then
   Cancel.
+- Marks (`castrel_core::annotate`, drawn by `region_marks.rs`) sit inside the region; Copy and Save render the region
+  and its marks with the window's GSK renderer at stream scale, through the same drawing code, so the file matches
+  the overlay. Pixelate draws the frozen frame shrunk to one pixel per block, scaled back up nearest-neighbour.
 - One region over all monitors: a new one on a monitor clears the others. The crop is the region × that monitor's
   stream scale (frame width ÷ logical width).
 
