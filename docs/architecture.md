@@ -73,7 +73,7 @@ C4Component
     Component(window, "Window and pages", "window.rs, pages/*", "Sidebar split view: Screencast, Broadcast, Screenshot, Camera, Log, General; settings as libadwaita rows")
     Component(controller, "Controller", "controller/", "Start, countdown, record or broadcast, pause, stop, finish; one capture at a time")
     Component(capture, "Capture", "portal.rs, mutter.rs", "A PipeWire node from the ScreenCast portal or straight from mutter (Area, Click a Window)")
-    Component(overlays, "Overlays", "area_window.rs, countdown.rs, pick_card.rs", "XWayland override-redirect windows above every window: area frame, countdown, pick card")
+    Component(overlays, "Overlays", "area_window.rs, countdown.rs, pick_card.rs, region_window.rs, frame_look.rs", "XWayland override-redirect windows above every window: area frame, countdown, pick card; fullscreen region screenshot windows")
     Component(recorder, "Recorder", "recorder.rs, pipeline_run.rs", "Runs a recording line: pause, resume, stop by end of stream with a deadline")
     Component(session, "Broadcast session", "broadcast.rs, broadcaster.rs", "Runs a broadcast line, judges the link each second, dynamic bitrate, reconnects with backoff")
     Component(cursor, "Halo pointer source", "cursor.rs", "A metadata-only mutter stream read with libpipewire; draws the ring into the pipeline")

@@ -43,7 +43,7 @@ the log. Code: `app.rs`, `portal.rs`, `global_shortcuts.rs`, `castrel-core/src/s
 
 - ksni (StatusNotifierItem) on its own thread; its picture follows the state (the ghost,
   `io.github.iongion.Castrel-symbolic`, while idle); menu: Start, Pause or Resume, Stop Recording, Take Screenshot,
-  Show or Hide Camera, Show Castrel, Quit. Clicks come back to the GTK thread through a channel. Off with General ›
+  Screenshot of a Region, Show or Hide Camera, Show Castrel, Quit. Clicks come back to the GTK thread through a channel. Off with General ›
   Show Status Icon.
 - Close to the Status Icon (`closeToStatusIcon`, on): while the icon is shown, closing the window hides it and Castrel
   keeps running, a recording or broadcast too; a notification says so the first time in a run. Quit (Ctrl+Q, the

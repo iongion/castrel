@@ -14,7 +14,7 @@
 use std::cell::{Cell, OnceCell, RefCell};
 
 use anyhow::{Context, Result};
-use castrel_core::area::{self, DEFAULT_AREA, FRAME_WIDTH, HANDLE_RADIUS, Handle, Monitor, Rect};
+use castrel_core::area::{self, DEFAULT_AREA, FRAME_WIDTH, Handle, Monitor, Rect};
 use gtk::gdk;
 use gtk::glib;
 use gtk::graphene;
@@ -22,24 +22,9 @@ use gtk::gsk;
 use gtk::prelude::*;
 use gtk::subclass::prelude::*;
 
+use crate::frame_look::{self, RECORD_RED, cursor_name, label_layout, pill, pill_size};
 use crate::widgets;
 use crate::xwayland::{make_override_redirect, overlay_monitors, xwayland_display};
-
-// Fixed osd colours, as the frame draws over other apps' content in any theme (docs/interface.md).
-/// Adwaita's destructive red, the recording frame.
-const RECORD_RED: gdk::RGBA = gdk::RGBA::new(0xe0 as f32 / 255.0, 0x1b as f32 / 255.0, 0x24 as f32 / 255.0, 1.0);
-/// The osd background of the pills and the move disc.
-const OSD: gdk::RGBA = gdk::RGBA::new(0.0, 0.0, 0.0, 0.72);
-const WHITE: gdk::RGBA = gdk::RGBA::new(1.0, 1.0, 1.0, 1.0);
-/// The frame's thin dark outline, so the white line shows on light content too.
-const OUTLINE: gdk::RGBA = gdk::RGBA::new(0.0, 0.0, 0.0, 0.6);
-/// The shadow under a handle.
-const SHADOW: gdk::RGBA = gdk::RGBA::new(0.0, 0.0, 0.0, 0.5);
-/// A handle's radius, and while it is hovered, pressed or armed for the arrow keys.
-const HANDLE_DOT: f32 = 10.0;
-const HANDLE_DOT_ACTIVE: f32 = 12.0;
-/// Space between the area and what sits under it (toolbar, recording pill).
-const GAP: f64 = 12.0;
 
 /// The selector an event controller of it belongs to.
 fn selector_of(controller: &impl IsA<gtk::EventController>) -> Option<AreaSelector> {
@@ -53,46 +38,6 @@ fn run(callback: &RefCell<Option<Callback>>) {
     }
 }
 
-fn circle(cx: f32, cy: f32, radius: f32) -> gsk::Path {
-    let builder = gsk::PathBuilder::new();
-    builder.add_circle(&graphene::Point::new(cx, cy), radius);
-    builder.to_path()
-}
-
-fn cursor_name(handle: Handle) -> &'static str {
-    match handle {
-        Handle::TopLeft => "nw-resize",
-        Handle::Top => "n-resize",
-        Handle::TopRight => "ne-resize",
-        Handle::Right => "e-resize",
-        Handle::BottomRight => "se-resize",
-        Handle::Bottom => "s-resize",
-        Handle::BottomLeft => "sw-resize",
-        Handle::Left => "w-resize",
-        Handle::Move => "move",
-    }
-}
-
-/// The four arrows on the move disc.
-fn move_arrows(cx: f32, cy: f32) -> gsk::Path {
-    let builder = gsk::PathBuilder::new();
-    let (tail, tip, head) = (0.0, 12.0, 4.0);
-    for (ux, uy) in [(0.0, -1.0), (1.0, 0.0), (0.0, 1.0), (-1.0_f32, 0.0_f32)] {
-        let (tx, ty) = (cx + ux * tip, cy + uy * tip);
-        builder.move_to(cx - ux * tail, cy - uy * tail);
-        builder.line_to(tx, ty);
-        // Arrow head: two strokes back from the tip, at +/- 45 degrees.
-        for (px, py) in [(-uy, ux), (uy, -ux)] {
-            builder.move_to(tx, ty);
-            builder.line_to(tx - (ux - px) * head, ty - (uy - py) * head);
-        }
-    }
-    builder.to_path()
-}
-
-/// Space between a pill's text and its edge.
-const LABEL_PAD: (f32, f32) = (12.0, 5.0);
-
 /// Called with the logical area whenever it changes.
 type ChangedCallback = Box<dyn Fn(Rect)>;
 type Callback = Box<dyn Fn()>;
@@ -101,13 +46,24 @@ type Callback = Box<dyn Fn()>;
 pub struct Toolbar {
     pub bar: gtk::Box,
     pub record: gtk::Button,
+    /// Copy to Clipboard, linked to the start button while it takes a screenshot.
+    pub copy: gtk::Button,
 }
 
 impl Toolbar {
     fn new() -> (Self, gtk::Button, gtk::Button) {
         let record = gtk::Button::with_label(&crate::i18n::tr("Record"));
         record.add_css_class("pill");
-        record.add_css_class("suggested-action");
+        let copy = gtk::Button::from_icon_name("edit-copy-symbolic");
+        copy.set_tooltip_text(Some(&crate::i18n::tr("Copy to Clipboard")));
+        copy.set_visible(false);
+        let start = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        start.add_css_class("linked");
+        start.add_css_class("castrel-split-pill");
+        for button in [&copy, &record] {
+            button.add_css_class("suggested-action");
+            start.append(button);
+        }
         let icon = |name: &str, tooltip: &str| {
             let button = crate::widgets::icon_button(name, tooltip);
             button.add_css_class("circular");
@@ -119,10 +75,10 @@ impl Toolbar {
         for class in ["osd", "toolbar", "castrel-osd-bar"] {
             bar.add_css_class(class);
         }
-        bar.append(&record);
+        bar.append(&start);
         bar.append(&reset);
         bar.append(&close);
-        (Self { bar, record }, reset, close)
+        (Self { bar, record, copy }, reset, close)
     }
 }
 
@@ -145,6 +101,7 @@ mod imp {
         pub armed: Cell<Option<Handle>>,
         pub toolbar: OnceCell<Toolbar>,
         pub on_record: RefCell<Option<Callback>>,
+        pub on_copy: RefCell<Option<Callback>>,
         pub on_close: RefCell<Option<Callback>>,
         /// The time under the area while recording ("00:12").
         pub record_time: RefCell<String>,
@@ -196,6 +153,7 @@ mod imp {
             let (toolbar, reset, close) = Toolbar::new();
             toolbar.bar.set_parent(obj);
             toolbar.record.connect_clicked(widgets::while_alive(obj, |obj| run(&obj.imp().on_record)));
+            toolbar.copy.connect_clicked(widgets::while_alive(obj, |obj| run(&obj.imp().on_copy)));
             reset.connect_clicked(widgets::while_alive(obj, super::AreaSelector::reset));
             close.connect_clicked(widgets::while_alive(obj, |obj| run(&obj.imp().on_close)));
             let _ = self.toolbar.set(toolbar);
@@ -240,60 +198,32 @@ mod imp {
 
         fn snapshot(&self, snapshot: &gtk::Snapshot) {
             let area = self.area.get();
-            let fw = FRAME_WIDTH as f32;
-            let outer = graphene::Rect::new(
-                area.x as f32 - fw,
-                area.y as f32 - fw,
-                area.width as f32 + 2.0 * fw,
-                area.height as f32 + 2.0 * fw,
-            );
-            let band = graphene::Rect::new(outer.x() + 1.0, outer.y() + 1.0, outer.width() - 2.0, outer.height() - 2.0);
+            let obj = self.obj();
             if self.record.get() {
                 // Recording: a red frame outside the area, the time under it, nothing inside.
+                let fw = FRAME_WIDTH as f32;
+                let (_, band) = frame_look::frame_rects(area);
                 snapshot.append_border(&gsk::RoundedRect::from_rect(band, 0.0), &[fw - 2.0; 4], &[RECORD_RED; 4]);
                 let time = self.record_time.borrow();
                 if !time.is_empty() {
                     let text = format!("{}  {}", crate::i18n::tr("Recording"), time);
-                    let layout = self.label_layout(&text, true);
+                    let layout = label_layout(&*obj, &text, true);
                     let (w, h) = pill_size(&layout, true);
                     let (x, y) = self.under_area(w, h);
-                    snapshot_pill(snapshot, &layout, x as f32, y as f32, true);
+                    pill(snapshot, &layout, x as f32, y as f32, true);
                 }
                 return;
             }
-            // The frame: dark outline, white line, dark outline.
-            snapshot.append_border(&gsk::RoundedRect::from_rect(outer, 0.0), &[fw; 4], &[OUTLINE; 4]);
-            snapshot.append_border(&gsk::RoundedRect::from_rect(band, 0.0), &[fw - 2.0; 4], &[WHITE; 4]);
-
             let pressed = self.drag.get().map(|(handle, _, _)| handle);
-            let accent = adw::StyleManager::for_display(&self.obj().display()).accent_color_rgba();
-            for handle in Handle::ALL {
-                let (cx, cy) = handle.center(area);
-                let (cx, cy) = (cx as f32, cy as f32);
-                let active =
-                    pressed == Some(handle) || self.hover.get() == Some(handle) || self.armed.get() == Some(handle);
-                if handle == Handle::Move {
-                    let radius = HANDLE_RADIUS as f32;
-                    let fill = if pressed == Some(handle) { accent } else { OSD };
-                    snapshot.append_fill(&circle(cx, cy, radius), gsk::FillRule::Winding, &fill);
-                    let stroke = gsk::Stroke::new(2.0);
-                    stroke.set_line_cap(gsk::LineCap::Round);
-                    snapshot.append_stroke(&move_arrows(cx, cy), &stroke, &WHITE);
-                    continue;
-                }
-                let radius = if active { HANDLE_DOT_ACTIVE } else { HANDLE_DOT };
-                let dot = gsk::RoundedRect::from_rect(
-                    graphene::Rect::new(cx - radius, cy - radius, 2.0 * radius, 2.0 * radius),
-                    radius,
-                );
-                snapshot.append_outset_shadow(&dot, &SHADOW, 0.0, 1.0, 0.0, 4.0);
-                let fill = if pressed == Some(handle) { accent } else { WHITE };
-                snapshot.append_fill(&circle(cx, cy, radius), gsk::FillRule::Winding, &fill);
-            }
-
-            self.snapshot_size_label(snapshot, area);
+            let accent = adw::StyleManager::for_display(&obj.display()).accent_color_rgba();
+            let active = |handle| {
+                pressed == Some(handle) || self.hover.get() == Some(handle) || self.armed.get() == Some(handle)
+            };
+            frame_look::frame(snapshot, area, pressed, active, accent);
+            let (_, physical) = self.placement();
+            frame_look::size_pill(snapshot, &*obj, area, physical);
             if let Some(handle) = pressed {
-                self.snapshot_drag_label(snapshot, area, handle);
+                frame_look::drag_pill(snapshot, &*obj, area, handle, physical);
             }
             if let Some(toolbar) = self.toolbar.get() {
                 self.obj().snapshot_child(&toolbar.bar, snapshot);
@@ -355,16 +285,7 @@ mod imp {
                 || Rect::new(0, 0, self.obj().width(), self.obj().height()),
                 |index| monitors[index].bounds,
             );
-            let (left, right) = (f64::from(bounds.x) + 8.0, f64::from(bounds.right()) - w - 8.0);
-            let x = (area.center().0 - w / 2.0).clamp(left, right.max(left));
-            let mut y = f64::from(area.bottom()) + FRAME_WIDTH + GAP;
-            if y + h > f64::from(bounds.bottom()) - 8.0 {
-                y = f64::from(area.y) - FRAME_WIDTH - GAP - h;
-            }
-            if y < f64::from(bounds.y) + 8.0 {
-                y = f64::from(area.bottom()) - GAP - h;
-            }
-            (x, y)
+            frame_look::under(area, bounds, w, h)
         }
 
         pub fn notify_changed(&self) {
@@ -452,67 +373,7 @@ mod imp {
             // gdk_wayland_surface_sync); ask for one, or the region waits for the next repaint.
             obj.queue_draw();
         }
-
-        /// White pill text; `numeric` for tabular figures.
-        fn label_layout(&self, text: &str, numeric: bool) -> gtk::pango::Layout {
-            let layout = self.obj().create_pango_layout(Some(text));
-            let attrs = gtk::pango::AttrList::new();
-            attrs.insert(gtk::pango::AttrInt::new_weight(gtk::pango::Weight::Bold));
-            if numeric {
-                attrs.insert(gtk::pango::AttrFontFeatures::new("tnum"));
-            }
-            layout.set_attributes(Some(&attrs));
-            layout.set_alignment(gtk::pango::Alignment::Center);
-            layout
-        }
-
-        /// The area's size in stream pixels, in a pill above the move disc.
-        fn snapshot_size_label(&self, snapshot: &gtk::Snapshot, area: Rect) {
-            let (_, physical) = self.placement();
-            let layout = self.label_layout(&format!("{} × {}", physical.width, physical.height), true);
-            let (w, h) = pill_size(&layout, false);
-            let (cx, cy) = Handle::Move.center(area);
-            let (x, y) = (cx - w / 2.0, cy - HANDLE_RADIUS - 10.0 - h);
-            snapshot_pill(snapshot, &layout, x as f32, y as f32, false);
-        }
-
-        /// While a handle is dragged, the edges it moves in stream pixels (`HandleTopLeftSize`...).
-        fn snapshot_drag_label(&self, snapshot: &gtk::Snapshot, area: Rect, handle: Handle) {
-            let (_, physical) = self.placement();
-            let layout = self.label_layout(&area::drag_label(handle, physical), true);
-            let (w, h) = pill_size(&layout, false);
-            let (x, y) = area::label_origin(handle, area, w, h);
-            snapshot_pill(snapshot, &layout, x as f32, y as f32, false);
-        }
     }
-}
-
-/// A pill's outer size for `layout`, with room for the recording dot when `dot`.
-fn pill_size(layout: &gtk::pango::Layout, dot: bool) -> (f64, f64) {
-    let (tw, th) = layout.pixel_size();
-    let dot = if dot { 16.0 } else { 0.0 };
-    (f64::from(tw) + 2.0 * f64::from(LABEL_PAD.0) + dot, f64::from(th) + 2.0 * f64::from(LABEL_PAD.1))
-}
-
-/// An osd pill (dark, white text) whose top-left corner is `(x, y)`; `dot` puts the red recording
-/// dot before the text.
-fn snapshot_pill(snapshot: &gtk::Snapshot, layout: &gtk::pango::Layout, x: f32, y: f32, dot: bool) {
-    let (w, h) = pill_size(layout, dot);
-    let (w, h) = (w as f32, h as f32);
-    let bg = graphene::Rect::new(x, y, w, h);
-    let rounded = gsk::RoundedRect::from_rect(bg, (h / 2.0).min(14.0));
-    snapshot.push_rounded_clip(&rounded);
-    snapshot.append_color(&OSD, &bg);
-    snapshot.pop();
-    let mut text_x = x + LABEL_PAD.0;
-    if dot {
-        snapshot.append_fill(&circle(text_x + 5.0, y + h / 2.0, 5.0), gsk::FillRule::Winding, &RECORD_RED);
-        text_x += 16.0;
-    }
-    snapshot.save();
-    snapshot.translate(&graphene::Point::new(text_x, y + LABEL_PAD.1));
-    snapshot.append_layout(layout, &WHITE);
-    snapshot.restore();
 }
 
 glib::wrapper! {
@@ -576,6 +437,11 @@ impl AreaSelector {
     /// Record on the floating toolbar.
     pub fn connect_record(&self, callback: impl Fn() + 'static) {
         *self.imp().on_record.borrow_mut() = Some(Box::new(callback));
+    }
+
+    /// Copy to Clipboard on the floating toolbar (screenshots).
+    pub fn connect_copy(&self, callback: impl Fn() + 'static) {
+        *self.imp().on_copy.borrow_mut() = Some(Box::new(callback));
     }
 
     /// Close the Area on the floating toolbar.
@@ -693,9 +559,11 @@ impl AreaWindow {
 
     /// Show the overlay; `monitor` is where the Wayland fallback goes.
     /// The toolbar's start button: Record, or Take Screenshot on the Screenshot page.
-    pub fn set_start_label(&self, label: &str) {
+    /// The toolbar's start button says what it starts; `copy` shows Copy to Clipboard beside it.
+    pub fn set_start(&self, label: &str, copy: bool) {
         if let Some(toolbar) = self.selector.imp().toolbar.get() {
             toolbar.record.set_label(label);
+            toolbar.copy.set_visible(copy);
         }
     }
 

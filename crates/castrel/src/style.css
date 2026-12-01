@@ -61,3 +61,15 @@ button.castrel-pause { min-width: 42px; min-height: 42px; }
 picture.castrel-inline:not(.castrel-circle):not(.castrel-ellipse) {
   border-radius: 12px;
 }
+
+/* Copy beside the main action, one linked pill (the area toolbar, the region screenshot). */
+.castrel-split-pill > button:first-child {
+  border-top-left-radius: 9999px;
+  border-bottom-left-radius: 9999px;
+}
+.castrel-split-pill > button:last-child {
+  border-top-right-radius: 9999px;
+  border-bottom-right-radius: 9999px;
+}
+.castrel-split-pill > button:first-child:not(:last-child) { padding-left: 14px; }
+.castrel-split-pill > button:last-child:not(.pill) { padding-right: 16px; }

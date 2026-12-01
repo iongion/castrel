@@ -11,6 +11,8 @@ pub const HANDLE_RADIUS: f64 = 20.0;
 pub const MIN_WIDTH: i32 = 320;
 /// Smallest record area.
 pub const MIN_HEIGHT: i32 = 200;
+/// Smallest region screenshot, either side; a press with less movement is a click, not a region.
+pub const MIN_REGION: i32 = 8;
 
 /// An integer rectangle: `x`, `y` is the top-left corner.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -131,6 +133,12 @@ pub fn hit_test(area: Rect, x: f64, y: f64) -> Option<Handle> {
 /// Edges a handle does not move stay put; the area keeps at least `MIN_WIDTH` x `MIN_HEIGHT` and
 /// stays inside `bounds`.
 pub fn drag(handle: Handle, start: Rect, dx: f64, dy: f64, bounds: Rect) -> Rect {
+    drag_min(handle, start, dx, dy, bounds, (MIN_WIDTH, MIN_HEIGHT))
+}
+
+/// [`drag`] with its own smallest size, `(width, height)`.
+pub fn drag_min(handle: Handle, start: Rect, dx: f64, dy: f64, bounds: Rect, min: (i32, i32)) -> Rect {
+    let (min_width, min_height) = min;
     let dx = dx.round() as i32;
     let dy = dy.round() as i32;
     if handle == Handle::Move {
@@ -141,18 +149,28 @@ pub fn drag(handle: Handle, start: Rect, dx: f64, dy: f64, bounds: Rect) -> Rect
     let mut right = start.right();
     let mut bottom = start.bottom();
     if handle.moves_left() {
-        left = between(start.x + dx, bounds.x, right - MIN_WIDTH);
+        left = between(start.x + dx, bounds.x, right - min_width);
     }
     if handle.moves_right() {
-        right = between(right + dx, left + MIN_WIDTH, bounds.right());
+        right = between(right + dx, left + min_width, bounds.right());
     }
     if handle.moves_top() {
-        top = between(start.y + dy, bounds.y, bottom - MIN_HEIGHT);
+        top = between(start.y + dy, bounds.y, bottom - min_height);
     }
     if handle.moves_bottom() {
-        bottom = between(bottom + dy, top + MIN_HEIGHT, bounds.bottom());
+        bottom = between(bottom + dy, top + min_height, bounds.bottom());
     }
     Rect::new(left, top, right - left, bottom - top)
+}
+
+/// The rectangle drawn from the press point `from` to the pointer `to`, whichever way the pointer
+/// went, kept inside `bounds`.
+pub fn span(from: (f64, f64), to: (f64, f64), bounds: Rect) -> Rect {
+    let clamp_x = |v: f64| between(v.round() as i32, bounds.x, bounds.right());
+    let clamp_y = |v: f64| between(v.round() as i32, bounds.y, bounds.bottom());
+    let (x0, x1) = (clamp_x(from.0), clamp_x(to.0));
+    let (y0, y1) = (clamp_y(from.1), clamp_y(to.1));
+    Rect::new(x0.min(x1), y0.min(y1), (x1 - x0).abs(), (y1 - y0).abs())
 }
 
 /// `area` moved and, if needed, shrunk to fit inside `bounds`.

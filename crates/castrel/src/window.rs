@@ -88,7 +88,7 @@ fn wire_area(window: &gtk::ApplicationWindow, controller: &Rc<Controller>, sideb
             show(choice.source() == SourceKind::Area);
             let snapshot = std::ptr::eq(choice, &controller.snapshot.choice);
             if let Some(overlay) = controller.overlay.borrow().as_ref() {
-                overlay.set_start_label(&tr(if snapshot { "Take Screenshot" } else { "Record" }));
+                overlay.set_start(&tr(if snapshot { "Take Screenshot" } else { "Record" }), snapshot);
             }
         }
     ));
@@ -133,6 +133,16 @@ fn wire_overlay(selector: &crate::area_window::AreaSelector, controller: &Rc<Con
                 controller.take_snapshot();
             } else {
                 controller.start();
+            }
+        }
+    ));
+    // Copy to Clipboard shows only while the Screenshot page is in view.
+    selector.connect_copy(glib::clone!(
+        #[weak]
+        controller,
+        move || {
+            if controller.phase() == Phase::Idle {
+                controller.copy_snapshot();
             }
         }
     ));

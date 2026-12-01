@@ -14,7 +14,7 @@ The three buttons at the top choose the source: **Screen**, **Window** or **Area
 <kbd>Ctrl</kbd>+<kbd>2</kbd>, <kbd>Ctrl</kbd>+<kbd>3</kbd>). The row under them belongs to that source.
 
 {% boxed %}
-{% row "Monitor", "Screen: the monitor is chosen in the system dialog when the recording starts. Castrel remembers it, so the dialog does not come back each time." %}
+{% row "Monitor", "Screen: the monitor is chosen in the system dialog when the recording starts. Castrel remembers it, so the dialog does not come back each time; the row's Choose Another Monitor button forgets it, and the next start asks again." %}
 {% row "Window", "Window: how to pick it. Click a Window, Choose From a List, or Same Window as Last Time." %}
 {% row "Area", "Area: drag the frame on the screen, or its handles. The row shows the area's size and its monitor; its reset button (Centre the Area) puts the area back where it started." %}
 {% endboxed %}

@@ -1,11 +1,13 @@
-//! xdg-desktop-portal calls: ScreenCast for recording and Screenshot for snapshots, through
-//! `ashpd`. The futures run on
+//! xdg-desktop-portal calls: ScreenCast for recording and screenshots, Screenshot for the region
+//! screenshot, through `ashpd`. The futures run on
 //! the GLib main context; zbus drives D-Bus on its own thread (`async-io`).
 
 use std::os::fd::{AsRawFd, OwnedFd};
+use std::path::PathBuf;
 use std::sync::OnceLock;
 
 use ashpd::desktop::screencast::{CursorMode, Screencast, SourceType};
+use ashpd::desktop::screenshot::Screenshot;
 use ashpd::desktop::{PersistMode, ResponseError, Session};
 
 /// What the user is asked to share.
@@ -103,6 +105,15 @@ pub async fn registered() -> bool {
         let _ = waiting.recv().await;
     }
     REGISTERED.get().is_some_and(Result::is_ok)
+}
+
+/// The Screenshot portal, interactive: on GNOME, the shell's own screenshot UI (the Print key's), where
+/// the user drags a region over every monitor. The shell copies the picture to the clipboard and keeps
+/// its own file; this returns that file's path.
+pub async fn region_screenshot() -> Result<PathBuf, PortalError> {
+    registered().await;
+    let shot = Screenshot::request().interactive(true).send().await?.response()?;
+    shot.uri().to_file_path().map_err(|()| PortalError::Failed(format!("not a local file: {}", shot.uri())))
 }
 
 /// Ask for one stream of `source`; `hide_cursor` maps to cursor mode hidden (1) else embedded (2).

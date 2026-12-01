@@ -8,7 +8,7 @@ directly; the ScreenCast portal covers the rest and every other desktop. Code: `
 
 | Source | GNOME | Elsewhere |
 | --- | --- | --- |
-| Screen | ScreenCast portal, monitor restore token (no dialog once chosen) | Portal |
+| Screen | ScreenCast portal, monitor restore token (no dialog once chosen; Choose Another Monitor forgets it) | Portal |
 | Window, Click a Window | mutter `RecordWindow` with no window id: the focused window | — |
 | Window, Choose From List | Portal, `types = WINDOW`, no restore token | Portal |
 | Window, Same Window as Last Time | Portal with the saved window token (silent while that window exists) | Portal |

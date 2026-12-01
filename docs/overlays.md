@@ -32,6 +32,17 @@ Castrel's own window is hidden. Code: `xwayland.rs` (`xwayland_display`, `make_o
   clicked window can cover it.
 - The countdown is a plain undecorated window (Escape cancels there); Click a Window falls back to the portal list.
 
+## Region screenshot
+
+- Not an XWayland overlay: one undecorated Wayland window per monitor, `fullscreen_on_monitor`, over that monitor's
+  frame grabbed first (mutter `RecordMonitor`), so it has the keyboard (Escape, Enter) and the clipboard, and covers
+  the top bar.
+- It draws the frozen frame at the monitor's scale, dimmed except the region; the frame, handles, size pill and osd
+  toolbar come from `frame_look.rs`, shared with the area overlay; the toolbar is Copy and Save as one linked pill, then
+  Cancel.
+- One region over all monitors: a new one on a monitor clears the others. The crop is the region × that monitor's
+  stream scale (frame width ÷ logical width).
+
 ## Off-screen look
 
 - `cargo run --example area_look -- [idle | record | countdown] [<png> [light | dark]]` shows the area or the bubble

@@ -13,8 +13,8 @@ What Castrel 1.0.1 does, page by page, and what it does not do yet. How each par
 
 ## Screencast
 
-- Source: Screen (ScreenCast portal, monitor restore token), Window, Area; KDE Plasma 6 shows "Screen or Area" and
-  lets the portal pick the area ([capture](capture.md)).
+- Source: Screen (ScreenCast portal, monitor restore token; Choose Another Monitor forgets it), Window, Area; KDE
+  Plasma 6 shows "Screen or Area" and lets the portal pick the area ([capture](capture.md)).
 - Window: Click a Window (GNOME, mutter's focused window, pick card with size and countdown), Choose From List
   (portal), Same Window as Last Time (restore token).
 - Area: frame above every window, movable across monitors, resizable, arrow-key nudge from the main window, size and
@@ -46,6 +46,12 @@ What Castrel 1.0.1 does, page by page, and what it does not do yet. How each par
 - Its own Screen | Window | Area choice, captured as a recording is (the area frame and the Window pick mode are
   shared with Screencast); one frame, cut to the window or the area. Delay, Hide Window, Show Pointer; Format (every
   type GdkPixbuf writes, no ICO), Notification, Screenshots Folder (Pictures/Screenshots, else Pictures).
+- The area toolbar shows Copy to Clipboard beside Take Screenshot while the Screenshot page is in view: the same
+  screenshot, to the clipboard instead of a file.
+- Screenshot of a Region (status icon): every monitor is grabbed first (mutter, no dialog), then a fullscreen
+  window over each frozen frame, dimmed; dragging draws the region with the area frame's look (handles, move, size),
+  Copy (Ctrl+C) puts it on the clipboard, Save (Enter, Ctrl+S) saves it in the folder and format, Escape cancels.
+  Hide Window and Show Pointer apply. Without mutter: the system's screenshot UI through the Screenshot portal.
 
 ## Camera
 

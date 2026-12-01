@@ -94,9 +94,6 @@ impl Controller {
             self.stop_recorder(&recorder);
             return;
         }
-        if let Some(overlay) = self.overlay.borrow().as_ref() {
-            overlay.selector.set_record_mode(false);
-        }
         self.aborted();
     }
 

@@ -1,6 +1,6 @@
 //! The status notifier (systray) icon: its picture follows the
-//! state; the menu has Start, Pause or Resume and Stop Recording, then Take Screenshot and Show or
-//! Hide Camera, then Show Castrel and Quit. ksni serves it on its own thread; menu clicks come back
+//! state; the menu has Start, Pause or Resume and Stop Recording, then Take Screenshot, Screenshot
+//! of a Region and Show or Hide Camera, then Show Castrel and Quit. ksni serves it on its own thread; menu clicks come back
 //! to the GTK thread through a channel.
 
 use std::rc::Rc;
@@ -19,6 +19,8 @@ pub enum Command {
     /// Pause, or Resume while paused.
     Pause,
     Snapshot,
+    /// A region dragged in the system's screenshot UI.
+    RegionSnapshot,
     /// Show or hide the camera window.
     Camera,
     Show,
@@ -89,6 +91,7 @@ impl ksni::Tray for CastrelTray {
             self.item("Stop Recording", "media-playback-stop-symbolic", live, Command::Stop),
             MenuItem::Separator,
             self.item("Take Screenshot", "camera-photo-symbolic", idle, Command::Snapshot),
+            self.item("Screenshot of a Region", "edit-select-symbolic", idle, Command::RegionSnapshot),
             self.item(camera, "camera-web-symbolic", true, Command::Camera),
             MenuItem::Separator,
             self.item("Show Castrel", "", true, Command::Show),
@@ -149,6 +152,7 @@ impl Tray {
                     Command::Stop => controller.stop(),
                     Command::Pause => controller.toggle_pause(),
                     Command::Snapshot => controller.take_snapshot(),
+                    Command::RegionSnapshot => controller.take_region_snapshot(),
                     Command::Camera | Command::Show | Command::Exit => on_command(command),
                 }
             }

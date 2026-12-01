@@ -40,7 +40,8 @@ attach it to an issue.
 
 <h3 id="dialog">The share dialog comes every time</h3>
 
-For Screen, Castrel keeps the system's restore token, so the dialog only comes back when the token is no longer valid.
+For Screen, Castrel keeps the system's restore token, so the dialog only comes back when the token is no longer valid
+or after **Choose Another Monitor** on the Monitor row.
 For windows, **Choose From a List** always asks on purpose; **Same Window as Last Time** reuses the window you picked
 last, and **Click a Window** needs no dialog on GNOME.
 

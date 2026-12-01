@@ -10,7 +10,7 @@ lead: Settings for the whole app. Ctrl+comma opens this page.
 
 {% boxed %}
 {% row "Language", "Every language Castrel has a catalog for; type to search. The choice is saved at once and used at the next start: a banner offers Restart, which closes Castrel (saving the settings, and stopping a recording first) and starts it again.", "The system's language" %}
-{% row "Show Status Icon", "An icon in the top bar with the recording controls: Start, Pause or Resume and Stop Recording, Take Screenshot, Show or Hide Camera, Show Castrel and Quit. GNOME shows status icons only with an extension such as AppIndicator support.", "On" %}
+{% row "Show Status Icon", "An icon in the top bar with the recording controls: Start, Pause or Resume and Stop Recording, Take Screenshot, Screenshot of a Region, Show or Hide Camera, Show Castrel and Quit. GNOME shows status icons only with an extension such as AppIndicator support.", "On" %}
 {% row "Close to the Status Icon", "While the status icon is shown, closing the window hides it and Castrel keeps running, a recording or broadcast too; the icon's Show Castrel brings the window back. Quit (Ctrl+Q, or the icon's Quit) ends Castrel, asking first while recording.", "On" %}
 {% endboxed %}
 

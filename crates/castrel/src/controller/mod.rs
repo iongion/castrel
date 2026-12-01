@@ -35,6 +35,7 @@ use crate::{log, probe, widgets};
 mod broadcasting;
 mod capture;
 mod recording;
+mod region;
 mod snapshot;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -85,6 +86,10 @@ pub struct Controller {
     pub broadcast: Rc<BroadcastPage>,
     purpose: Cell<Purpose>,
     session: RefCell<Option<Rc<Session>>>,
+    /// Screenshot of a Region: the overlays while they show (empty while the frames are grabbed).
+    regions: RefCell<Option<Vec<region::RegionShot>>>,
+    /// The screenshot under way goes to the clipboard, not to a file.
+    snapshot_copy: Cell<bool>,
 }
 
 type PhaseListener = Box<dyn Fn(Phase)>;
@@ -160,6 +165,8 @@ impl Controller {
             broadcast,
             purpose: Cell::new(Purpose::Record),
             session: RefCell::default(),
+            regions: RefCell::default(),
+            snapshot_copy: Cell::new(false),
         });
         this.wire();
         this.probe_encoders();
@@ -205,9 +212,30 @@ impl Controller {
             .bidirectional()
             .sync_create()
             .build();
+        // One remembered monitor for both pages; Choose Another Monitor forgets it.
+        for choice in [&p.screen.choice, &self.snapshot.choice] {
+            choice.monitor_forget.connect_clicked(widgets::while_alive(self, |this| this.forget_monitor()));
+        }
+        self.show_monitor_token();
         p.encoder_banner.connect_button_clicked(widgets::while_alive(self, formats));
         self.broadcast.start.connect_clicked(widgets::while_alive(self, |this| this.start_broadcast()));
         self.broadcast.stop.connect_clicked(widgets::while_alive(self, |this| this.stop()));
+    }
+
+    /// Choose Another Monitor: the Screen source's next start shows the system dialog again.
+    fn forget_monitor(&self) {
+        settings::remove(MAIN, token_key(Source::Monitor));
+        settings::save();
+        log::line("Monitor forgotten: the next start asks which one to share");
+        self.show_monitor_token();
+    }
+
+    /// Both pages' Monitor rows say whether a monitor is remembered (its portal restore token).
+    pub(super) fn show_monitor_token(&self) {
+        let remembered = settings::string(MAIN, token_key(Source::Monitor)).is_some_and(|token| !token.is_empty());
+        for choice in [&self.page.screen.choice, &self.snapshot.choice] {
+            choice.show_monitor(remembered);
+        }
     }
 
     /// What the encoder test allows.
@@ -492,6 +520,11 @@ impl Controller {
             glib::spawn_future_local(halo.stop());
         }
         self.close_card();
+        // The area leaves its recording look (`area_crop`) on every way back: a screenshot, a
+        // recording or broadcast that ended, one that never started.
+        if let Some(overlay) = self.overlay.borrow().as_ref() {
+            overlay.selector.set_record_mode(false);
+        }
         if self.minimized.replace(false) {
             self.window.present();
         }

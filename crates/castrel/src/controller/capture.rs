@@ -104,6 +104,7 @@ impl Controller {
                         settings::set_string(MAIN, key, token);
                         settings::save();
                     }
+                    this.show_monitor_token();
                     log::line(format!(
                         "Portal stream: node {} position {:?} size {:?}",
                         cast.node, cast.position, cast.size

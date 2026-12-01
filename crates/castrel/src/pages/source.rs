@@ -1,6 +1,8 @@
 //! What a capture shows: the Screen | Window | Area toggle and the row for the chosen source (the
 //! Monitor, the Window pick, the Area's size). The Screencast and Screenshot pages each have one.
 
+use std::cell::Cell;
+
 use adw::prelude::*;
 
 use crate::i18n::tr;
@@ -50,6 +52,10 @@ const WINDOW_PICKS: [&str; 3] = ["Click a Window", "Choose From a List", "Same W
 pub struct SourceChoice {
     pub sources: adw::ToggleGroup,
     monitor: adw::ActionRow,
+    /// Forget the monitor shared last time, so the next start asks again.
+    pub monitor_forget: gtk::Button,
+    /// The system dialog shares an area too (KDE Plasma 6).
+    screen_or_area: Cell<bool>,
     pub window_pick: adw::ComboRow,
     area: adw::ActionRow,
     pub area_reset: gtk::Button,
@@ -73,6 +79,9 @@ impl Default for SourceChoice {
         // The row for the chosen source.
         let monitor =
             adw::ActionRow::builder().title(tr("Monitor")).subtitle(tr("Chosen in the system dialog")).build();
+        let monitor_forget = widgets::icon_button("view-refresh-symbolic", &tr("Choose Another Monitor"));
+        monitor_forget.set_visible(false);
+        widgets::suffix(&monitor, &monitor_forget);
         let picks: Vec<String> = WINDOW_PICKS.iter().map(|text| tr(text)).collect();
         let window_pick =
             widgets::combo_row(&tr("Window"), None, &picks.iter().map(String::as_str).collect::<Vec<_>>());
@@ -86,7 +95,16 @@ impl Default for SourceChoice {
         let rows = (monitor.clone(), window_pick.clone(), area.clone());
         show_rows(kind_of(&sources), &rows);
         sources.connect_active_name_notify(move |sources| show_rows(kind_of(sources), &rows));
-        Self { sources, monitor, window_pick, area, area_reset, group }
+        Self {
+            sources,
+            monitor,
+            monitor_forget,
+            screen_or_area: Cell::new(false),
+            window_pick,
+            area,
+            area_reset,
+            group,
+        }
     }
 }
 
@@ -110,6 +128,19 @@ impl SourceChoice {
         }
     }
 
+    /// The Monitor row says whether the monitor shared last time is reused without asking, and offers
+    /// Choose Another Monitor while it is.
+    pub fn show_monitor(&self, remembered: bool) {
+        let text = match (remembered, self.screen_or_area.get()) {
+            (true, false) => "The one shared last time, without asking",
+            (true, true) => "The monitor or area shared last time, without asking",
+            (false, false) => "Chosen in the system dialog",
+            (false, true) => "Chosen in the system dialog: a monitor or an area",
+        };
+        self.monitor.set_subtitle(&tr(text));
+        self.monitor_forget.set_visible(remembered);
+    }
+
     /// The Area row shows the area's size in stream pixels and its monitor.
     pub fn show_area(&self, connector: &str, width: i32, height: i32) {
         let size = format!("{width} × {height}");
@@ -131,7 +162,8 @@ impl SourceChoice {
         if let Some(screen) = self.sources.toggle_by_name(SourceKind::Screen.name()) {
             screen.set_label(Some(&tr("Screen or Area")));
         }
-        self.monitor.set_subtitle(&tr("Chosen in the system dialog: a monitor or an area"));
+        self.screen_or_area.set(true);
+        self.show_monitor(self.monitor_forget.is_visible());
         if was_area {
             self.sources.set_active_name(Some(SourceKind::Screen.name()));
         }

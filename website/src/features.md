@@ -124,8 +124,8 @@ The picture is saved as `Castrel-<date and time>.<format>` in Pictures/Screensho
 - While Castrel is hidden or minimized, a desktop notification does instead, with Open and Show in Folder.
 - When something fails, a dialog says what happened; a failed recording keeps the part recorded so far.
 - Closing Castrel while recording asks first, then stops and saves the recording.
-- The status icon, where the desktop shows one, has Start, Pause or Resume and Stop Recording, Take Screenshot, Show
-  or Hide Camera, Show Castrel and Quit. GNOME needs an extension for status icons, such as AppIndicator support.
+- The status icon, where the desktop shows one, has Start, Pause or Resume and Stop Recording, Take Screenshot,
+  Screenshot of a Region, Show or Hide Camera, Show Castrel and Quit. GNOME needs an extension for status icons, such as AppIndicator support.
 
 <h2 id="log">A live log</h2>
 

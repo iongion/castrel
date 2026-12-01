@@ -307,9 +307,6 @@ impl Controller {
             log::line(format!("Recording ended with: {error}"));
         }
         self.recorder.borrow_mut().take();
-        if let Some(overlay) = self.overlay.borrow().as_ref() {
-            overlay.selector.set_record_mode(false);
-        }
         log::line(format!(
             "Free disk space at the end of the recording: {}",
             self.page.screen.free_space().unwrap_or_default()

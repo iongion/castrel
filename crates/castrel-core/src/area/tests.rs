@@ -205,3 +205,26 @@ fn nudges_keep_the_minimum_size_and_the_monitor() {
     let edge = Rect::new(1520, 300, 400, 300);
     assert_eq!(nudge(Handle::Move, edge, 1, 0, &m), edge, "one pixel over is settled back onto DP-4");
 }
+
+#[test]
+fn span_draws_from_the_press_point_whichever_way_the_pointer_goes() {
+    assert_eq!(span((100.0, 50.0), (300.0, 250.0), SCREEN), Rect::new(100, 50, 200, 200));
+    assert_eq!(span((300.0, 250.0), (100.0, 50.0), SCREEN), Rect::new(100, 50, 200, 200), "up and left");
+    assert_eq!(span((300.0, 50.0), (100.0, 250.0), SCREEN), Rect::new(100, 50, 200, 200), "down and left");
+    assert_eq!(span((100.0, 100.0), (100.4, 100.0), SCREEN), Rect::new(100, 100, 0, 0), "a click is empty");
+}
+
+#[test]
+fn span_stays_inside_the_monitor() {
+    assert_eq!(span((1800.0, 1000.0), (2500.0, 1500.0), SCREEN), Rect::new(1800, 1000, 120, 80));
+    assert_eq!(span((50.0, 50.0), (-40.0, -10.0), SCREEN), Rect::new(0, 0, 50, 50));
+}
+
+#[test]
+fn drag_min_keeps_its_own_smallest_size() {
+    let region = Rect::new(100, 100, 40, 30);
+    let min = (MIN_REGION, MIN_REGION);
+    assert_eq!(drag_min(Handle::Right, region, -100.0, 0.0, SCREEN, min), Rect::new(100, 100, MIN_REGION, 30));
+    assert_eq!(drag_min(Handle::TopLeft, region, 10.0, 5.0, SCREEN, min), Rect::new(110, 105, 30, 25));
+    assert_eq!(drag(Handle::Right, region, 0.0, 0.0, SCREEN).width, MIN_WIDTH, "the area keeps its own minimum");
+}
