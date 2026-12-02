@@ -16,8 +16,8 @@ cp -r "$SRC/packaging/arch" /home/builder/pkg
 git config --global --add safe.directory "$SRC"
 git -C "$SRC" archive --prefix="castrel-$VERSION/" -o "/home/builder/pkg/castrel-$VERSION.tar.gz" HEAD
 chown -R builder /home/builder/pkg
-# makepkg refuses to run as root.
-sudo -u builder sh -c 'cd ~/pkg && makepkg --noconfirm'
+# makepkg refuses to run as root. PKGEXT: Arch Linux ARM's makepkg.conf writes .pkg.tar.xz; the release ships .zst.
+sudo -u builder sh -c 'cd ~/pkg && PKGEXT=.pkg.tar.zst makepkg --noconfirm'
 mkdir -p "$DIST"
 cp /home/builder/pkg/*.pkg.tar.zst "$DIST/"
 if [ -n "${OWNER:-}" ]; then chown "$OWNER" "$DIST"/*.pkg.tar.zst; fi

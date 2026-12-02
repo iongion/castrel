@@ -283,6 +283,7 @@
     "pkgdb",
     "pkgdesc",
     "pkgdir",
+    "PKGEXT",
     "pkgname",
     "pkgrel",
     "pkgver",
