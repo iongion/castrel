@@ -126,6 +126,10 @@ jobs:
     runs-on: ${{ matrix.runner }}
     container: ${{ matrix.image }}
     steps:
+      # The job container has no Landlock, so pacman's download sandbox fails ("Landlock ruleset could not be applied").
+      # The official image turns that part of the sandbox off in its pacman.conf; Arch Linux ARM's image leaves it on.
+      - name: Turn off pacman's filesystem sandbox, as the official image does
+        run: sed -i 's/^#DisableSandboxFilesystem/DisableSandboxFilesystem/' /etc/pacman.conf
       - name: Install git for the checkout
         run: pacman -Syu --noconfirm --needed git
       - name: Clone repository
