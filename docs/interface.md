@@ -78,3 +78,6 @@ says how to apply them in code.
 - Ctrl+R start and stop, Ctrl+K pause, Ctrl+Shift+S screenshot, Ctrl+1/2/3 source, Ctrl+comma, Ctrl+? (Keyboard
   Shortcuts dialog), Ctrl+W, Ctrl+Q; Escape cancels the countdown and the pick.
 - Overlays never get the keyboard: every key path (Escape, arrow nudge) runs in the main window.
+- On the Camera page, Tab focuses the presenter tile. Arrows step between anchors, Shift with arrows slides
+  along the edge, and Home and End go to its ends. The Position row offers the same anchors and Size works
+  with the keyboard.

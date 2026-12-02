@@ -176,6 +176,17 @@ impl Run {
             }
             state.done = Some(Box::new(done));
             state.pipeline.send_event(gst::event::Eos::new());
+            // The camera pacer keeps sending the last capture frame after upstream EOS.
+            if let Some(pad) = state
+                .pipeline
+                .downcast_ref::<gst::Bin>()
+                .and_then(|bin| bin.by_name(castrel_core::pipeline::CAMERA_PACER))
+                .and_then(|pacer| pacer.static_pad("src"))
+            {
+                state.pipeline.call_async(move |_| {
+                    pad.push_event(gst::event::Eos::new());
+                });
+            }
             state.kind.deadline
         };
         let weak = Rc::downgrade(&self.state);

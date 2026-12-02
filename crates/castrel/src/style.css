@@ -57,9 +57,30 @@ window {
 .castrel-pill-bar { padding: 12px 18px; }
 button.castrel-pause { min-width: 42px; min-height: 42px; }
 
-/* The inline camera preview: rounded like a card unless it is a circle or an ellipse. */
-picture.castrel-inline:not(.castrel-circle):not(.castrel-ellipse) {
+/* The recorded frame and the editable camera tile. */
+.castrel-camera-frame {
   border-radius: 12px;
+  background-color: var(--card-bg-color);
+  box-shadow: inset 0 0 0 1px var(--card-shade-color);
+}
+button.castrel-camera-tile {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background-color: alpha(var(--accent-bg-color), 0.22);
+  color: var(--accent-color);
+}
+button.castrel-camera-tile.castrel-camera-round {
+  border-radius: 9999px;
+}
+button.castrel-camera-tile.live {
+  background: none;
+}
+.castrel-camera-grip {
+  border-radius: 9999px;
+  background-color: var(--accent-bg-color);
+  color: var(--accent-fg-color);
 }
 
 /* Copy beside the main action, one linked pill (the area toolbar, the region screenshot). */

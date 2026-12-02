@@ -1,17 +1,17 @@
-//! The Camera page: the live preview inline at the top, then the camera, its format
-//! and resolution, and the look of the camera window (shape, mirror, size, zoom); Show Camera in
-//! the bottom bar opens that window, which the screencast records. One camera at a time; the INI
-//! keys stay.
+//! Camera controls, capture tile and the optional presenter mirror.
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
 
 use adw::prelude::*;
+use castrel_core::camera_layout::{ANCHORS, Edge, MAX_SIZE, MIN_SIZE, Placement};
 use castrel_core::camera_modes::{self, Mode};
 use gtk::glib;
 
 use crate::camera::{self, CameraDevice, Shape, VideoEvent, VideoWindow};
+use crate::camera_layout_widget::{CameraLayout, POSITION_LABELS};
+use crate::camera_tile::CameraOverlay;
 use crate::i18n::tr;
 use crate::log;
 use crate::widgets;
@@ -26,18 +26,17 @@ const SHAPES: [(&str, &str, &str, &str); 3] = [
 /// The chosen camera's id.
 const CAMERA_KEY: &str = "comboBoxCamera";
 
-/// What the preview says while the camera is off.
-const OFF_TEXT: &str = "Show Camera opens the camera in its own window, which the screencast records";
-
-/// The inline preview's height.
-const PREVIEW_HEIGHT: i32 = 270;
-
-/// The window width, in percent of the camera's width.
-const SIZE: (f64, f64) = (25.0, 100.0);
 /// Zoom, in tenths: 1.0× to 4.0×.
 const ZOOM: (f64, f64) = (10.0, 40.0);
 
 type OnChanged = Box<dyn Fn(bool)>;
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum CapturePreview {
+    Idle,
+    Hidden,
+    Window,
+}
 
 pub struct CameraPage {
     pub root: adw::ToolbarView,
@@ -52,15 +51,22 @@ pub struct CameraPage {
     size: gtk::Scale,
     zoom: gtk::Scale,
     show: gtk::Button,
-    preview_stack: gtk::Stack,
-    preview_frame: gtk::AspectFrame,
-    preview_picture: gtk::Picture,
-    off: adw::StatusPage,
+    layout: CameraLayout,
+    position: adw::ComboRow,
+    status: gtk::Label,
+    controls: gtk::Widget,
+    in_recordings: adw::SwitchRow,
+    placement: Cell<Placement>,
+    syncing_placement: Cell<bool>,
     /// Format and resolution text per camera id, as the settings keep them.
     choices: RefCell<HashMap<String, (String, String)>>,
     /// Set while the page refills a combo row, so the change is not taken as the user's.
     filling: Cell<bool>,
     window: RefCell<Option<VideoWindow>>,
+    mirror_on: Cell<bool>,
+    capture_preview: Cell<CapturePreview>,
+    region_grab: Cell<bool>,
+    keep_for_capture: Cell<bool>,
     /// Called with on/off whenever the camera window opens or closes (the tray's item).
     on_changed: RefCell<Vec<OnChanged>>,
 }
@@ -92,32 +98,30 @@ impl CameraPage {
         let devices = camera::list_cameras();
         let modes: Vec<Vec<Mode>> = devices.iter().map(CameraDevice::modes).collect();
 
-        // The preview: the camera window's own picture while it is open.
-        let off = adw::StatusPage::builder()
-            .icon_name("camera-web-symbolic")
-            .title(tr("Camera Off"))
-            .description(tr(OFF_TEXT))
-            .build();
-        off.add_css_class("compact");
-        let preview_picture = gtk::Picture::builder().content_fit(gtk::ContentFit::Cover).build();
-        preview_picture.set_overflow(gtk::Overflow::Hidden);
-        preview_picture.add_css_class("castrel-inline");
-        let preview_frame = gtk::AspectFrame::new(0.5, 0.5, 16.0 / 9.0, false);
-        preview_frame.set_child(Some(&preview_picture));
-        let preview_stack = gtk::Stack::builder()
-            .transition_type(gtk::StackTransitionType::Crossfade)
-            .height_request(PREVIEW_HEIGHT)
-            .build();
-        preview_stack.add_named(&off, Some("off"));
-        preview_stack.add_named(&preview_frame, Some("on"));
+        let layout = CameraLayout::new();
+        let status = gtk::Label::builder().xalign(0.0).wrap(true).visible(false).css_classes(["error"]).build();
+        layout.root.append(&status);
+        let positions = POSITION_LABELS[..ANCHORS.len()].iter().map(|name| tr(name)).collect::<Vec<_>>();
+        let position =
+            widgets::combo_row(&tr("Position"), None, &positions.iter().map(String::as_str).collect::<Vec<_>>());
+        let (size_row, size) =
+            scale_row(&tr("Size"), (MIN_SIZE.into(), MAX_SIZE.into()), 1.0, |value| format!("{value:.0}\u{202f}%"));
+        size_row.set_subtitle(&tr("Percent of the recorded frame width"));
+        let layout_rows = widgets::group(None, &[position.upcast_ref(), size_row.upcast_ref()]);
 
         // Camera.
         let labels: Vec<String> = devices.iter().map(CameraDevice::label).collect();
         let camera = widgets::combo_row(&tr("Camera"), None, &labels.iter().map(String::as_str).collect::<Vec<_>>());
         let format = widgets::combo_row(&tr("Format"), None, &[]);
         let resolution = widgets::combo_row(&tr("Resolution"), None, &[]);
-        let camera_group =
-            widgets::group(Some(&tr("Camera")), &[camera.upcast_ref(), format.upcast_ref(), resolution.upcast_ref()]);
+        let in_recordings = adw::SwitchRow::builder()
+            .title(tr("In Recordings"))
+            .subtitle(tr("Add the camera to recordings and broadcasts"))
+            .build();
+        let camera_group = widgets::group(
+            Some(&tr("Camera")),
+            &[camera.upcast_ref(), format.upcast_ref(), resolution.upcast_ref(), in_recordings.upcast_ref()],
+        );
 
         // Look.
         let shapes = adw::ToggleGroup::builder().valign(gtk::Align::Center).build();
@@ -132,17 +136,19 @@ impl CameraPage {
         let mirror_row = adw::ActionRow::builder().title(tr("Mirror")).build();
         widgets::suffix(&mirror_row, &mirror_horizontal);
         widgets::suffix(&mirror_row, &mirror_vertical);
-        let (size_row, size) = scale_row(&tr("Size"), SIZE, 5.0, |value| format!("{value:.0}\u{202f}%"));
-        size.set_value(SIZE.1);
         let (zoom_row, zoom) = scale_row(&tr("Zoom"), ZOOM, 1.0, |value| format!("{:.1}×", value / 10.0));
         zoom.set_value(ZOOM.0);
         let look = widgets::group(
             Some(&tr("Look")),
-            &[shape_row.upcast_ref(), mirror_row.upcast_ref(), size_row.upcast_ref(), zoom_row.upcast_ref()],
+            &[shape_row.upcast_ref(), mirror_row.upcast_ref(), zoom_row.upcast_ref()],
         );
 
-        let settings =
-            widgets::settings_column(&[preview_stack.upcast_ref(), camera_group.upcast_ref(), look.upcast_ref()]);
+        let settings = widgets::settings_column(&[
+            layout.root.upcast_ref(),
+            layout_rows.upcast_ref(),
+            camera_group.upcast_ref(),
+            look.upcast_ref(),
+        ]);
 
         let show = widgets::pill(&tr("Show Camera"), Some("suggested-action"));
         let bar = widgets::pill_bar(&show);
@@ -173,16 +179,25 @@ impl CameraPage {
             size,
             zoom,
             show,
-            preview_stack,
-            preview_frame,
-            preview_picture,
-            off,
+            layout,
+            position,
+            status,
+            controls: settings.upcast(),
+            in_recordings,
+            placement: Cell::default(),
+            syncing_placement: Cell::new(false),
             choices: RefCell::default(),
             filling: Cell::new(false),
             window: RefCell::default(),
+            mirror_on: Cell::new(false),
+            capture_preview: Cell::new(CapturePreview::Idle),
+            region_grab: Cell::new(false),
+            keep_for_capture: Cell::new(false),
             on_changed: RefCell::default(),
         });
         page.fill_formats();
+        page.set_placement(Placement::default());
+        page.apply_view();
         page.wire();
         page
     }
@@ -191,6 +206,7 @@ impl CameraPage {
         self.camera.connect_selected_notify(widgets::while_alive(self, |this| {
             this.set_on(false);
             this.fill_formats();
+            this.apply_view();
         }));
         self.format.connect_selected_notify(widgets::while_alive(self, |this| this.mode_chosen(true)));
         self.resolution.connect_selected_notify(widgets::while_alive(self, |this| this.mode_chosen(false)));
@@ -198,8 +214,24 @@ impl CameraPage {
         for button in [&self.mirror_horizontal, &self.mirror_vertical] {
             button.connect_toggled(widgets::while_alive(self, |this| this.apply_view()));
         }
-        self.size.connect_value_changed(widgets::while_alive(self, |this| this.apply_size()));
         self.zoom.connect_value_changed(widgets::while_alive(self, |this| this.apply_zoom()));
+        self.size.connect_value_changed(widgets::while_alive(self, |this| {
+            if !this.syncing_placement.get() {
+                this.set_placement(Placement { size: this.size.value() as i32, ..this.placement.get() });
+            }
+        }));
+        self.position.connect_selected_notify(widgets::while_alive(self, |this| {
+            if !this.syncing_placement.get()
+                && let Some(&(edge, along)) = ANCHORS.get(this.position.selected() as usize)
+            {
+                this.set_placement(this.placement.get().at(edge, along));
+            }
+        }));
+        self.layout.connect_changed(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |placement| this.set_placement(placement)
+        ));
         self.show.connect_clicked(widgets::while_alive(self, |this| this.toggle()));
     }
 
@@ -213,6 +245,7 @@ impl CameraPage {
             self.fill_resolutions(None);
         }
         self.remember();
+        self.apply_view();
         self.restart();
     }
 
@@ -275,29 +308,38 @@ impl CameraPage {
         }
     }
 
-    /// Shape and mirror on the camera window and the inline preview.
+    /// Camera shape in the layout and shape and mirror on the presenter window.
     fn apply_view(&self) {
-        let ratio = self.mode().map_or(16.0 / 9.0, |mode| mode.width as f32 / mode.height.max(1) as f32);
+        let aspect = self.mode().map_or((16, 9), |mode| (mode.width.max(1) as u32, mode.height.max(1) as u32));
         let shape = self.shape();
-        self.preview_frame.set_ratio(if shape == Shape::Circle { 1.0 } else { ratio });
-        for (class, on) in [("castrel-circle", shape == Shape::Circle), ("castrel-ellipse", shape == Shape::Ellipse)] {
-            if on {
-                self.preview_picture.add_css_class(class);
-            } else {
-                self.preview_picture.remove_css_class(class);
-            }
-        }
+        self.layout.set_tile_shape(shape, aspect);
         if let Some(window) = self.window.borrow().as_ref() {
-            window.set_shape(shape, ratio);
+            window.set_shape(shape, aspect.0 as f32 / aspect.1 as f32);
             window.set_mirror(self.mirror_horizontal.is_active(), self.mirror_vertical.is_active());
         }
     }
 
-    fn apply_size(&self) {
-        let width = self.mode().map_or(640, |mode| mode.width);
-        if let Some(window) = self.window.borrow().as_ref() {
-            window.set_width((f64::from(width) * self.size.value() / 100.0).round() as i32);
+    fn set_placement(&self, placement: Placement) {
+        let placement = placement.at(placement.edge, placement.along);
+        let preset = placement.preset();
+        let custom = ANCHORS.len() as u32;
+        self.syncing_placement.set(true);
+        self.placement.set(placement);
+        self.size.set_value(f64::from(placement.size));
+        if let Some(model) = self.position.model().and_downcast::<gtk::StringList>() {
+            if preset.is_none() && model.n_items() == custom {
+                model.append(&tr(POSITION_LABELS[ANCHORS.len()]));
+            } else if preset.is_some() && model.n_items() > custom {
+                model.remove(custom);
+            }
         }
+        self.position.set_selected(preset.map_or(custom, |index| index as u32));
+        self.syncing_placement.set(false);
+        self.layout.set_placement(placement);
+    }
+
+    pub fn set_frame_source(&self, source: &str, size: Option<(i32, i32)>) {
+        self.layout.set_source(source, size);
     }
 
     /// Zoom z cuts width/2 × (1 − 1/z) from each side.
@@ -311,20 +353,21 @@ impl CameraPage {
 
     /// Re-open the camera window after its mode changed (off, then on).
     fn restart(self: &Rc<Self>) {
-        if self.window.borrow().is_some() {
-            self.set_on(false);
+        if self.is_on() {
+            self.close();
             self.set_on(true);
         }
     }
 
     pub fn is_on(&self) -> bool {
-        self.window.borrow().is_some()
+        self.mirror_on.get()
     }
 
     /// Show Camera or Hide Camera (the pill, the tray).
     pub fn toggle(self: &Rc<Self>) {
-        let on = !self.is_on();
-        self.set_on(on);
+        if self.preview_allowed() {
+            self.set_on(!self.is_on());
+        }
     }
 
     pub fn connect_on(&self, callback: impl Fn(bool) + 'static) {
@@ -332,23 +375,22 @@ impl CameraPage {
     }
 
     fn set_on(self: &Rc<Self>, on: bool) {
-        self.open(on);
-        let on = self.is_on();
+        let on = on && self.open().map_err(|error| self.camera_error(&format!("{error:#}"))).is_ok();
+        self.mirror_on.set(on);
+        if !on && !self.keep_for_capture.get() {
+            self.close();
+        }
+        self.update_preview();
         for callback in self.on_changed.borrow().iter() {
             callback(on);
         }
     }
 
-    fn open(self: &Rc<Self>, on: bool) {
-        self.close();
-        self.preview_picture.set_paintable(None::<&gtk::gdk::Paintable>);
-        self.preview_stack.set_visible_child_name("off");
-        self.show.set_label(&tr("Show Camera"));
-        self.show.add_css_class("suggested-action");
-        let Some(index) = self.current() else { return };
-        if !on {
-            return;
+    fn open(self: &Rc<Self>) -> anyhow::Result<()> {
+        if self.window.borrow().is_some() {
+            return Ok(());
         }
+        let index = self.current().ok_or_else(|| anyhow::anyhow!("{}", tr("No Camera Found")))?;
         let mode = self.mode();
         let on_event = glib::clone!(
             #[weak(rename_to = this)]
@@ -358,44 +400,116 @@ impl CameraPage {
                     VideoEvent::Error(text) => format!("{}: {text}", tr("Camera error")),
                     VideoEvent::Eos => tr("The camera stream ended"),
                 };
-                log::line(format!("[Camera] {text}"));
+                this.keep_for_capture.set(false);
                 this.set_on(false);
-                this.off.set_description(Some(&text));
+                this.camera_error(&text);
             }
         );
-        match VideoWindow::camera(&self.devices[index], mode.as_ref(), on_event) {
-            Ok(window) => {
-                window.window.connect_close_request(glib::clone!(
-                    #[weak(rename_to = this)]
-                    self,
-                    #[upgrade_or]
-                    glib::Propagation::Stop,
-                    move |_| {
-                        this.set_on(false);
-                        glib::Propagation::Stop
-                    }
-                ));
-                log::line(format!("[Camera] on: {} {mode:?}", self.devices[index].label()));
-                self.off.set_description(Some(&tr(OFF_TEXT)));
-                self.preview_picture.set_paintable(Some(&window.paintable));
-                self.preview_stack.set_visible_child_name("on");
-                self.show.set_label(&tr("Hide Camera"));
-                self.show.remove_css_class("suggested-action");
-                *self.window.borrow_mut() = Some(window);
-                self.apply_view();
-                self.apply_size();
-                self.apply_zoom();
+        let window = VideoWindow::camera(&self.devices[index], mode.as_ref(), on_event)?;
+        window.window.connect_close_request(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            #[upgrade_or]
+            glib::Propagation::Stop,
+            move |_| {
+                this.set_on(false);
+                glib::Propagation::Stop
             }
-            Err(err) => {
-                log::line(format!("[Camera] failed: {err:#}"));
-                self.off.set_description(Some(&format!("{}: {err:#}", tr("The camera did not open"))));
-            }
+        ));
+        log::line(format!("[Camera] on: {} {mode:?}", self.devices[index].label()));
+        self.status.set_visible(false);
+        *self.window.borrow_mut() = Some(window);
+        self.apply_view();
+        self.apply_zoom();
+        Ok(())
+    }
+
+    fn camera_error(&self, text: &str) {
+        log::line(format!("[Camera] {text}"));
+        self.status.set_label(text);
+        self.status.set_visible(true);
+    }
+
+    fn preview_allowed(&self) -> bool {
+        self.capture_preview.get() != CapturePreview::Hidden && !self.region_grab.get()
+    }
+
+    pub fn preview_visible(&self) -> bool {
+        self.preview_allowed() && self.is_on()
+    }
+
+    fn update_preview(&self) {
+        let allowed = self.preview_allowed();
+        let window = self.window.borrow();
+        let visible = self.preview_visible();
+        let live = visible && self.capture_preview.get() == CapturePreview::Idle;
+        if let Some(window) = window.as_ref() {
+            window.window.set_visible(visible);
         }
+        self.layout.set_live(window.as_ref().filter(|_| live).map(|window| window.tile.clone()));
+        self.show.set_sensitive(allowed);
+        self.show.set_label(&tr(if self.is_on() { "Hide Camera" } else { "Show Camera" }));
+        if self.is_on() {
+            self.show.remove_css_class("suggested-action");
+        } else {
+            self.show.add_css_class("suggested-action");
+        }
+    }
+
+    pub fn begin_capture(&self) {
+        self.capture_preview.set(CapturePreview::Hidden);
+        self.controls.set_sensitive(false);
+        self.update_preview();
+    }
+
+    pub fn window_capture_started(&self) {
+        self.capture_preview.set(CapturePreview::Window);
+        self.update_preview();
+    }
+
+    pub fn end_capture(&self) {
+        self.capture_preview.set(CapturePreview::Idle);
+        self.controls.set_sensitive(true);
+        if self.keep_for_capture.replace(false) && !self.is_on() {
+            self.close();
+        }
+        self.update_preview();
+    }
+
+    pub fn region_grab(&self, grabbing: bool) {
+        self.region_grab.set(grabbing);
+        self.update_preview();
+    }
+
+    pub fn capture_tile(self: &Rc<Self>) -> anyhow::Result<Option<CameraOverlay>> {
+        if !self.in_recordings.is_active() {
+            return Ok(None);
+        }
+        for element in ["imagefreeze", "overlaycomposition"] {
+            anyhow::ensure!(gst::ElementFactory::find(element).is_some(), "{element} is missing");
+        }
+        self.open()?;
+        self.keep_for_capture.set(true);
+        self.update_preview();
+        Ok(self.window.borrow().as_ref().map(|window| window.tile.overlay(self.placement.get())))
     }
 
     /// Restore shape, mirror and each camera's format and resolution.
     pub fn load_settings(&self) {
         use crate::settings::{self, MAIN};
+        self.in_recordings.set_active(settings::bool(MAIN, "cameraInRecordings").unwrap_or(false));
+        let defaults = Placement::default();
+        let placement = Placement {
+            edge: settings::string(MAIN, "cameraOverlayEdge")
+                .as_deref()
+                .and_then(Edge::from_key)
+                .unwrap_or(defaults.edge),
+            size: settings::int(MAIN, "cameraOverlaySize").unwrap_or(defaults.size).clamp(MIN_SIZE, MAX_SIZE),
+            along: settings::int(MAIN, "cameraOverlayAlong").unwrap_or(defaults.along),
+            margin: settings::int(MAIN, "cameraOverlayMargin").unwrap_or(defaults.margin),
+        };
+        self.set_placement(placement);
+        self.zoom.set_value(settings::int(MAIN, "cameraZoom").map_or(ZOOM.0, f64::from));
         if let Some(index) =
             settings::string(MAIN, CAMERA_KEY).and_then(|id| self.devices.iter().position(|device| device.id == id))
         {
@@ -424,10 +538,18 @@ impl CameraPage {
             }
         }
         self.fill_formats();
+        self.apply_view();
     }
 
     pub fn save_settings(&self) {
         use crate::settings::{self, MAIN};
+        let placement = self.placement.get();
+        settings::set_bool(MAIN, "cameraInRecordings", self.in_recordings.is_active());
+        settings::set_string(MAIN, "cameraOverlayEdge", placement.edge.key());
+        settings::set_int(MAIN, "cameraOverlaySize", placement.size);
+        settings::set_int(MAIN, "cameraOverlayAlong", placement.along);
+        settings::set_int(MAIN, "cameraOverlayMargin", placement.margin);
+        settings::set_int(MAIN, "cameraZoom", self.zoom.value() as i32);
         let shape = self.shapes.active_name();
         for (name, .., key) in SHAPES {
             settings::set_bool(MAIN, key, shape.as_deref() == Some(name));

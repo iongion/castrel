@@ -13,8 +13,8 @@ use futures_util::StreamExt;
 use gst::prelude::*;
 use gtk::glib;
 
-use crate::log;
 use crate::pipeline_run::{Hooks, Kind, Run, count_buffers, error_text, parse};
+use crate::{camera_tile::CameraOverlay, log};
 
 static KIND: Kind = Kind { name: "Recording", deadline: Duration::from_secs(5), off_thread: false };
 
@@ -83,12 +83,20 @@ pub struct Recorder {
 impl Recorder {
     /// Launch `launch`. `area` (stream pixels) re-fits the crop to the stream size GStreamer
     /// negotiates. `on_error` gets errors; the recording then ends as if stopped.
-    pub fn start(launch: &Launch, area: Option<Rect>, on_error: impl Fn(String) + 'static) -> Result<Self> {
+    pub fn start(
+        launch: &Launch,
+        area: Option<Rect>,
+        camera: Option<&CameraOverlay>,
+        on_error: impl Fn(String) + 'static,
+    ) -> Result<Self> {
         let pipeline = parse(launch, "recording")?;
         if let Some(area) = area {
             fit_crop(&pipeline, area);
         }
         follow_window_crop(&pipeline);
+        if let Some(camera) = camera {
+            camera.attach(&pipeline, area)?;
+        }
         let frames = count_frames(&pipeline);
         let counted = frames.clone();
         let hooks = Hooks {
@@ -118,6 +126,10 @@ impl Recorder {
     /// Frames the source has sent so far (0 until the screen first changes).
     pub fn source_frames(&self) -> u64 {
         self.frames.source.load(Ordering::Relaxed)
+    }
+
+    pub fn has_output(&self) -> bool {
+        self.frames.written.load(Ordering::Relaxed) > 0
     }
 
     pub fn pause(&self) {

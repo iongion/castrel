@@ -425,9 +425,9 @@ impl PointerReader {
 
 /// GStreamer's overlay pixels: ARGB in native order, which is BGRA in memory on little-endian.
 #[cfg(target_endian = "little")]
-const OVERLAY_FORMAT: gst_video::VideoFormat = gst_video::VideoFormat::Bgra;
+pub const OVERLAY_FORMAT: gst_video::VideoFormat = gst_video::VideoFormat::Bgra;
 #[cfg(target_endian = "big")]
-const OVERLAY_FORMAT: gst_video::VideoFormat = gst_video::VideoFormat::Argb;
+pub const OVERLAY_FORMAT: gst_video::VideoFormat = gst_video::VideoFormat::Argb;
 
 /// The line's `overlaycomposition name=halo` (`pipeline::HALO`), when it has one.
 pub fn halo_element(pipeline: &gst::Element) -> Option<gst::Element> {

@@ -1,15 +1,15 @@
 #!/bin/sh
 # One end-to-end broadcast into the MediaMTX of compose.yml, checked from the receiving side.
 #
-#   support/e2e/run.sh <rtmp|srt> <seconds> [broadcast_smoke options...]
+#   support/e2e/run.sh <rtmp|srt|camera> <seconds> [broadcast_smoke options...]
 #
 # Streams a test picture (or `--monitor <connector>`) with the app's line builder and Broadcaster, then checks that
 # MediaMTX had the path ready with H.264 and AAC tracks while it ran, and that its recording reads back as H.264 + AAC
 # lasting most of the run. Exits non-zero on any failure. Logs: temp/e2e/<protocol>-*.log.
 set -eu
 
-protocol=${1:?usage: run.sh <rtmp|srt> <seconds> [options]}
-seconds=${2:?usage: run.sh <rtmp|srt> <seconds> [options]}
+protocol=${1:?usage: run.sh <rtmp|srt|camera> <seconds> [options]}
+seconds=${2:?usage: run.sh <rtmp|srt|camera> <seconds> [options]}
 shift 2
 
 api=http://127.0.0.1:19997
@@ -21,15 +21,22 @@ case $protocol in
 rtmp)
     url=rtmp://127.0.0.1:19355/live
     path=live/castrel-rtmp
-    set -- --key castrel-rtmp "$@"
+    set -- "$smoke" "$seconds" "$url" --key castrel-rtmp "$@"
     ;;
 srt)
     url=srt://127.0.0.1:19890
     path=live/castrel-srt
-    set -- --streamid publish:live/castrel-srt --passphrase castrel-e2e-passphrase --latency 500 "$@"
+    set -- "$smoke" "$seconds" "$url" --streamid publish:live/castrel-srt --passphrase castrel-e2e-passphrase --latency 500 "$@"
+    ;;
+camera)
+    path=live/castrel-camera
+    url=rtmp://127.0.0.1:19355/$path
+    local_file=$logs/camera-local.mp4
+    set -- "${SMOKE:-target/debug/examples/camera_overlay_smoke}" "$seconds" test 1280 720 \
+        --record "$local_file" --broadcast "$url" --placement left 50 35 "$@"
     ;;
 *)
-    echo "unknown protocol $protocol (rtmp or srt)" >&2
+    echo "unknown test $protocol (rtmp, srt or camera)" >&2
     exit 2
     ;;
 esac
@@ -40,13 +47,13 @@ fail() {
 }
 
 curl -sf "$api/v3/paths/list" >/dev/null || fail "MediaMTX does not answer on $api; run make e2e-up"
-[ -x "$smoke" ] || fail "$smoke is missing; run cargo build --example broadcast_smoke"
+[ -x "$1" ] || fail "$1 is missing; build the smoke example"
 
 recordings=temp/e2e/recordings/$path
 before=$(find "$recordings" -type f 2>/dev/null | sort | tail -n 1)
 
 echo "== $protocol: $seconds s to $url ($path)"
-"$smoke" "$seconds" "$url" "$@" >"$logs/$protocol-sender.log" 2>&1 &
+"$@" >"$logs/$protocol-sender.log" 2>&1 &
 sender=$!
 
 # Halfway through, the receiver must have the path ready with both tracks.
@@ -77,14 +84,18 @@ duration=$(sed -n 's/^ *Duration: \([0-9]*\):\([0-9]*\):\([0-9]*\).*/\1 \2 \3/p'
 [ "${duration:-0}" -ge $((seconds * 6 / 10)) ] || fail "the recording lasts ${duration:-0} s of a $seconds s run"
 echo "   recording: $file, $duration s, H.264 + AAC"
 
-# With --halo the yellow ring sits at the middle of the test picture: read four points on it back from the recording
-# (MediaMTX's image's own ffmpeg). The moving ball may cover one of them.
+# Read one decoded pixel with MediaMTX's own ffmpeg.
+pixel() {
+    ${CONTAINER:-docker} run --rm --entrypoint ffmpeg -v "$PWD/temp/e2e:/e2e:ro" \
+        docker.io/bluenviron/mediamtx:1.20.0-ffmpeg -v error -ss 3 -i "/e2e/${1#temp/e2e/}" -frames:v 1 \
+        -vf "format=rgb24,crop=1:1:$2" -f rawvideo -pix_fmt rgb24 - | od -An -tu1
+}
+
+# With --halo the yellow ring sits at the middle of the test picture. The moving ball may cover one point.
 case " $* " in *" --halo "*)
     yellow=0
     for point in 662:360 618:360 640:382 640:338; do
-        rgb=$(${CONTAINER:-docker} run --rm --entrypoint ffmpeg -v "$PWD/temp/e2e:/e2e:ro" \
-            docker.io/bluenviron/mediamtx:1.20.0-ffmpeg -v error -ss 3 -i "/e2e/${file#temp/e2e/}" -frames:v 1 \
-            -vf "format=rgb24,crop=1:1:$point" -f rawvideo -pix_fmt rgb24 - | od -An -tu1)
+        rgb=$(pixel "$file" "$point")
         echo "   halo at $point: $rgb"
         set -- $rgb
         [ "${1:-0}" -gt 90 ] && [ "${2:-0}" -gt 70 ] && [ "$1" -gt $((${3:-0} + 40)) ] && yellow=$((yellow + 1))
@@ -93,4 +104,17 @@ case " $* " in *" --halo "*)
     echo "   halo: the ring is in the recording"
     ;;
 esac
+
+if [ "$protocol" = camera ]; then
+    for output in "$local_file" "$file"; do
+        # A 448 × 252 tile centred on the left edge, with a 24 px margin.
+        rgb=$(pixel "$output" 248:360)
+        set -- $rgb
+        [ "${2:-0}" -gt 150 ] && [ "${1:-255}" -lt 60 ] && [ "${3:-255}" -lt 60 ] || fail "tile pixel in $output: $rgb"
+        rgb=$(pixel "$output" 480:360)
+        set -- $rgb
+        [ "${3:-0}" -gt 150 ] && [ "${1:-255}" -lt 60 ] && [ "${2:-255}" -lt 60 ] || fail "backdrop pixel in $output: $rgb"
+        echo "   camera: green tile on blue in $output"
+    done
+fi
 echo "PASS ($protocol)"

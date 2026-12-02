@@ -36,7 +36,7 @@ maintainer = "iongion <iongion@users.noreply.github.com>"
 copyright = "2026, the Castrel authors"
 license-file = ["../../LICENSE", "0"]
 extended-description = """Castrel records the screen, a window or an area, with sound from any PipeWire device and an \
-optional camera window, on GNOME with Wayland. MP4 or MKV with H.264, H.265 or AV1; hardware encoders first. \
+optional presenter camera, on GNOME with Wayland. MP4 or MKV with H.264, H.265 or AV1; hardware encoders first. \
 Broadcasts live over RTMP or SRT, and can record while it broadcasts."""
 section = "video"
 priority = "optional"

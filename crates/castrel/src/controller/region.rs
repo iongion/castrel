@@ -43,6 +43,8 @@ impl Controller {
                 .collect()
         };
         *self.regions.borrow_mut() = Some(Vec::new());
+        let mirror_visible = self.camera.preview_visible();
+        self.camera.region_grab(true);
         if self.snapshot.hide_window.is_active() && self.window.is_visible() && !self.window.is_suspended() {
             self.window.minimize();
             self.minimized.set(true);
@@ -50,7 +52,7 @@ impl Controller {
         let hide_cursor = !self.snapshot.show_pointer.is_active();
         let this = self.clone();
         glib::spawn_future_local(async move {
-            if this.minimized.get() {
+            if this.minimized.get() || mirror_visible {
                 glib::timeout_future(SETTLE).await;
             }
             let grabs: Vec<_> = monitors
@@ -74,9 +76,11 @@ impl Controller {
                     let _ = std::fs::remove_file(png);
                 }
                 this.region_by_portal().await;
+                this.camera.region_grab(false);
                 this.close_regions();
                 return;
             }
+            this.camera.region_grab(false);
             this.open_regions(frames);
         });
     }

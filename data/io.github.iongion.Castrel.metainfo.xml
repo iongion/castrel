@@ -11,7 +11,7 @@
   <description>
     <p>
       Castrel records your screen, a single window or an area of it, with sound from any PipeWire device and an
-      optional camera window, on GNOME with Wayland.
+      optional presenter camera, on GNOME with Wayland.
     </p>
     <ul>
       <li>Pick a window by clicking it, or choose it from the system list</li>
@@ -33,7 +33,7 @@
       <image>https://iongion.github.io/castrel/img/screencast-light.png</image>
     </screenshot>
     <screenshot>
-      <caption>The camera window's look, shown inline before it opens</caption>
+      <caption>Presenter camera settings</caption>
       <image>https://iongion.github.io/castrel/img/camera-light.png</image>
     </screenshot>
     <screenshot>

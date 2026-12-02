@@ -183,10 +183,11 @@ test-unit: ## Unit tests (no network, no containers)
 	$(CARGO) test --locked
 
 .PHONY: test-integration
-test-integration: e2e-up ## End-to-end broadcasts into MediaMTX: RTMP (with the halo), SRT, Record While Broadcasting with a redial
-	$(CARGO) build --example broadcast_smoke
+test-integration: e2e-up ## End-to-end broadcasts into MediaMTX: RTMP, SRT, camera, Record While Broadcasting with a redial
+	$(CARGO) build --example broadcast_smoke --example camera_overlay_smoke
 	sh support/e2e/run.sh rtmp $(E2E_SECONDS) --halo
 	sh support/e2e/run.sh srt $(E2E_SECONDS)
+	sh support/e2e/run.sh camera $(E2E_SECONDS)
 	sh support/e2e/record.sh
 
 .PHONY: test-smoke

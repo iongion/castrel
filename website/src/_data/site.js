@@ -10,7 +10,7 @@ export default {
   // The About dialog's own words.
   tagline: "Record your screen, a window or an area, with sound and a camera",
   description:
-    "Castrel is a screencast recorder for GNOME on Wayland: the screen, a window or an area, with sound from any PipeWire device, a camera window and hardware encoders first.",
+    "Castrel is a screencast recorder for GNOME on Wayland: the screen, a window or an area, with sound from any PipeWire device, a presenter camera and hardware encoders first.",
   url: "https://iongion.github.io/castrel",
   pathPrefix: "/castrel/",
   repo: "https://github.com/iongion/castrel",

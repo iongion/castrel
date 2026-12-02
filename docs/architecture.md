@@ -41,8 +41,8 @@ C4Container
 
   System_Boundary(castrel, "Castrel") {
     Container(app, "castrel", "Rust, GTK 4, libadwaita", "The app: window, pages, overlays, tray, controller; drives capture, recording and broadcast")
-    Container(core, "castrel-core", "Rust library, no toolkit", "Pure logic with unit tests: pipeline and broadcast line builders, encoders, formats, area geometry, halo ring, dynamic bitrate")
-    Container(gst, "GStreamer pipelines", "GStreamer 1.24+", "One per recording or broadcast: pipewiresrc, crop, halo overlay, encoder, muxer, filesink / rtmp2sink / srtsink")
+    Container(core, "castrel-core", "Rust library, no toolkit", "Pure logic with unit tests: pipeline and broadcast line builders, encoders, formats, area geometry, camera placement, halo ring, dynamic bitrate")
+    Container(gst, "GStreamer pipelines", "GStreamer 1.24+", "One per recording or broadcast: pipewiresrc, crop, camera and halo overlays, encoder, muxer, filesink / rtmp2sink / srtsink")
     Container(probe, "Encoder test", "Child processes", "Short test encodes per encoder at start-up; a crashing encoder only kills its child")
     ContainerDb(settings, "castrel.ini and logs", "INI file, text logs", "~/.config/castrel/: settings with stable keys, one log per run")
   }
@@ -77,6 +77,7 @@ C4Component
     Component(recorder, "Recorder", "recorder.rs, pipeline_run.rs", "Runs a recording line: pause, resume, stop by end of stream with a deadline")
     Component(session, "Broadcast session", "broadcast.rs, broadcaster.rs", "Runs a broadcast line, judges the link each second, dynamic bitrate, reconnects with backoff")
     Component(cursor, "Halo pointer source", "cursor.rs", "A metadata-only mutter stream read with libpipewire; draws the ring into the pipeline")
+    Component(camera, "Presenter camera", "camera.rs, camera_tile.rs, camera_layout_widget.rs", "One camera pipeline supplies the presenter mirror, recorded tile and layout preview")
     Component(probe, "Encoder test", "probe.rs", "Which encoders really work, for recording and for broadcast")
     Component(shortcuts, "Global shortcuts", "global_shortcuts.rs", "GlobalShortcuts portal session; actions while another app has the focus")
     Component(secrets, "Keyring", "keyring.rs", "Broadcast secrets through oo7")
@@ -93,6 +94,7 @@ C4Component
   Rel(controller, recorder, "Starts a recording")
   Rel(controller, session, "Starts a broadcast")
   Rel(controller, cursor, "Starts for the halo")
+  Rel(controller, camera, "Attaches the presenter tile")
   Rel(controller, core, "Builds the line with")
   Rel(recorder, gst, "Runs")
   Rel(session, gst, "Runs")
@@ -120,7 +122,7 @@ C4Dynamic
   Rel(user, controller, "1. Start Recording")
   Rel(controller, capture, "2. A PipeWire node: portal dialog, or mutter for Area and Click a Window")
   Rel(controller, cursor, "3. With Highlight Pointer: the pointer stream")
-  Rel(controller, core, "4. The recording line (crop, halo, encoder, muxer)")
+  Rel(controller, core, "4. The recording line (crop, camera, halo, encoder, muxer)")
   Rel(controller, recorder, "5. After the countdown: start")
   Rel(recorder, gst, "6. PLAYING; on Stop, end of stream, then the file is saved")
 ```

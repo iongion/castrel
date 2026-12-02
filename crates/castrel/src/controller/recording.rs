@@ -2,6 +2,7 @@
 //! saying why not).
 
 use super::*;
+use crate::camera_tile::CameraOverlay;
 
 impl Controller {
     /// The monitor whose pointer the halo follows: with Show Pointer and Highlight Pointer on, the
@@ -78,8 +79,10 @@ impl Controller {
             return;
         };
         let (crop, area) = self.area_crop();
-        match self.start_recording(source, crop, area, None) {
+        let camera = self.camera_overlay();
+        match self.start_recording(source, crop, area, None, camera.as_ref()) {
             Ok(()) => {
+                self.show_presenter_mirror();
                 self.seconds.set(0);
                 self.set_phase(Phase::Recording);
                 self.page.show_recording(false);
@@ -92,6 +95,23 @@ impl Controller {
         }
     }
 
+    pub(super) fn camera_overlay(&self) -> Option<CameraOverlay> {
+        match self.camera.capture_tile() {
+            Ok(camera) => camera,
+            Err(error) => {
+                log::line(format!("[Camera] {error:#}"));
+                self.feedback.toast(&tr("Camera unavailable. Capture will continue."), None);
+                None
+            }
+        }
+    }
+
+    pub(super) fn show_presenter_mirror(&self) {
+        if self.choice().source() == SourceKind::Window {
+            self.camera.window_capture_started();
+        }
+    }
+
     /// Build the recording line from the Screencast page and start it; with `feed`, it also hands
     /// its frames to a broadcast. On success the recorder and the file are kept.
     pub(super) fn start_recording(
@@ -100,6 +120,7 @@ impl Controller {
         crop: Option<Crop>,
         area: Option<castrel_core::area::Rect>,
         feed: Option<&Feed>,
+        camera: Option<&CameraOverlay>,
     ) -> Result<(), (&'static str, String)> {
         let screen = &self.page.screen;
         let Some((encoder, probe)) = screen.chosen_encoder() else {
@@ -130,6 +151,7 @@ impl Controller {
             // Window frames (mutter, directly or through the portal) are monitor-sized; cut the
             // window out and keep its first size.
             window: screen.choice.source() == SourceKind::Window,
+            camera: camera.is_some(),
             halo: self.halo.borrow().is_some() && screen.choice.source() != SourceKind::Window,
             feed: feed.is_some(),
             fps,
@@ -147,7 +169,7 @@ impl Controller {
         ));
         log::line(format!("Start record with: {}", launch.describe()));
         let this = Rc::downgrade(self);
-        let recorder = Recorder::start(&launch, area, move |error| {
+        let recorder = Recorder::start(&launch, area, camera, move |error| {
             if let Some(this) = this.upgrade() {
                 this.recording_failed(&error);
             }
@@ -268,8 +290,9 @@ impl Controller {
         let this = self.clone();
         let counted = recorder.clone();
         recorder.stop(move |error| {
-            if error.is_none() && counted.source_frames() == 0 {
-                this.nothing_recorded();
+            let no_source_frames = counted.source_frames() == 0;
+            if error.is_none() && (no_source_frames || !counted.has_output()) {
+                this.nothing_recorded(no_source_frames);
                 return;
             }
             // An error while the file is finished (a full disk, the stream gone) is a failure too.
@@ -287,17 +310,18 @@ impl Controller {
         });
     }
 
-    /// The screen never changed during the recording, so mutter sent no picture and the file holds
-    /// only a header: delete it and say why.
-    pub(super) fn nothing_recorded(&self) {
+    /// Delete an empty recording and say where the frames stopped.
+    fn nothing_recorded(&self, no_source_frames: bool) {
         if let Some(file) = self.file.borrow_mut().take() {
             let _ = std::fs::remove_file(&file);
             log::line(format!("No frame arrived; removed the empty {}", file.display()));
         }
-        self.alert(
-            "Nothing Was Recorded",
-            "The screen did not change during the recording, so there was no picture to save. Move the pointer or change something on the screen while recording.",
-        );
+        let message = if no_source_frames {
+            "The screen did not change during the recording, so there was no picture to save. Move the pointer or change something on the screen while recording."
+        } else {
+            "The recorder did not write any video data to the file."
+        };
+        self.alert("Nothing Was Recorded", message);
         self.finished(None);
     }
 

@@ -94,6 +94,8 @@ pub struct Plan {
     pub recording: Option<Recorder>,
     /// Draws the halo on each run (not when a recording feeds the frames: it draws it).
     pub halo: Option<HaloHook>,
+    /// Also used by each new broadcast run after a reconnect.
+    pub camera: Option<crate::camera_tile::CameraOverlay>,
 }
 
 pub struct Session {
@@ -126,6 +128,10 @@ pub struct Session {
 }
 
 impl Session {
+    pub(crate) fn pipeline(&self) -> Option<gst::Element> {
+        self.run.borrow().as_ref().map(Broadcaster::pipeline)
+    }
+
     /// Start broadcasting; `on_end` runs once it is over (stopped, failed or given up).
     pub fn start(plan: Plan, show: impl Show + 'static, on_end: impl FnOnce() + 'static) -> Rc<Self> {
         let adapt = RefCell::new(plan.dynamic_bitrate.map(Adapt::new));
@@ -174,15 +180,22 @@ impl Session {
         self.phase.set(Phase::Connecting);
         let weak = Rc::downgrade(self);
         let feed = self.plan.feed.as_ref();
-        let started = Broadcaster::start(&self.plan.launch, &self.plan.secrets, self.plan.area, feed, move |error| {
-            // Out of the bus watch first: the run is dropped below.
-            let weak = weak.clone();
-            glib::idle_add_local_once(move || {
-                if let Some(this) = weak.upgrade() {
-                    this.failed(&error);
-                }
-            });
-        });
+        let started = Broadcaster::start(
+            &self.plan.launch,
+            &self.plan.secrets,
+            self.plan.area,
+            feed,
+            self.plan.camera.as_ref(),
+            move |error| {
+                // Out of the bus watch first: the run is dropped below.
+                let weak = weak.clone();
+                glib::idle_add_local_once(move || {
+                    if let Some(this) = weak.upgrade() {
+                        this.failed(&error);
+                    }
+                });
+            },
+        );
         match started {
             Ok(run) => {
                 if let Some(halo) = &self.plan.halo {

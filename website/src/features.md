@@ -85,22 +85,24 @@ While recording, the Screencast page shows the time, the file size and the free 
 
 More in the guide: [Broadcast](/help/broadcast/).
 
-<h2 id="camera">A camera window</h2>
+<h2 id="camera">Presenter camera</h2>
 
-Show Camera opens your camera in its own frameless window, which the screencast records like any other window on the
-screen. The Camera page previews it inline.
+**In Recordings** adds the camera to Screen, Window and Area recordings and broadcasts.
+Drag and resize the tile in **Camera Layout**, or use the Position and Size rows.
+**Show Camera** opens the presenter mirror and supplies the layout's live preview.
 
 {% boxed %}
 {% row "Camera, Format, Resolution", "Every camera GStreamer finds, with its formats and sizes; the choice is kept per camera." %}
 {% row "Shape", "Rectangle, circle or ellipse." %}
 {% row "Mirror", "Horizontally, vertically or both." %}
-{% row "Size", "25 to 100 percent of the camera's width.", "100 %" %}
+{% row "Size", "10 to 50 percent of the recorded frame width.", "25 %" %}
 {% row "Zoom", "1.0× to 4.0×.", "1.0×" %}
 {% endboxed %}
 
-Drag the camera window anywhere to move it; <kbd>Esc</kbd> closes it.
+Drag the presenter mirror’s picture to move it, or drag an edge or corner to resize it with its aspect ratio
+locked. <kbd>Esc</kbd> closes it.
 
-{% shot "camera-look", "The Camera page: camera, format and resolution, then the window's look" %}
+{% shot "camera-look", "The Camera page: shape, mirror, size and zoom" %}
 
 <h2 id="screenshots">Screenshots</h2>
 

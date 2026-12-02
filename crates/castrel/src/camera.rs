@@ -8,6 +8,8 @@ use gst::prelude::*;
 use gtk::prelude::{GtkWindowExt, WidgetExt};
 use gtk::{gdk, glib};
 
+use crate::camera_tile::CameraTile;
+
 /// A video source GStreamer can open.
 pub struct CameraDevice {
     pub name: String,
@@ -82,8 +84,9 @@ pub fn list_cameras() -> Vec<CameraDevice> {
 }
 
 /// How the preview is cut out (`toolButton_camera_view_*`).
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Shape {
+    #[default]
     Rectangle,
     Circle,
     Ellipse,
@@ -93,6 +96,7 @@ pub enum Shape {
 pub struct VideoWindow {
     pub window: gtk::Window,
     pub paintable: gdk::Paintable,
+    pub tile: CameraTile,
     picture: gtk::Picture,
     frame: gtk::AspectFrame,
     flip: Option<gst::Element>,
@@ -102,8 +106,8 @@ pub struct VideoWindow {
 }
 
 impl VideoWindow {
-    /// Build `source [! caps [! jpegdec]] ! videoconvert [! videoflip] ! gtk4paintablesink` and show
-    /// it; `on_message` gets errors and end-of-stream.
+    /// Open one camera for both the presenter mirror and the composited tile.
+    /// The caller decides when the window is visible.
     pub fn open(
         title: &str,
         source: gst::Element,
@@ -135,31 +139,37 @@ impl VideoWindow {
         if let Some(flip) = &flip {
             chain.push(flip.clone());
         }
+        let tee = gst::ElementFactory::make("tee").build()?;
+        chain.push(tee.clone());
         let sink = gst::ElementFactory::make("gtk4paintablesink")
+            .property("async", false)
             .build()
             .context("gtk4paintablesink missing: install gstreamer1.0-gtk4")?;
-        chain.push(sink.clone());
+        let preview = gst::ElementFactory::make("queue").property_from_str("leaky", "downstream").build()?;
+        preview.set_property("max-size-buffers", 1u32);
+        let tile = CameraTile::default();
+        let tile_sink = tile.sink()?;
         let paintable = sink.property::<gdk::Paintable>("paintable");
         let pipeline = gst::Pipeline::new();
         pipeline.add_many(&chain)?;
         gst::Element::link_many(&chain)?;
+        pipeline.add_many([&preview, &sink, tile_sink.upcast_ref()])?;
+        gst::Element::link_many([&tee, &preview, &sink])?;
+        tee.link(&tile_sink)?;
 
         let picture = gtk::Picture::for_paintable(&paintable);
         picture.set_content_fit(gtk::ContentFit::Cover);
         picture.set_overflow(gtk::Overflow::Hidden);
         let ratio = mode.map_or(16.0 / 9.0, |mode| mode.width as f32 / mode.height.max(1) as f32);
         let frame = gtk::AspectFrame::new(0.5, 0.5, ratio, false);
-        frame.set_child(Some(&picture));
-        // Frameless; drag anywhere to move it.
-        let handle = gtk::WindowHandle::new();
-        handle.set_child(Some(&frame));
-        let width = mode.map_or(640, |mode| mode.width);
+        frame.set_child(Some(&crate::camera_resize::contents(&picture, &frame)));
+        let width = mode.map_or(640, |mode| mode.width.min(640));
         let window = gtk::Window::builder()
             .title(title)
             .default_width(width)
             .default_height((width as f32 / ratio) as i32)
             .decorated(false)
-            .child(&handle)
+            .child(&frame)
             .build();
         crate::widgets::on_escape(
             &window,
@@ -172,18 +182,21 @@ impl VideoWindow {
         window.add_css_class("castrel-camera");
 
         let bus = pipeline.bus().context("pipeline has no bus")?;
+        let ended = tile.clone();
         let bus_watch = bus.add_watch_local(move |_, message| {
-            match message.view() {
-                gst::MessageView::Error(err) => on_message(VideoEvent::Error(crate::pipeline_run::error_text(err))),
-                gst::MessageView::Eos(_) => on_message(VideoEvent::Eos),
-                _ => {}
-            }
+            let event = match message.view() {
+                gst::MessageView::Error(err) => VideoEvent::Error(crate::pipeline_run::error_text(err)),
+                gst::MessageView::Eos(_) => VideoEvent::Eos,
+                _ => return glib::ControlFlow::Continue,
+            };
+            ended.end();
+            on_message(event);
             glib::ControlFlow::Continue
         })?;
 
-        pipeline.set_state(gst::State::Playing).context("start preview pipeline")?;
-        window.present();
-        Ok(Self { window, paintable, picture, frame, flip, zoom, pipeline, _bus_watch: bus_watch })
+        let video = Self { window, paintable, tile, picture, frame, flip, zoom, pipeline, _bus_watch: bus_watch };
+        video.pipeline.set_state(gst::State::Playing).context("start camera pipeline")?;
+        Ok(video)
     }
 
     /// Preview `camera` in its own window, in `mode` when given.
@@ -210,26 +223,23 @@ impl VideoWindow {
     }
 
     pub fn set_shape(&self, shape: Shape, ratio: f32) {
+        self.tile.set_shape(shape);
+        let aspect = if shape == Shape::Circle { 1.0 } else { ratio };
+        crate::camera_resize::set_aspect(&self.window, &self.frame, aspect);
         for class in ["castrel-circle", "castrel-ellipse"] {
             self.picture.remove_css_class(class);
         }
         match shape {
-            Shape::Rectangle => self.frame.set_ratio(ratio),
-            Shape::Circle => {
-                self.frame.set_ratio(1.0);
-                self.picture.add_css_class("castrel-circle");
-            }
-            Shape::Ellipse => {
-                self.frame.set_ratio(ratio);
-                self.picture.add_css_class("castrel-ellipse");
-            }
+            Shape::Rectangle => {}
+            Shape::Circle => self.picture.add_css_class("castrel-circle"),
+            Shape::Ellipse => self.picture.add_css_class("castrel-ellipse"),
         }
     }
 
     /// Zoom in by cutting `pixels` from the left and right (and as much of the height); `width` x `height` is the camera mode.
     pub fn set_zoom(&self, pixels: i32, width: i32, height: i32) {
         let Some(zoom) = &self.zoom else { return };
-        let side = pixels.clamp(0, width / 2 - 1);
+        let side = pixels.clamp(0, (width / 2 - 1).max(0));
         let top = side * height / width.max(1);
         zoom.set_property("left", side);
         zoom.set_property("right", side);
@@ -237,21 +247,14 @@ impl VideoWindow {
         zoom.set_property("bottom", top);
     }
 
-    /// Resize the window to `width`, keeping the frame's ratio (the window size slider).
-    pub fn set_width(&self, width: i32) {
-        let ratio = self.frame.ratio().max(0.1);
-        self.window.set_default_size(width, (width as f32 / ratio) as i32);
-    }
-
-    pub fn close(&self) {
-        let _ = self.pipeline.set_state(gst::State::Null);
+    pub fn close(self) {
         self.window.destroy();
     }
 }
 
 impl Drop for VideoWindow {
     fn drop(&mut self) {
-        let _ = self.pipeline.set_state(gst::State::Null);
+        self.tile.stop(&self.pipeline);
     }
 }
 

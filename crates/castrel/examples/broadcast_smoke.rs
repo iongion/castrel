@@ -215,6 +215,7 @@ fn main() -> ExitCode {
                     source,
                     crop: None,
                     window: false,
+                    camera: false,
                     halo: false,
                     feed: true,
                     fps: o.fps,
@@ -225,7 +226,7 @@ fn main() -> ExitCode {
                     muxer: castrel_core::pipeline::Muxer::Mp4,
                     location: file.clone(),
                 };
-                let started = Recorder::start(&record.launch(), None, |err| eprintln!("recording error: {err}"));
+                let started = Recorder::start(&record.launch(), None, None, |err| eprintln!("recording error: {err}"));
                 match started.and_then(|r| feed.attach_recording(&r.pipeline()).map(|()| r)) {
                     Ok(r) => recorder = Some(r),
                     Err(err) => {
@@ -245,6 +246,7 @@ fn main() -> ExitCode {
             source,
             crop: None,
             window: false,
+            camera: false,
             halo,
             fps: o.fps,
             size: None,
@@ -268,6 +270,7 @@ fn main() -> ExitCode {
             feed: feed.clone(),
             recording: recorder.clone(),
             halo: halo.then(fixed_halo),
+            camera: None,
         };
         // The app's own session: link judging, reconnects with backoff, dynamic bitrate.
         let seen = Printer::default();

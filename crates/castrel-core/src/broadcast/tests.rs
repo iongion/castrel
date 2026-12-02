@@ -13,6 +13,7 @@ fn broadcast(element: &str, destination: Destination) -> Broadcast {
         source: pipewire_node_source(73),
         crop: None,
         window: false,
+        camera: false,
         halo: false,
         fps: 30,
         size: None,

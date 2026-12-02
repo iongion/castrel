@@ -2,14 +2,22 @@
 title: Camera
 order: 4
 icon: camera-web
-summary: Show your camera in a window the recording picks up, and set its shape, mirror, size and zoom.
-lead: Show Camera opens the camera in its own frameless window. The recording sees it like any other window on the screen, so place it where you want it in the video.
+summary: Place, resize and style the presenter tile in your recording or broadcast.
+lead: Turn on In Recordings to add your camera to a Screen, Window or Area recording or broadcast. Set its position and size in Camera Layout.
 ---
 
-{% shot "camera", "The Camera page with the camera off" %}
+{% shot "camera", "The Camera layout with Position and Size" %}
 
-While the camera window is open, the page shows the same picture at the top. **Show Camera** and **Hide Camera** are
-at the bottom; the status icon's menu has the same item. Castrel shows one camera at a time.
+**Show Camera** opens the presenter mirror and shows the live tile in Camera Layout between captures. The status
+icon's menu has the same action.
+
+<h2 id="layout">Camera Layout</h2>
+
+- Drag the tile along the frame border. It snaps to corners and edge centres.
+- Drag the round resize handle on the tile, or use **Size** to set its width from 10% to 50% of the frame.
+- Choose a **Position** preset or focus the tile with <kbd>Tab</kbd>. Arrow keys step between presets,
+  <kbd>Shift</kbd> with an arrow slides along an edge, and <kbd>Home</kbd> and <kbd>End</kbd> move to its ends.
+- Screen and Window use the last measured dimensions when available. Area uses the selected capture area.
 
 <h2 id="camera">Camera</h2>
 
@@ -17,6 +25,7 @@ at the bottom; the status icon's menu has the same item. Castrel shows one camer
 {% row "Camera", "Every camera GStreamer finds when Castrel starts." %}
 {% row "Format", "The camera's pixel formats." %}
 {% row "Resolution", "The sizes the chosen format offers. Format and resolution are remembered for each camera." %}
+{% row "In Recordings", "Add the camera to recordings and broadcasts.", "Off" %}
 {% endboxed %}
 
 Changing the format or the resolution while the camera window is open reopens it with the new mode.
@@ -26,15 +35,19 @@ Changing the format or the resolution while the camera window is open reopens it
 {% boxed %}
 {% row "Shape", "Rectangle, Circle or Ellipse.", "Rectangle" %}
 {% row "Mirror", "Mirror Horizontally, Mirror Vertically, or both.", "Off" %}
-{% row "Size", "The window's width, 25 to 100 percent of the camera's.", "100 %" %}
 {% row "Zoom", "1.0× to 4.0×: crops into the middle of the picture.", "1.0×" %}
 {% endboxed %}
 
 {% shot "camera-look", "The Look group" %}
 
-<h2 id="window">The camera window</h2>
+<h2 id="window">Presenter mirror</h2>
 
-- Drag it anywhere to move it.
-- <kbd>Esc</kbd> closes it; the page goes back to **Camera Off**.
+- Drag the picture to move the mirror.
+- Drag any edge or corner to resize the mirror while keeping its aspect ratio. A corner drag keeps the opposite
+  corner in place. An edge drag keeps the opposite edge’s midpoint in place. Set the recorded tile’s size
+  in **Camera Layout**.
+- <kbd>Esc</kbd> closes it.
+- Castrel hides the mirror and inline preview during Screen and Area capture and screenshots. The separate
+  mirror can be shown after a Window recording or broadcast starts.
 
 If the page says **No Camera Found**, connect a camera, then start Castrel again: the camera list is read at start.

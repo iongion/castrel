@@ -69,6 +69,12 @@ No duplicates, no huge files: both are settled as the code is written, never lef
 - **Smoke examples** (real line builders and the app's runners, no UI):
   - `record_smoke -- <dir>`: every installed encoder and muxer (`make test-smoke`).
   - `window_crop_smoke -- <dir>`: a window stream with a crop meta and a resize comes out at the window's size.
+  - `camera_overlay_smoke -- <seconds> <test W H | screen CONNECTOR | area CONNECTOR X Y W H | window>`
+    `[--record FILE] [--broadcast RTMP_URL]`: a green test tile at the default size and position.
+    `window` captures the focused window and Area coordinates are stream pixels. Give both outputs to test
+    Record While Broadcasting. `--camera GST_LINE` takes a camera source ending in raw video, `--no-camera`
+    gives a baseline, `--placement EDGE ALONG SIZE` selects a position and width in percent, `--audio SERIAL`
+    adds a PipeWire input, and `--encoder ELEMENT` selects the encoder.
   - `portal_smoke -- <seconds> "<line after pipewiresrc>" [<wait ms> [<extra props>]]`: the monitor through the
     portal (restored token); it renews `portalRestoreTokenMonitor`, so a running copy of the app shows one share
     dialog afterwards.
@@ -81,7 +87,8 @@ No duplicates, no huge files: both are settled as the code is written, never lef
 - **Integration** (`make test-integration`): MediaMTX in containers (`compose.yml`, Docker, or Podman when Docker is
   missing or `CONTAINER=podman`; Podman's compose needs `systemctl --user enable --now podman.socket` once; loopback
   ports RTMP 19355, SRT 19890, API 19997, every stream recorded in `temp/e2e/recordings`): RTMP with the halo read back
-  from the recording, SRT, Record While Broadcasting with a receiver restart. `make e2e-dynamic`: dynamic bitrate
+  from the recording, SRT, camera pixels on both outputs, and Record While Broadcasting with a receiver restart.
+  `make e2e-dynamic`: dynamic bitrate
   under a policed link (`make e2e-throttle RATE=2mbit`, `make e2e-unthrottle`); Docker or rootful Podman only, since
   rootless Podman's port proxy absorbs the limit. `make e2e-up`, `make e2e-down`, `make e2e-logs`.
 - **By hand**: every user-visible feature is tried in the running app on GNOME at 200 % (and KDE where it applies).

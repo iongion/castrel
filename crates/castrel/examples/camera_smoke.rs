@@ -25,6 +25,7 @@ fn main() -> anyhow::Result<std::process::ExitCode> {
             main_loop.quit();
         }
     })?;
+    video.window.present();
     let frames = Rc::new(Cell::new(0u32));
     video.paintable.connect_invalidate_contents({
         let frames = frames.clone();

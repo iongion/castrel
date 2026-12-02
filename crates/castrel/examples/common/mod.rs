@@ -33,7 +33,7 @@ pub fn next_as<T: FromStr>(args: &mut impl Iterator<Item = String>) -> Option<T>
 
 /// The app's `Recorder` on `line`; `None` (with the reason printed) when it does not start.
 pub fn start_recorder(line: &str) -> Option<Recorder> {
-    Recorder::start(&Launch::from(line), None, |err| eprintln!("error: {err}"))
+    Recorder::start(&Launch::from(line), None, None, |err| eprintln!("error: {err}"))
         .map_err(|err| eprintln!("start: {err:#}"))
         .ok()
 }
@@ -115,6 +115,7 @@ pub fn test_launch(
         source,
         crop: None,
         window,
+        camera: false,
         halo: false,
         feed: false,
         fps: FRAMES.default,

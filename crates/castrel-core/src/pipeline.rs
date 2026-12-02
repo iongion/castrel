@@ -98,6 +98,7 @@ pub struct Recording {
     /// `capsfilter name=windowsize` holds the size of the first frame's window, so a resize
     /// scales (with borders) instead of changing the encoder's size.
     pub window: bool,
+    pub camera: bool,
     /// Draw the cursor halo (`overlaycomposition name=halo`, the app moves it to the pointer):
     /// right after the first conversion, before any crop, where positions are monitor pixels.
     pub halo: bool,
@@ -137,6 +138,9 @@ pub const PIPEWIRE_OPTIONS: &str = "do-timestamp=true keepalive-time=1000 resend
 pub const WINDOW_CROP: &str = "windowcrop";
 /// Name of the `overlaycomposition` that draws the cursor halo.
 pub const HALO: &str = "halo";
+/// The composited presenter tile and the element that refreshes it on still captures.
+pub const CAMERA: &str = "camera";
+pub const CAMERA_PACER: &str = "camera-pace";
 /// Name of the `capsfilter` that fixes a window recording's size.
 pub const WINDOW_SIZE: &str = "windowsize";
 /// Name of the `tee` that splits the frames for a broadcast (Record While Broadcasting).
@@ -165,15 +169,20 @@ pub(crate) fn window_parts() -> [String; 4] {
 
 /// The captured frames, recording or broadcast alike: the source, then a window stream cut out and
 /// held at its size, or the first conversion with the halo after it (positions in monitor pixels).
-pub(crate) fn capture_parts(source: &str, window: bool, halo: bool) -> Vec<String> {
+pub(crate) fn capture_parts(source: &str, window: bool, halo: bool, camera_fps: Option<i32>) -> Vec<String> {
     let mut parts = vec![source.to_owned()];
     if window {
         parts.extend(window_parts());
     } else {
         parts.push("videoconvert".into());
-        if halo {
-            parts.push(format!("overlaycomposition name={HALO}"));
-        }
+    }
+    if let Some(fps) = camera_fps {
+        parts.push(format!("imagefreeze name={CAMERA_PACER} is-live=true allow-replace=true"));
+        parts.push(format!("video/x-raw,framerate={fps}/1"));
+        parts.push(format!("overlaycomposition name={CAMERA}"));
+    }
+    if halo && !window {
+        parts.push(format!("overlaycomposition name={HALO}"));
     }
     parts
 }
@@ -201,7 +210,7 @@ impl Snapshot {
     /// The line and its file: the capture, the area crop, then `pngenc snapshot=true`, which ends the
     /// line after one frame.
     pub fn launch(&self) -> Launch {
-        let mut parts = capture_parts(&self.source, self.window, false);
+        let mut parts = capture_parts(&self.source, self.window, false, None);
         parts.extend(self.crop.as_ref().map(Crop::element));
         parts.extend(["pngenc snapshot=true".to_owned(), format!("filesink name={FILE_SINK}")]);
         Launch { line: parts.join(" ! "), properties: vec![(FILE_SINK, "location", self.location.clone())] }
@@ -221,7 +230,7 @@ impl Recording {
 
     /// The `gst-launch` line (the file is set after parsing, [`Recording::launch`]).
     pub fn launch_line(&self) -> String {
-        let mut parts = capture_parts(&self.source, self.window, self.halo);
+        let mut parts = capture_parts(&self.source, self.window, self.halo, self.camera.then_some(self.fps));
         if self.feed {
             parts.push(format!("tee name={FEED_TEE}"));
         }

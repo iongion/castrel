@@ -223,6 +223,7 @@ pub struct Broadcast {
     pub crop: Option<Crop>,
     /// A window stream: cut out and held at its first size, as for a recording.
     pub window: bool,
+    pub camera: bool,
     /// Draw the cursor halo (`overlaycomposition name=halo`), as a recording does; never on a window stream
     /// or on frames a recording hands over (it drew the halo already).
     pub halo: bool,
@@ -243,7 +244,7 @@ pub struct Broadcast {
 
 impl Broadcast {
     fn video(&self) -> Vec<String> {
-        let mut parts = capture_parts(&self.source, self.window, self.halo);
+        let mut parts = capture_parts(&self.source, self.window, self.halo, self.camera.then_some(self.fps));
         parts.extend(rate_parts(RAW_VIDEO_QUEUE, self.crop.as_ref()));
         if let Some((width, height)) = self.size {
             parts.push("videoscale add-borders=true".into());

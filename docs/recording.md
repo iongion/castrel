@@ -26,12 +26,12 @@ the app (`recorder.rs` on `pipeline_run.rs`).
 
 ## The line
 
-`source ! [windowcrop ! windowsize] ! videoconvert ! [overlaycomposition name=halo] ! [tee name=feed] ! videorate !
+`source ! [windowcrop] ! videoconvert ! [windowsize] ! [camera] ! [overlaycomposition name=halo] ! [tee name=feed] ! videorate !
 [videocrop] ! framerate caps ! encoder ! parser ! muxer ! filesink`, with each sound device
 `pipewiresrc ! audioconvert ! audioresample` into the muxer, mixed through `audiomixer` or one track per device.
 
 - The window parts are shared with broadcasts (`pipeline::window_parts`); see [capture](capture.md).
-- The halo comes before any crop, so its coordinates are stream pixels ([pointer halo](pointer-halo.md)).
+- The camera is drawn before the halo and the Area crop. Both use stream pixels ([pointer halo](pointer-halo.md)).
 - The feed tee exists only with Record While Broadcasting ([broadcast](broadcast.md)).
 - Area: the crop's right and bottom are fitted to the stream size GStreamer negotiates (`recorder::fit_crop`).
 
@@ -52,5 +52,13 @@ the app (`recorder.rs` on `pipeline_run.rs`).
 
 ## Camera
 
-- `gst::DeviceMonitor` (`Video/Source`) lists cameras; the preview is `source ! videoconvert ! gtk4paintablesink`.
-- The camera is a frameless window on screen, recorded with the screen; shape, mirror, size and zoom apply to it.
+- **In Recordings** opens the selected camera when a recording or broadcast starts. A separate pipeline applies
+  Zoom and Mirror, then sends a bounded latest frame to `camera_tile.rs`. The pipeline also serves the optional
+  presenter mirror through `gtk4paintablesink`.
+- `overlaycomposition name=camera` draws a rectangle, circle or ellipse into the capture. Size is 10–50% of the
+  frame width, 25% by default. The default position is the bottom right, 24 pixels in from the edges.
+- The Camera layout uses the same placement calculation as the recording. It fits the Area or the last measured
+  Screen or Window dimensions, and shows an estimated frame until dimensions are available.
+- A live `imagefreeze` repeats the newest screen or window frame at the selected rate so the tile can move on a
+  still screen. Stop sends end of stream past the pacer. Camera end of stream or failure clears the tile.
+- The inline preview hides during capture. The mirror can be shown once a Window capture has started.

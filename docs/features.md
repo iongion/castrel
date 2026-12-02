@@ -56,9 +56,14 @@ What Castrel 1.0.1 does, page by page, and what it does not do yet. How each par
 
 ## Camera
 
-- Inline preview on the Camera page; Camera, Format and Resolution rows (kept per camera); Show or Hide Camera.
-- A frameless camera window recorded with the screen: rectangle, circle or ellipse, mirror, size 25–100 %, zoom
-  1.0–4.0×.
+- **In Recordings** adds a presenter tile to Screen, Window and Area recordings and broadcasts. Rectangle, circle
+  or ellipse, horizontal and vertical mirror, size 10–50% of the frame width and zoom 1.0–4.0×.
+- **Show Camera** opens the optional presenter mirror and inline preview. The mirror can be shown during a
+  Window capture. Drag any edge or corner to resize the mirror with its aspect ratio locked. The layout editor
+  shows the live tile between captures when the mirror is on.
+- Drag the tile along the frame border or choose a Position preset. Drag the resize handle or use Size.
+  Corners and edge centres snap. The tile also has keyboard controls.
+- Camera, Format and Resolution rows. Format and resolution are kept per camera.
 
 ## Log, General, About
 
@@ -84,6 +89,7 @@ What Castrel 1.0.1 does, page by page, and what it does not do yet. How each par
 - VP9, an output scale for recordings, frame rates below 10.
 - Mono-to-stereo and caps on monitor sources; PipeWire virtual nodes not checked.
 - Camera window kept above other windows; camera through the Camera portal in the Flatpak.
+- Frame styles and background effects for the presenter tile.
 - DMA-BUF caps from `pipewiresrc` on compositors that need them.
 - The camera list can show one camera twice (PipeWire and libcamera providers).
 - Without XWayland the area overlay covers one monitor, and a clicked window can cover it.

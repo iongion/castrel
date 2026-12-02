@@ -14,6 +14,7 @@ use castrel_core::pipeline::Launch;
 use gst::prelude::*;
 use gtk::glib;
 
+use crate::camera_tile::CameraOverlay;
 use crate::feed::Feed;
 use crate::log;
 use crate::pipeline_run::{Hooks, Kind, Run, count_buffers, parse};
@@ -75,6 +76,7 @@ impl Broadcaster {
         secrets: &Secrets,
         area: Option<Rect>,
         feed: Option<&Feed>,
+        camera: Option<&CameraOverlay>,
         on_error: impl Fn(String) + 'static,
     ) -> Result<Self> {
         let pipeline = parse(launch, "broadcast")?;
@@ -97,6 +99,9 @@ impl Broadcaster {
             crate::recorder::fit_crop(&pipeline, area);
         }
         crate::recorder::follow_window_crop(&pipeline);
+        if let Some(camera) = camera {
+            camera.attach(&pipeline, area)?;
+        }
         if let Some(feed) = feed {
             feed.attach_broadcast(&pipeline)?;
         }

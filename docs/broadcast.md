@@ -16,7 +16,7 @@ Live streaming over RTMP and SRT of the Screencast page's source and sound devic
 
 ## The line
 
-- Video: `videoconvert ! [overlaycomposition name=halo] ! videorate ! queue name=broadcastraw leaky=downstream
+- Video: `videoconvert ! [camera] ! [overlaycomposition name=halo] ! videorate ! queue name=broadcastraw leaky=downstream
   max-size-time=0.5 s ! [videocrop] ! [videoscale add-borders ! size caps] ! framerate caps ! encoder
   name=broadcastenc ! h264parse config-interval=-1 ! queue 1 s`.
 - Every encoder runs CBR, no B-frames, keyframes every fps × keyframe seconds (`encoders.rs` `streaming_properties`):
@@ -60,7 +60,7 @@ Live streaming over RTMP and SRT of the Screencast page's source and sound devic
 
 ## Record While Broadcasting
 
-- Two pipelines. The recording captures (window cut out, halo drawn); a `tee name=feed` before its frame rate and crop
+- Two pipelines. The recording captures the window cut-out, presenter tile and halo. A `tee name=feed` before the Area crop
   hands frames to `appsink name=feedsink` (leaky, 3 frames). `feed.rs` pushes them, timestamps cleared, into each
   broadcast run's `appsrc name=feedsrc` (`do-timestamp`, leaky); the broadcast crops and scales itself.
 - Not one tee to both outputs: a tee passes a branch's flow error back upstream, so a dropped connection would stop the
@@ -95,8 +95,8 @@ Live streaming over RTMP and SRT of the Screencast page's source and sound devic
 ## Checking it
 
 - `make test-integration`: MediaMTX in containers ([guidelines](guidelines.md#tests)) and the app's own session
-  (`broadcast_smoke`); RTMP with the halo's ring found in MediaMTX's recording, SRT, and Record While Broadcasting with
-  the receiver restarted mid-run (the file keeps every frame, the stream comes back).
+  (`broadcast_smoke`). It checks RTMP with the halo, SRT, presenter tile pixels on both outputs, and Record While
+  Broadcasting across a receiver restart.
 - `make e2e-dynamic`: RTMP at 6000 kbit/s with the link policed to 2 Mbit/s; the rate steps down to the floor and
   back up once freed. It streams to the container's own address: a loopback port proxy buffers many seconds of stream
   before a limit reaches the sender.

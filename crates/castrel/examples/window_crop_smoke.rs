@@ -27,7 +27,7 @@ fn main() -> anyhow::Result<()> {
             let main_loop = glib::MainLoop::new(None, false);
             let recorder = {
                 let main_loop = main_loop.clone();
-                Recorder::start(&launch, None, move |error| {
+                Recorder::start(&launch, None, None, move |error| {
                     println!("FAIL {element} {suffix}: {error}");
                     main_loop.quit();
                 })?

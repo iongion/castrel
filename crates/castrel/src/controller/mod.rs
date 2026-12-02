@@ -22,6 +22,7 @@ use crate::feedback::Feedback;
 use crate::i18n::tr;
 use crate::mutter::{MutterCast, MutterError};
 use crate::pages::broadcast::BroadcastPage;
+use crate::pages::camera::CameraPage;
 use crate::pages::screen::has_element;
 use crate::pages::screencast::{Encoders, ScreencastPage};
 use crate::pages::snapshot::SnapshotPage;
@@ -33,6 +34,7 @@ use crate::settings::{self, MAIN};
 use crate::{log, probe, widgets};
 
 mod broadcasting;
+mod camera_frame;
 mod capture;
 mod recording;
 mod region;
@@ -66,6 +68,10 @@ pub struct Controller {
     countdown: RefCell<Option<Rc<dyn Fn()>>>,
     pub page: ScreencastPage,
     pub snapshot: SnapshotPage,
+    camera: Rc<CameraPage>,
+    camera_screen: Cell<Option<(i32, i32)>>,
+    camera_window: Cell<Option<(i32, i32)>>,
+    camera_area: Cell<Option<(i32, i32)>>,
     pub overlay: Rc<RefCell<Option<AreaWindow>>>,
     phase: Cell<Phase>,
     capture: RefCell<Option<Capture>>,
@@ -142,6 +148,7 @@ impl Controller {
         snapshot: SnapshotPage,
         overlay: Rc<RefCell<Option<AreaWindow>>>,
         broadcast: Rc<BroadcastPage>,
+        camera: Rc<CameraPage>,
     ) -> Rc<Self> {
         let this = Rc::new(Self {
             window: window.clone(),
@@ -150,6 +157,10 @@ impl Controller {
             countdown: RefCell::default(),
             page,
             snapshot,
+            camera,
+            camera_screen: Cell::default(),
+            camera_window: Cell::default(),
+            camera_area: Cell::default(),
             overlay,
             phase: Cell::new(Phase::Idle),
             capture: RefCell::default(),
@@ -204,6 +215,7 @@ impl Controller {
             crate::pages::formats::present(&this.page.screen.formats_row, &this.page.screen.probes.borrow())
         };
         p.screen.formats_row.connect_activated(widgets::while_alive(self, formats));
+        p.screen.choice.sources.connect_active_name_notify(widgets::while_alive(self, |this| this.show_camera_frame()));
         // One Window pick mode for the Screencast and Screenshot pages.
         p.screen
             .choice
@@ -224,6 +236,8 @@ impl Controller {
 
     /// Choose Another Monitor: the Screen source's next start shows the system dialog again.
     fn forget_monitor(&self) {
+        self.camera_screen.set(None);
+        self.show_camera_frame();
         settings::remove(MAIN, token_key(Source::Monitor));
         settings::save();
         log::line("Monitor forgotten: the next start asks which one to share");
@@ -305,6 +319,7 @@ impl Controller {
     /// Record time and video size, every second.
     fn tick(self: &Rc<Self>) {
         self.every_second(|this| {
+            this.update_camera_frame();
             if this.phase.get() == Phase::Recording {
                 this.seconds.set(this.seconds.get() + 1);
             }
@@ -319,7 +334,10 @@ impl Controller {
     fn set_busy(&self, busy: bool) {
         self.page.screen.root.set_sensitive(!busy);
         self.broadcast.set_busy(busy && self.purpose.get() == Purpose::Broadcast);
-        if !busy {
+        if busy {
+            self.camera.begin_capture();
+        } else {
+            self.camera.end_capture();
             self.page.show_idle(self.encoders());
             self.broadcast.show_idle(self.broadcast.encoders());
         }
@@ -422,8 +440,23 @@ impl Controller {
         }
         self.purpose.set(purpose);
         self.start_round.set(self.start_round.get().wrapping_add(1));
+        let mirror_visible = self.camera.preview_visible();
         self.set_busy(true);
         self.set_phase(Phase::Starting);
+        if mirror_visible {
+            let round = self.start_round.get();
+            let this = self.clone();
+            glib::timeout_add_local_once(snapshot::SETTLE, move || {
+                if this.still_starting(round) {
+                    this.open_source();
+                }
+            });
+        } else {
+            self.open_source();
+        }
+    }
+
+    fn open_source(self: &Rc<Self>) {
         let choice = self.choice();
         let kind = choice.source();
         let source = if kind == SourceKind::Window { Source::Window } else { Source::Monitor };

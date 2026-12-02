@@ -160,6 +160,7 @@ fn wire_overlay(selector: &crate::area_window::AreaSelector, controller: &Rc<Con
         selector,
         move || {
             let (connector, physical) = selector.placement();
+            controller.set_camera_area((physical.width, physical.height));
             for choice in [&controller.page.screen.choice, &controller.snapshot.choice] {
                 choice.show_area(&connector, physical.width, physical.height);
             }
@@ -433,7 +434,8 @@ pub fn build(app: &adw::Application) -> adw::ApplicationWindow {
     });
 
     let overlay: Rc<RefCell<Option<AreaWindow>>> = Rc::default();
-    let controller = Controller::new(gtk_window, feedback.clone(), screencast, snapshot, overlay, broadcast);
+    let controller =
+        Controller::new(gtk_window, feedback.clone(), screencast, snapshot, overlay, broadcast, camera.clone());
     bindings::load(&controller, &camera, &general);
     wire_broadcast(&controller, &sidebar, &split);
     let env = |key: &str| std::env::var(key).unwrap_or_default();

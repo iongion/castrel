@@ -21,6 +21,7 @@ fn recording() -> Recording {
         source: pipewire_source(42, 97),
         crop: None,
         window: false,
+        camera: false,
         halo: false,
         feed: false,
         fps: 25,
@@ -61,6 +62,26 @@ fn the_halo_is_drawn_before_any_crop() {
     assert!(halo < line.find("videocrop").unwrap_or(0));
     let window = Recording { halo: true, window: true, ..recording() };
     assert!(!window.launch_line().contains("overlaycomposition"), "no halo on window recordings");
+}
+
+#[test]
+fn camera_is_paced_before_the_halo_feed_and_area_crop() {
+    let launch = Recording {
+        camera: true,
+        halo: true,
+        feed: true,
+        crop: Some(Crop { top: 40, ..Crop::default() }),
+        ..recording()
+    }
+    .launch_line();
+    assert!(launch.contains("imagefreeze name=camera-pace is-live=true allow-replace=true"), "{launch}");
+    assert!(
+        launch.contains("overlaycomposition name=camera ! overlaycomposition name=halo ! tee name=feed"),
+        "{launch}"
+    );
+    assert!(launch.find("tee name=feed") < launch.find("videocrop top=40"));
+    let window = Recording { camera: true, window: true, ..recording() }.launch_line();
+    assert!(window.contains("capsfilter name=windowsize caps=video/x-raw ! imagefreeze"), "{window}");
 }
 
 // The expected lines for these inputs; a change to the builder changes them on purpose.

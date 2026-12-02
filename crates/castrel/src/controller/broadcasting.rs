@@ -31,12 +31,13 @@ impl Controller {
             return;
         };
         let (crop, area) = self.area_crop();
-        // Record While Broadcasting: the recording captures (window cut out, halo drawn) and hands
+        let camera = self.camera_overlay();
+        // Record While Broadcasting: the recording captures (window cut out, camera and halo drawn) and hands
         // its frames to each broadcast run; the broadcast crops and scales them itself.
         let feed = page.record_while_broadcasting().then(Feed::default);
-        let live = castrel_core::broadcast::live_source(&source, page.fps());
+        let live = if camera.is_some() { source } else { castrel_core::broadcast::live_source(&source, page.fps()) };
         let video_source = match &feed {
-            Some(feed) => match self.start_recording(live.clone(), crop, area, Some(feed)) {
+            Some(feed) => match self.start_recording(live.clone(), crop, area, Some(feed), camera.as_ref()) {
                 Ok(()) => castrel_core::broadcast::feed_source(),
                 Err((heading, body)) => {
                     self.alert(heading, &body);
@@ -56,6 +57,7 @@ impl Controller {
             source: video_source,
             crop,
             window: feed.is_none() && screen.choice.source() == SourceKind::Window,
+            camera: feed.is_none() && camera.is_some(),
             halo: feed.is_none() && self.halo.borrow().is_some() && screen.choice.source() != SourceKind::Window,
             fps: page.fps(),
             size: page.size(),
@@ -72,8 +74,19 @@ impl Controller {
         let dynamic_bitrate = page.dynamic_bitrate().then(|| page.video_kbps());
         let recording = feed.as_ref().and_then(|_| self.recorder.borrow().clone());
         let halo = self.halo_hook().filter(|_| feed.is_none());
-        let plan =
-            Plan { launch, secrets: page.secrets(), area, server, listener, dynamic_bitrate, feed, recording, halo };
+        let camera = camera.filter(|_| feed.is_none());
+        let plan = Plan {
+            launch,
+            secrets: page.secrets(),
+            area,
+            server,
+            listener,
+            dynamic_bitrate,
+            feed,
+            recording,
+            halo,
+            camera,
+        };
         let this = Rc::downgrade(self);
         let show = OnPage { page, feedback: self.feedback.clone() };
         let session = Session::start(plan, show, move || {
@@ -83,6 +96,7 @@ impl Controller {
             }
         });
         *self.session.borrow_mut() = Some(session);
+        self.show_presenter_mirror();
         self.set_phase(Phase::Broadcasting);
     }
 
