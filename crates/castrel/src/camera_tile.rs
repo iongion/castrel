@@ -5,22 +5,21 @@ use std::sync::{Arc, Mutex};
 use anyhow::{Context, Result};
 use castrel_core::area::Rect;
 use castrel_core::camera_layout::Placement;
+use castrel_core::camera_style::{FrameMask, FrameStyle, TILE_LIMIT};
 use castrel_core::pipeline::{CAMERA, Crop};
 use gst::prelude::*;
 use gst_video::VideoFrameExt;
 use gtk::{gdk, glib};
 
-use crate::camera::Shape;
 use crate::cursor::OVERLAY_FORMAT;
-
-const TILE_LIMIT: i32 = 640;
 
 #[derive(Clone, Default)]
 pub struct CameraTile(Arc<Mutex<Frames>>);
 
 #[derive(Default)]
 struct Frames {
-    shape: Shape,
+    style: FrameStyle,
+    mask: Option<Arc<FrameMask>>,
     frame: Option<Arc<Frame>>,
     ended: bool,
 }
@@ -28,6 +27,7 @@ struct Frames {
 pub(crate) struct Frame {
     buffer: gst::Buffer,
     size: (u32, u32),
+    padding: u32,
 }
 
 impl CameraTile {
@@ -67,23 +67,26 @@ impl CameraTile {
         if state.ended {
             return;
         }
-        let shape = state.shape;
+        let style = state.style;
+        let mut mask = state.mask.clone();
         drop(state);
-        let frame = Frame::from_sample(sample, shape).map(Arc::new);
+        let frame = Frame::from_sample(sample, style, &mut mask).map(Arc::new);
         if let Ok(mut state) = self.0.lock()
             && !state.ended
-            && state.shape == shape
+            && state.style == style
         {
             state.frame = frame;
+            state.mask = mask;
         }
     }
 
-    pub fn set_shape(&self, shape: Shape) {
+    pub fn set_style(&self, style: FrameStyle) {
         if let Ok(mut state) = self.0.lock()
-            && state.shape != shape
+            && state.style != style
         {
             state.frame = None;
-            state.shape = shape;
+            state.mask = None;
+            state.style = style;
         }
     }
 
@@ -91,6 +94,7 @@ impl CameraTile {
         if let Ok(mut state) = self.0.lock() {
             state.ended = true;
             state.frame = None;
+            state.mask = None;
         }
     }
 
@@ -109,9 +113,18 @@ impl Frame {
         self.size
     }
 
+    pub(crate) fn render_rect(&self, rect: Rect) -> Rect {
+        let scale = |length, source| {
+            ((i64::from(length) * i64::from(self.padding) + i64::from(source) / 2) / i64::from(source)) as i32
+        };
+        let x = scale(rect.width, self.size.0);
+        let y = scale(rect.height, self.size.1);
+        Rect::new(rect.x - x, rect.y - y, rect.width + 2 * x, rect.height + 2 * y)
+    }
+
     pub(crate) fn texture(&self) -> Option<gdk::MemoryTexture> {
         let meta = self.buffer.meta::<gst_video::VideoMeta>()?;
-        let (width, height) = self.size;
+        let (width, height) = (meta.width(), meta.height());
         let stride = usize::try_from(meta.stride()[0]).ok()?;
         let offset = meta.offset()[0];
         let mapped = self.buffer.clone().into_mapped_buffer_readable().ok()?;
@@ -129,73 +142,35 @@ impl Frame {
         Some(gdk::MemoryTexture::new(width as i32, height as i32, format, &bytes, stride))
     }
 
-    fn from_sample(sample: &gst::Sample, shape: Shape) -> Option<Self> {
+    fn from_sample(sample: &gst::Sample, style: FrameStyle, mask: &mut Option<Arc<FrameMask>>) -> Option<Self> {
         let info = gst_video::VideoInfo::from_caps(sample.caps()?).ok()?;
         let mut buffer = sample.buffer_owned()?;
-        let (mut width, mut height) = (info.width(), info.height());
-        if shape != Shape::Rectangle {
+        let source = (info.width(), info.height());
+        let (size, padding) = if style == FrameStyle::default() {
+            (source, 0)
+        } else {
+            if mask.as_ref().is_none_or(|mask| mask.source != source) {
+                *mask = Some(Arc::new(FrameMask::new(style, source)?));
+            }
+            let mask = mask.as_ref()?;
             let frame = gst_video::VideoFrameRef::from_buffer_ref_readable(&buffer, &info).ok()?;
             let stride = usize::try_from(frame.plane_stride()[0]).ok()?;
-            let data = frame.plane_data(0).ok()?;
-            let (mut left, mut top) = (0, 0);
-            if shape == Shape::Circle {
-                let side = width.min(height);
-                (left, top) = ((width - side) / 2, (height - side) / 2);
-                (width, height) = (side, side);
-            }
-            let pixels = ellipse(data, stride, (left as usize, top as usize), (width as usize, height as usize))?;
+            let pixels = mask.render(frame.plane_data(0).ok()?, stride)?;
             drop(frame);
             buffer = gst::Buffer::from_mut_slice(pixels);
-        }
+            (mask.size, mask.padding)
+        };
         if buffer.meta::<gst_video::VideoMeta>().is_none() {
             gst_video::VideoMeta::add(
                 buffer.make_mut(),
                 gst_video::VideoFrameFlags::empty(),
                 OVERLAY_FORMAT,
-                width,
-                height,
+                size.0 + 2 * padding,
+                size.1 + 2 * padding,
             )
             .ok()?;
         }
-        Some(Self { buffer, size: (width, height) })
-    }
-}
-
-/// Keep the ellipse interior and apply coverage to the one-pixel edges in premultiplied ARGB.
-fn ellipse(data: &[u8], stride: usize, (left, top): (usize, usize), (w, h): (usize, usize)) -> Option<Vec<u8>> {
-    let mut pixels = vec![0; w * h * 4];
-    for (y, row) in pixels.chunks_exact_mut(w * 4).enumerate() {
-        let dy = (2 * y + 1) as f64 / h as f64 - 1.0;
-        let edge = w as f64 * (1.0 - (1.0 - dy * dy).sqrt()) / 2.0;
-        let x = edge as usize;
-        let start = 4 * x;
-        let end = 4 * (w - x);
-        let offset = (top + y) * stride + 4 * left;
-        row[start..end].copy_from_slice(data.get(offset + start..offset + end)?);
-        let alpha = ((1.0 + x as f64 - edge) * 255.0).round() as u16;
-        let last = (end - 4 > start).then_some(end - 4);
-        for at in std::iter::once(start).chain(last) {
-            for value in &mut row[at..at + 4] {
-                *value = (u16::from(*value) * alpha / 255) as u8;
-            }
-        }
-    }
-    Some(pixels)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn ellipse_preserves_center_and_masks_corners_with_stride_and_crop() {
-        let mut source = vec![255; 48 * 9];
-        let center = 48 * 4 + 4 * 6;
-        source[center..center + 4].fill(200);
-        let pixels = ellipse(&source, 48, (2, 1), (8, 6)).expect("ellipse is inside the source");
-        assert_eq!(&pixels[..4], &[0; 4]);
-        assert_eq!(&pixels[(3 * 8 + 4) * 4..(3 * 8 + 5) * 4], &[200; 4]);
-        assert!(pixels[4] > 0 && pixels[4] < 255);
+        Some(Self { buffer, size, padding })
     }
 }
 
@@ -241,7 +216,7 @@ impl CameraOverlay {
         let (width, height) = (caps.get::<i32>("width").ok()?, caps.get::<i32>("height").ok()?);
         let crop = area.map_or_else(Crop::default, |rect| Crop::of_area(rect, width, height));
         let region = Rect::new(crop.left, crop.top, width - crop.left - crop.right, height - crop.top - crop.bottom);
-        let rect = self.placement.rect(region, frame.size)?;
+        let rect = frame.render_rect(self.placement.rect(region, frame.size)?);
         if let Some((previous, placed, composition)) = last
             && Arc::ptr_eq(previous, &frame)
             && *placed == rect

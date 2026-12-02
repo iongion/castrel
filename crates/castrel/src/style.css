@@ -8,9 +8,11 @@ window.castrel-camera {
   background: none;
 }
 
-picture.castrel-circle,
-picture.castrel-ellipse {
+.castrel-round {
   border-radius: 9999px;
+}
+.castrel-rounded {
+  border-radius: 12px;
 }
 
 /* Windows above every other: see-through, their content draws the shape. */
@@ -71,16 +73,8 @@ button.castrel-camera-tile {
   background-color: alpha(var(--accent-bg-color), 0.22);
   color: var(--accent-color);
 }
-button.castrel-camera-tile.castrel-camera-round {
-  border-radius: 9999px;
-}
 button.castrel-camera-tile.live {
   background: none;
-}
-.castrel-camera-grip {
-  border-radius: 9999px;
-  background-color: var(--accent-bg-color);
-  color: var(--accent-fg-color);
 }
 
 /* Copy beside the main action, one linked pill (the area toolbar, the region screenshot). */

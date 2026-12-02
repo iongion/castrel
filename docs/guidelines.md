@@ -74,7 +74,10 @@ No duplicates, no huge files: both are settled as the code is written, never lef
     `window` captures the focused window and Area coordinates are stream pixels. Give both outputs to test
     Record While Broadcasting. `--camera GST_LINE` takes a camera source ending in raw video, `--no-camera`
     gives a baseline, `--placement EDGE ALONG SIZE` selects a position and width in percent, `--audio SERIAL`
-    adds a PipeWire input, and `--encoder ELEMENT` selects the encoder.
+    adds a PipeWire input, and `--encoder ELEMENT` selects the encoder. `--shape SHAPE` selects the tile's shape
+    and `--frame-effects` adds a border, shadow and ring.
+  - `camera_look -- [rectangle | rounded | circle | ellipse]`: the live Camera Layout with a test camera and every
+    frame effect on.
   - `portal_smoke -- <seconds> "<line after pipewiresrc>" [<wait ms> [<extra props>]]`: the monitor through the
     portal (restored token); it renews `portalRestoreTokenMonitor`, so a running copy of the app shows one share
     dialog afterwards.
@@ -87,7 +90,7 @@ No duplicates, no huge files: both are settled as the code is written, never lef
 - **Integration** (`make test-integration`): MediaMTX in containers (`compose.yml`, Docker, or Podman when Docker is
   missing or `CONTAINER=podman`; Podman's compose needs `systemctl --user enable --now podman.socket` once; loopback
   ports RTMP 19355, SRT 19890, API 19997, every stream recorded in `temp/e2e/recordings`): RTMP with the halo read back
-  from the recording, SRT, camera pixels on both outputs, and Record While Broadcasting with a receiver restart.
+  from the recording, SRT, styled camera pixels on both outputs, and Record While Broadcasting with a receiver restart.
   `make e2e-dynamic`: dynamic bitrate
   under a policed link (`make e2e-throttle RATE=2mbit`, `make e2e-unthrottle`); Docker or rootful Podman only, since
   rootless Podman's port proxy absorbs the limit. `make e2e-up`, `make e2e-down`, `make e2e-logs`.

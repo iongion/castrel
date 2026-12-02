@@ -17,11 +17,15 @@ use crate::log;
 use crate::widgets;
 
 /// The shape toggles: name, icon, tooltip, INI key.
-const SHAPES: [(&str, &str, &str, &str); 3] = [
+const SHAPES: [(&str, &str, &str, &str); 4] = [
     ("rectangle", "castrel-shape-rectangle-symbolic", "Rectangle", "toolButton_camera_view_rectangle"),
+    ("rounded", "castrel-shape-rounded-symbolic", "Rounded Rectangle", "toolButton_camera_view_rounded"),
     ("circle", "castrel-shape-circle-symbolic", "Circle", "toolButton_camera_view_circle"),
     ("ellipse", "castrel-shape-ellipse-symbolic", "Ellipse", "toolButton_camera_view_ellipse"),
 ];
+
+const EFFECTS: [(&str, &str); 3] =
+    [("Border", "cameraOverlayBorder"), ("Shadow", "cameraOverlayShadow"), ("Accent Ring", "cameraOverlayRing")];
 
 /// The chosen camera's id.
 const CAMERA_KEY: &str = "comboBoxCamera";
@@ -46,6 +50,7 @@ pub struct CameraPage {
     format: adw::ComboRow,
     resolution: adw::ComboRow,
     shapes: adw::ToggleGroup,
+    effects: [adw::SwitchRow; 3],
     mirror_horizontal: gtk::ToggleButton,
     mirror_vertical: gtk::ToggleButton,
     size: gtk::Scale,
@@ -98,7 +103,7 @@ impl CameraPage {
         let devices = camera::list_cameras();
         let modes: Vec<Vec<Mode>> = devices.iter().map(CameraDevice::modes).collect();
 
-        let layout = CameraLayout::new();
+        let layout = CameraLayout::default();
         let status = gtk::Label::builder().xalign(0.0).wrap(true).visible(false).css_classes(["error"]).build();
         layout.root.append(&status);
         let positions = POSITION_LABELS[..ANCHORS.len()].iter().map(|name| tr(name)).collect::<Vec<_>>();
@@ -138,9 +143,17 @@ impl CameraPage {
         widgets::suffix(&mirror_row, &mirror_vertical);
         let (zoom_row, zoom) = scale_row(&tr("Zoom"), ZOOM, 1.0, |value| format!("{:.1}×", value / 10.0));
         zoom.set_value(ZOOM.0);
+        let effects = EFFECTS.map(|(title, _)| adw::SwitchRow::builder().title(tr(title)).build());
         let look = widgets::group(
             Some(&tr("Look")),
-            &[shape_row.upcast_ref(), mirror_row.upcast_ref(), zoom_row.upcast_ref()],
+            &[
+                shape_row.upcast_ref(),
+                mirror_row.upcast_ref(),
+                zoom_row.upcast_ref(),
+                effects[0].upcast_ref(),
+                effects[1].upcast_ref(),
+                effects[2].upcast_ref(),
+            ],
         );
 
         let settings = widgets::settings_column(&[
@@ -174,6 +187,7 @@ impl CameraPage {
             format,
             resolution,
             shapes,
+            effects,
             mirror_horizontal,
             mirror_vertical,
             size,
@@ -211,6 +225,12 @@ impl CameraPage {
         self.format.connect_selected_notify(widgets::while_alive(self, |this| this.mode_chosen(true)));
         self.resolution.connect_selected_notify(widgets::while_alive(self, |this| this.mode_chosen(false)));
         self.shapes.connect_active_name_notify(widgets::while_alive(self, |this| this.apply_view()));
+        for effect in &self.effects {
+            effect.connect_active_notify(widgets::while_alive(self, |this| this.apply_view()));
+        }
+        let style = adw::StyleManager::default();
+        style.connect_accent_color_notify(widgets::while_alive(self, |this| this.apply_view()));
+        style.connect_dark_notify(widgets::while_alive(self, |this| this.apply_view()));
         for button in [&self.mirror_horizontal, &self.mirror_vertical] {
             button.connect_toggled(widgets::while_alive(self, |this| this.apply_view()));
         }
@@ -301,11 +321,7 @@ impl CameraPage {
     }
 
     fn shape(&self) -> Shape {
-        match self.shapes.active_name().as_deref() {
-            Some("circle") => Shape::Circle,
-            Some("ellipse") => Shape::Ellipse,
-            _ => Shape::Rectangle,
-        }
+        self.shapes.active_name().as_deref().and_then(Shape::from_key).unwrap_or_default()
     }
 
     /// Camera shape in the layout and shape and mirror on the presenter window.
@@ -314,7 +330,9 @@ impl CameraPage {
         let shape = self.shape();
         self.layout.set_tile_shape(shape, aspect);
         if let Some(window) = self.window.borrow().as_ref() {
-            window.set_shape(shape, aspect.0 as f32 / aspect.1 as f32);
+            let [border, shadow, ring] = &self.effects;
+            let style = camera::themed_style(shape, border.is_active(), shadow.is_active(), ring.is_active());
+            window.set_style(style, aspect.0 as f32 / aspect.1 as f32);
             window.set_mirror(self.mirror_horizontal.is_active(), self.mirror_vertical.is_active());
         }
     }
@@ -518,6 +536,9 @@ impl CameraPage {
         if let Some((name, ..)) = SHAPES.iter().find(|(.., key)| settings::bool(MAIN, key) == Some(true)) {
             self.shapes.set_active_name(Some(name));
         }
+        for (row, (_, key)) in self.effects.iter().zip(EFFECTS) {
+            row.set_active(settings::bool(MAIN, key).unwrap_or(false));
+        }
         for (button, key) in [
             (&self.mirror_vertical, "toolButtonCameraMirrorVertical"),
             (&self.mirror_horizontal, "toolButtonCameraMirrorHorizontal"),
@@ -545,6 +566,9 @@ impl CameraPage {
         use crate::settings::{self, MAIN};
         let placement = self.placement.get();
         settings::set_bool(MAIN, "cameraInRecordings", self.in_recordings.is_active());
+        for (row, (_, key)) in self.effects.iter().zip(EFFECTS) {
+            settings::set_bool(MAIN, key, row.is_active());
+        }
         settings::set_string(MAIN, "cameraOverlayEdge", placement.edge.key());
         settings::set_int(MAIN, "cameraOverlaySize", placement.size);
         settings::set_int(MAIN, "cameraOverlayAlong", placement.along);

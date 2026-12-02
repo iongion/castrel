@@ -14,7 +14,8 @@ icon's menu has the same action.
 <h2 id="layout">Camera Layout</h2>
 
 - Drag the tile along the frame border. It snaps to corners and edge centres.
-- Drag the round resize handle on the tile, or use **Size** to set its width from 10% to 50% of the frame.
+- Drag the tile’s corner nearest the center of the frame when the resize cursor appears, or use **Size**
+  to set its width from 10% to 50% of the frame.
 - Choose a **Position** preset or focus the tile with <kbd>Tab</kbd>. Arrow keys step between presets,
   <kbd>Shift</kbd> with an arrow slides along an edge, and <kbd>Home</kbd> and <kbd>End</kbd> move to its ends.
 - Screen and Window use the last measured dimensions when available. Area uses the selected capture area.
@@ -33,10 +34,15 @@ Changing the format or the resolution while the camera window is open reopens it
 <h2 id="look">Look</h2>
 
 {% boxed %}
-{% row "Shape", "Rectangle, Circle or Ellipse.", "Rectangle" %}
+{% row "Shape", "Rectangle, Rounded Rectangle, Circle or Ellipse.", "Rectangle" %}
 {% row "Mirror", "Mirror Horizontally, Mirror Vertically, or both.", "Off" %}
 {% row "Zoom", "1.0× to 4.0×: crops into the middle of the picture.", "1.0×" %}
+{% row "Border", "Draw a thin outline around the tile.", "Off" %}
+{% row "Shadow", "Draw a soft shadow behind the tile.", "Off" %}
+{% row "Accent Ring", "Ring the tile with the system accent color.", "Off" %}
 {% endboxed %}
+
+These frame effects appear in the live Camera Layout preview, recordings and broadcasts.
 
 {% shot "camera-look", "The Look group" %}
 

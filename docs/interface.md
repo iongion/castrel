@@ -68,8 +68,8 @@ says how to apply them in code.
 - Header capitalization for titles, buttons, switches, menu items and tooltips; sentence case for subtitles and body
   text; "…" only when more input follows; no trailing periods.
 - User terms ("Recordings Folder", "Frame Rate"), `×` in sizes, a narrow no-break space before units.
-- Adwaita symbolic icon names; Castrel's own symbolic SVGs only for shapes Adwaita lacks (camera rectangle, circle,
-  ellipse), listed in About's Icons section. No bitmaps.
+- Adwaita symbolic icon names; Castrel's own symbolic SVGs for shapes Adwaita lacks, listed in About's Icons
+  section. No bitmaps.
 - Every header-bar control has a tooltip; icon-only buttons have accessible names.
 - Renamed labels keep their translations through the alias table in `i18n.rs`.
 

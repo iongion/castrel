@@ -18,6 +18,7 @@ use castrel::xwayland::monitors_of;
 use castrel_core::area::Rect;
 use castrel_core::broadcast::{self, Broadcast, Destination, Protocol};
 use castrel_core::camera_layout::{Edge, MAX_SIZE, MIN_SIZE, Placement};
+use castrel_core::camera_style::{FrameStyle, Shape};
 use castrel_core::encoders;
 use castrel_core::pipeline::{self, Crop, Muxer, Recording};
 use gst::prelude::*;
@@ -27,7 +28,7 @@ use gtk::glib;
 const FPS: i32 = 30;
 const USAGE: &str = "camera_overlay_smoke <seconds> <test W H | screen CONNECTOR | area CONNECTOR X Y W H | window> \
     [--record FILE] [--broadcast RTMP_URL] [--camera GST_LINE | --no-camera] [--placement EDGE ALONG SIZE] \
-    [--audio SERIAL] [--encoder ELEMENT]";
+    [--shape SHAPE] [--frame-effects] [--audio SERIAL] [--encoder ELEMENT]";
 
 enum Source {
     Test(i32, i32),
@@ -42,6 +43,7 @@ struct Options {
     broadcast: Option<String>,
     camera: Option<String>,
     placement: Placement,
+    style: FrameStyle,
     audio: Vec<String>,
     encoder: String,
 }
@@ -75,6 +77,7 @@ impl Options {
             broadcast: None,
             camera: Some("videotestsrc is-live=true pattern=green ! video/x-raw,width=640,height=360".into()),
             placement: Placement::default(),
+            style: FrameStyle::default(),
             audio: Vec::new(),
             encoder: "x264enc".into(),
         };
@@ -88,6 +91,18 @@ impl Options {
                 }
                 "--camera" => options.camera = Some(args.next().context(USAGE)?),
                 "--no-camera" => options.camera = None,
+                "--shape" => {
+                    options.style.shape = args
+                        .next()
+                        .as_deref()
+                        .and_then(Shape::from_key)
+                        .context("Expected rectangle, rounded, circle or ellipse")?;
+                }
+                "--frame-effects" => {
+                    options.style.border = Some([255; 3]);
+                    options.style.shadow = true;
+                    options.style.ring = Some([230, 30, 60]);
+                }
                 "--placement" => {
                     let edge = args
                         .next()
@@ -119,9 +134,10 @@ struct Camera {
 }
 
 impl Camera {
-    fn start(source: &str) -> Result<Self> {
+    fn start(source: &str, style: FrameStyle) -> Result<Self> {
         let source = gst::parse::bin_from_description(&format!("{source} ! identity"), true)?;
         let tile = CameraTile::default();
+        tile.set_style(style);
         let sink = tile.sink()?;
         let pipeline = gst::Pipeline::new();
         pipeline.add_many([&source, &sink])?;
@@ -211,7 +227,7 @@ async fn run(options: &Options, source: String, region: Option<(Rect, Crop)>) ->
     let audio_encoder =
         castrel_core::formats::AAC.encoder(|name| gst::ElementFactory::find(name).is_some()).map(str::to_owned);
     let feed = (options.record.is_some() && options.broadcast.is_some()).then(Feed::default);
-    let camera_start = options.camera.as_deref().map(Camera::start).transpose();
+    let camera_start = options.camera.as_deref().map(|source| Camera::start(source, options.style)).transpose();
     if let Err(err) = &camera_start {
         eprintln!("Camera unavailable: {err:#}");
     }

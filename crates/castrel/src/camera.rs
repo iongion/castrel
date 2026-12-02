@@ -4,6 +4,8 @@
 
 use anyhow::{Context, Result};
 use castrel_core::camera_modes::Mode;
+use castrel_core::camera_style::FrameStyle;
+pub use castrel_core::camera_style::Shape;
 use gst::prelude::*;
 use gtk::prelude::{GtkWindowExt, WidgetExt};
 use gtk::{gdk, glib};
@@ -81,15 +83,6 @@ pub fn list_cameras() -> Vec<CameraDevice> {
             CameraDevice { name, source, id, device }
         })
         .collect()
-}
-
-/// How the preview is cut out (`toolButton_camera_view_*`).
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum Shape {
-    #[default]
-    Rectangle,
-    Circle,
-    Ellipse,
 }
 
 /// A window that shows a source element's video through `gtk4paintablesink`.
@@ -222,18 +215,12 @@ impl VideoWindow {
         }
     }
 
-    pub fn set_shape(&self, shape: Shape, ratio: f32) {
-        self.tile.set_shape(shape);
+    pub fn set_style(&self, style: FrameStyle, ratio: f32) {
+        self.tile.set_style(style);
+        let shape = style.shape;
         let aspect = if shape == Shape::Circle { 1.0 } else { ratio };
         crate::camera_resize::set_aspect(&self.window, &self.frame, aspect);
-        for class in ["castrel-circle", "castrel-ellipse"] {
-            self.picture.remove_css_class(class);
-        }
-        match shape {
-            Shape::Rectangle => {}
-            Shape::Circle => self.picture.add_css_class("castrel-circle"),
-            Shape::Ellipse => self.picture.add_css_class("castrel-ellipse"),
-        }
+        shape_classes(&self.picture, shape);
     }
 
     /// Zoom in by cutting `pixels` from the left and right (and as much of the height); `width` x `height` is the camera mode.
@@ -249,6 +236,32 @@ impl VideoWindow {
 
     pub fn close(self) {
         self.window.destroy();
+    }
+}
+
+pub(crate) fn shape_classes(widget: &impl gtk::prelude::IsA<gtk::Widget>, shape: Shape) {
+    for (class, enabled) in [
+        ("castrel-rounded", shape == Shape::Rounded),
+        ("castrel-round", matches!(shape, Shape::Circle | Shape::Ellipse)),
+    ] {
+        if enabled {
+            widget.add_css_class(class);
+        } else {
+            widget.remove_css_class(class);
+        }
+    }
+}
+
+pub fn themed_style(shape: Shape, border: bool, shadow: bool, ring: bool) -> FrameStyle {
+    let theme = adw::StyleManager::default();
+    FrameStyle {
+        shape,
+        border: border.then(|| [if theme.is_dark() { 0xf6 } else { 0x24 }; 3]),
+        shadow,
+        ring: ring.then(|| {
+            let accent = theme.accent_color_rgba();
+            [accent.red(), accent.green(), accent.blue()].map(|channel| (channel * 255.0).round() as u8)
+        }),
     }
 }
 

@@ -137,10 +137,7 @@ pub fn contents(picture: &gtk::Picture, frame: &gtk::AspectFrame) -> gtk::Overla
     });
     overlay.add_controller(motion);
 
-    let drag = gtk::GestureDrag::builder()
-        .button(gdk::BUTTON_PRIMARY)
-        .propagation_phase(gtk::PropagationPhase::Capture)
-        .build();
+    let drag = crate::widgets::primary_drag();
     drag.connect_drag_begin(glib::clone!(
         #[strong]
         active,

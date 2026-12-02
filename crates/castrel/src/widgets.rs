@@ -37,6 +37,10 @@ pub fn on_escape(widget: &impl IsA<gtk::Widget>, action: impl Fn() + 'static) {
     widget.add_controller(keys);
 }
 
+pub(crate) fn primary_drag() -> gtk::GestureDrag {
+    gtk::GestureDrag::builder().button(gdk::BUTTON_PRIMARY).propagation_phase(gtk::PropagationPhase::Capture).build()
+}
+
 /// The window that holds `widget`, for dialogs and launchers.
 pub fn window_of(widget: &impl IsA<gtk::Widget>) -> Option<gtk::Window> {
     widget.root().and_downcast::<gtk::Window>()

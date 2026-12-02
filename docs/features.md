@@ -56,12 +56,13 @@ What Castrel 1.0.1 does, page by page, and what it does not do yet. How each par
 
 ## Camera
 
-- **In Recordings** adds a presenter tile to Screen, Window and Area recordings and broadcasts. Rectangle, circle
-  or ellipse, horizontal and vertical mirror, size 10–50% of the frame width and zoom 1.0–4.0×.
+- **In Recordings** adds a presenter tile to Screen, Window and Area recordings and broadcasts. Choose a rectangle,
+  rounded rectangle, circle or ellipse with an optional border, shadow and accent ring. Mirror horizontally or
+  vertically, set size to 10–50% of the frame width and zoom 1.0–4.0×.
 - **Show Camera** opens the optional presenter mirror and inline preview. The mirror can be shown during a
   Window capture. Drag any edge or corner to resize the mirror with its aspect ratio locked. The layout editor
   shows the live tile between captures when the mirror is on.
-- Drag the tile along the frame border or choose a Position preset. Drag the resize handle or use Size.
+- Drag the tile along the frame border or choose a Position preset. Drag its inward corner or use Size.
   Corners and edge centres snap. The tile also has keyboard controls.
 - Camera, Format and Resolution rows. Format and resolution are kept per camera.
 

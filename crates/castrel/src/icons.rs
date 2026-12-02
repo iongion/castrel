@@ -7,6 +7,7 @@ use gtk::gio;
 /// Castrel's own icons: name, author and licence, for the licence window.
 pub const OWN_ICONS: &[(&str, &str)] = &[
     ("castrel-shape-rectangle-symbolic", "Castrel, GPL-3.0-or-later"),
+    ("castrel-shape-rounded-symbolic", "Castrel, GPL-3.0-or-later"),
     ("castrel-shape-circle-symbolic", "Castrel, GPL-3.0-or-later"),
     ("castrel-shape-ellipse-symbolic", "Castrel, GPL-3.0-or-later"),
     ("castrel-area-symbolic", "Castrel, GPL-3.0-or-later"),

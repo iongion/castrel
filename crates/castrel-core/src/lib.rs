@@ -5,6 +5,7 @@ pub mod area;
 pub mod broadcast;
 pub mod camera_layout;
 pub mod camera_modes;
+pub mod camera_style;
 pub mod controls;
 pub mod desktop;
 pub mod encoders;

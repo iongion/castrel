@@ -2,6 +2,7 @@
 <gresources>
   <gresource prefix="/io/github/iongion/Castrel">
     <file>icons/scalable/actions/castrel-shape-rectangle-symbolic.svg</file>
+    <file>icons/scalable/actions/castrel-shape-rounded-symbolic.svg</file>
     <file>icons/scalable/actions/castrel-shape-circle-symbolic.svg</file>
     <file>icons/scalable/actions/castrel-shape-ellipse-symbolic.svg</file>
     <file>icons/scalable/actions/castrel-area-symbolic.svg</file>

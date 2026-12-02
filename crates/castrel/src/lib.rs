@@ -9,6 +9,7 @@ pub mod broadcast;
 pub mod broadcaster;
 pub mod camera;
 mod camera_layout_widget;
+pub use camera_layout_widget::CameraLayout;
 mod camera_resize;
 pub mod camera_tile;
 pub mod controller;

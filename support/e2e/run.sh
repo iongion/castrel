@@ -33,7 +33,7 @@ camera)
     url=rtmp://127.0.0.1:19355/$path
     local_file=$logs/camera-local.mp4
     set -- "${SMOKE:-target/debug/examples/camera_overlay_smoke}" "$seconds" test 1280 720 \
-        --record "$local_file" --broadcast "$url" --placement left 50 35 "$@"
+        --record "$local_file" --broadcast "$url" --placement left 50 35 --shape rounded --frame-effects "$@"
     ;;
 *)
     echo "unknown test $protocol (rtmp, srt or camera)" >&2
@@ -111,10 +111,22 @@ if [ "$protocol" = camera ]; then
         rgb=$(pixel "$output" 248:360)
         set -- $rgb
         [ "${2:-0}" -gt 150 ] && [ "${1:-255}" -lt 60 ] && [ "${3:-255}" -lt 60 ] || fail "tile pixel in $output: $rgb"
-        rgb=$(pixel "$output" 480:360)
+        rgb=$(pixel "$output" 500:360)
         set -- $rgb
         [ "${3:-0}" -gt 150 ] && [ "${1:-255}" -lt 60 ] && [ "${2:-255}" -lt 60 ] || fail "backdrop pixel in $output: $rgb"
-        echo "   camera: green tile on blue in $output"
+        rgb=$(pixel "$output" 248:235)
+        set -- $rgb
+        [ "${1:-0}" -gt 170 ] && [ "${2:-0}" -gt 150 ] && [ "${3:-0}" -gt 150 ] || fail "border in $output: $rgb"
+        rgb=$(pixel "$output" 248:239)
+        set -- $rgb
+        [ "${1:-0}" -gt 140 ] && [ "${2:-255}" -lt 90 ] && [ "${3:-255}" -lt 120 ] || fail "ring in $output: $rgb"
+        rgb=$(pixel "$output" 25:235)
+        set -- $rgb
+        [ "${3:-0}" -gt 150 ] && [ "${2:-255}" -lt 60 ] || fail "rounded corner in $output: $rgb"
+        rgb=$(pixel "$output" 248:493)
+        set -- $rgb
+        [ "${3:-255}" -lt 200 ] && [ "${3:-0}" -gt 40 ] && [ "${2:-255}" -lt 60 ] || fail "shadow in $output: $rgb"
+        echo "   camera: rounded green tile with border, ring and shadow in $output"
     done
 fi
 echo "PASS ($protocol)"

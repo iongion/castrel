@@ -41,7 +41,7 @@ C4Container
 
   System_Boundary(castrel, "Castrel") {
     Container(app, "castrel", "Rust, GTK 4, libadwaita", "The app: window, pages, overlays, tray, controller; drives capture, recording and broadcast")
-    Container(core, "castrel-core", "Rust library, no toolkit", "Pure logic with unit tests: pipeline and broadcast line builders, encoders, formats, area geometry, camera placement, halo ring, dynamic bitrate")
+    Container(core, "castrel-core", "Rust library, no toolkit", "Pure logic with unit tests: pipeline and broadcast line builders, encoders, formats, area geometry, camera placement and frame masks, halo ring, dynamic bitrate")
     Container(gst, "GStreamer pipelines", "GStreamer 1.24+", "One per recording or broadcast: pipewiresrc, crop, camera and halo overlays, encoder, muxer, filesink / rtmp2sink / srtsink")
     Container(probe, "Encoder test", "Child processes", "Short test encodes per encoder at start-up; a crashing encoder only kills its child")
     ContainerDb(settings, "castrel.ini and logs", "INI file, text logs", "~/.config/castrel/: settings with stable keys, one log per run")
@@ -77,7 +77,7 @@ C4Component
     Component(recorder, "Recorder", "recorder.rs, pipeline_run.rs", "Runs a recording line: pause, resume, stop by end of stream with a deadline")
     Component(session, "Broadcast session", "broadcast.rs, broadcaster.rs", "Runs a broadcast line, judges the link each second, dynamic bitrate, reconnects with backoff")
     Component(cursor, "Halo pointer source", "cursor.rs", "A metadata-only mutter stream read with libpipewire; draws the ring into the pipeline")
-    Component(camera, "Presenter camera", "camera.rs, camera_tile.rs, camera_layout_widget.rs", "One camera pipeline supplies the presenter mirror, recorded tile and layout preview")
+    Component(camera, "Presenter camera", "camera.rs, camera_tile.rs, camera_layout_widget.rs", "One camera pipeline supplies the presenter mirror and shares a styled tile between the layout preview and capture")
     Component(probe, "Encoder test", "probe.rs", "Which encoders really work, for recording and for broadcast")
     Component(shortcuts, "Global shortcuts", "global_shortcuts.rs", "GlobalShortcuts portal session; actions while another app has the focus")
     Component(secrets, "Keyring", "keyring.rs", "Broadcast secrets through oo7")

@@ -55,8 +55,10 @@ the app (`recorder.rs` on `pipeline_run.rs`).
 - **In Recordings** opens the selected camera when a recording or broadcast starts. A separate pipeline applies
   Zoom and Mirror, then sends a bounded latest frame to `camera_tile.rs`. The pipeline also serves the optional
   presenter mirror through `gtk4paintablesink`.
-- `overlaycomposition name=camera` draws a rectangle, circle or ellipse into the capture. Size is 10–50% of the
-  frame width, 25% by default. The default position is the bottom right, 24 pixels in from the edges.
+- `overlaycomposition name=camera` draws the styled tile into the capture. Shape masks, border, shadow and accent
+  ring are cached for the selected style and camera dimensions. The live layout preview shows the same tile.
+- Size is 10–50% of the frame width, 25% by default. The default position is the bottom right, 24 pixels in from
+  the edges. Shadow extends around the tile and is clipped at the capture frame.
 - The Camera layout uses the same placement calculation as the recording. It fits the Area or the last measured
   Screen or Window dimensions, and shows an estimated frame until dimensions are available.
 - A live `imagefreeze` repeats the newest screen or window frame at the selected rate so the tile can move on a

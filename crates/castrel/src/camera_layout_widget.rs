@@ -1,4 +1,4 @@
-//! The recording frame with a focusable presenter tile and a mouse resize handle.
+//! The recording frame with a focusable, draggable presenter tile.
 
 use std::cell::{Cell, OnceCell, RefCell};
 use std::sync::Arc;
@@ -26,7 +26,7 @@ pub const POSITION_LABELS: [&str; 9] = [
 ];
 const EXAMPLE_FRAME: (i32, i32) = (1920, 1080);
 const HEIGHT: i32 = 248;
-const RESIZE_GRIP_SIZE: i32 = 24;
+const RESIZE_REACH: f64 = 12.0;
 
 type OnMove = Box<dyn Fn(Placement)>;
 
@@ -40,6 +40,17 @@ struct Drag {
     resize: Option<ResizeCorner>,
 }
 
+impl Drag {
+    fn cursor(self, active: bool) -> &'static str {
+        match self.resize {
+            Some(corner) if corner.forward_slash() => "ne-resize",
+            Some(_) => "nw-resize",
+            None if active => "grabbing",
+            None => "grab",
+        }
+    }
+}
+
 pub struct CameraLayout {
     pub root: gtk::Box,
     frame: gtk::AspectFrame,
@@ -47,8 +58,8 @@ pub struct CameraLayout {
     canvas: LayoutCanvas,
 }
 
-impl CameraLayout {
-    pub fn new() -> Self {
+impl Default for CameraLayout {
+    fn default() -> Self {
         let canvas = glib::Object::new::<LayoutCanvas>();
         let frame = gtk::AspectFrame::new(0.5, 0.5, 16.0 / 9.0, false);
         frame.set_child(Some(&canvas));
@@ -63,7 +74,9 @@ impl CameraLayout {
         layout.set_source("Screen", None);
         layout
     }
+}
 
+impl CameraLayout {
     pub fn set_source(&self, source: &str, size: Option<(i32, i32)>) {
         let size = size.filter(|&(w, h)| w > 0 && h > 0);
         let source = tr(source);
@@ -84,11 +97,7 @@ impl CameraLayout {
     pub fn set_tile_shape(&self, shape: Shape, aspect: (u32, u32)) {
         let imp = self.canvas.imp();
         imp.fallback.set(if shape == Shape::Circle { (1, 1) } else { aspect });
-        if shape == Shape::Rectangle {
-            imp.tile.remove_css_class("castrel-camera-round");
-        } else {
-            imp.tile.add_css_class("castrel-camera-round");
-        }
+        crate::camera::shape_classes(&imp.tile, shape);
         self.canvas.queue_allocate();
     }
 
@@ -126,15 +135,12 @@ mod imp {
     #[derive(Default)]
     pub struct LayoutCanvas {
         pub(super) tile: gtk::Button,
-        pub(super) grip: gtk::Image,
-        pub(super) face: gtk::Stack,
-        pub(super) picture: gtk::Picture,
         pub(super) frame: Cell<Rect>,
         pub(super) fallback: Cell<(u32, u32)>,
         pub(super) placement: Cell<Placement>,
         pub(super) drag: Cell<Option<Drag>>,
         pub(super) changed: OnceCell<OnMove>,
-        pub(super) shown: RefCell<Option<Arc<Frame>>>,
+        pub(super) shown: RefCell<Option<(Arc<Frame>, gdk::MemoryTexture)>>,
         pub(super) tick: Cell<Option<gtk::TickCallbackId>>,
     }
 
@@ -155,23 +161,12 @@ mod imp {
             self.fallback.set((16, 9));
 
             let icon = gtk::Image::from_icon_name("camera-web-symbolic");
-            self.picture.set_content_fit(gtk::ContentFit::Fill);
-            self.picture.set_can_shrink(true);
-            self.face.add_named(&icon, Some("placeholder"));
-            self.face.add_named(&self.picture, Some("live"));
-            self.tile.set_child(Some(&self.face));
+            self.tile.set_child(Some(&icon));
             self.tile.add_css_class("castrel-camera-tile");
-            self.tile.set_cursor_from_name(Some("grab"));
             self.tile.set_tooltip_text(Some(&tr("Move Camera")));
             self.tile.update_property(&[gtk::accessible::Property::Label(&tr("Camera"))]);
             self.tile.set_parent(&*canvas);
 
-            self.grip.set_icon_name(Some("view-fullscreen-symbolic"));
-            self.grip.add_css_class("castrel-camera-grip");
-            let resize = tr("Resize Camera");
-            self.grip.set_tooltip_text(Some(&resize));
-            self.grip.update_property(&[gtk::accessible::Property::Label(&resize)]);
-            self.grip.set_parent(&*canvas);
             canvas.set_placement(Placement::default());
             canvas.wire_input();
         }
@@ -180,10 +175,8 @@ mod imp {
             if let Some(tick) = self.tick.take() {
                 tick.remove();
             }
-            for child in [self.tile.upcast_ref::<gtk::Widget>(), self.grip.upcast_ref()] {
-                if child.parent().is_some() {
-                    child.unparent();
-                }
+            if self.tile.parent().is_some() {
+                self.tile.unparent();
             }
         }
     }
@@ -197,18 +190,25 @@ mod imp {
             let (x, y) = scaled((f64::from(tile.x), f64::from(tile.y)), scale);
             let (right, bottom) = scaled((f64::from(tile.right()), f64::from(tile.bottom())), scale);
             allocate(&self.tile, x, y, (right - x).max(1), (bottom - y).max(1));
-
-            let corner = ResizeCorner::inward(frame, tile);
-            let (x, y) = scaled(corner.point(tile), scale);
-            let half = RESIZE_GRIP_SIZE / 2;
-            allocate(&self.grip, x - half, y - half, RESIZE_GRIP_SIZE, RESIZE_GRIP_SIZE);
-            self.grip.set_cursor_from_name(Some(if corner.forward_slash() { "ne-resize" } else { "nw-resize" }));
         }
 
         fn snapshot(&self, snapshot: &gtk::Snapshot) {
             let canvas = self.obj();
+            if let Some((frame, texture)) = self.shown.borrow().as_ref()
+                && let Some(bounds) = self.tile.compute_bounds(&*canvas)
+            {
+                let rect = frame.render_rect(Rect::new(
+                    bounds.x() as i32,
+                    bounds.y() as i32,
+                    bounds.width() as i32,
+                    bounds.height() as i32,
+                ));
+                snapshot.append_texture(
+                    texture,
+                    &graphene::Rect::new(rect.x as f32, rect.y as f32, rect.width as f32, rect.height as f32),
+                );
+            }
             canvas.snapshot_child(&self.tile, snapshot);
-            canvas.snapshot_child(&self.grip, snapshot);
         }
     }
 
@@ -224,33 +224,37 @@ mod imp {
 
 impl LayoutCanvas {
     fn aspect(&self) -> (u32, u32) {
-        self.imp().shown.borrow().as_ref().map_or_else(|| self.imp().fallback.get(), |frame| frame.size())
+        self.imp().shown.borrow().as_ref().map_or_else(|| self.imp().fallback.get(), |(frame, _)| frame.size())
     }
 
     fn show_frame(&self, frame: Option<Arc<Frame>>) {
         let imp = self.imp();
         let mut shown = imp.shown.borrow_mut();
         if match (&*shown, &frame) {
-            (Some(last), Some(next)) => Arc::ptr_eq(last, next),
+            (Some((last, _)), Some(next)) => Arc::ptr_eq(last, next),
             (None, None) => true,
             _ => false,
         } {
             return;
         }
-        let old_aspect = shown.as_ref().map(|frame| frame.size());
-        let texture = frame.as_ref().and_then(|frame| frame.texture());
-        imp.picture.set_paintable(texture.as_ref());
-        if texture.is_some() {
-            imp.face.set_visible_child_name("live");
+        let old_aspect = shown.as_ref().map(|(frame, _)| frame.size());
+        *shown = frame.and_then(|frame| {
+            let texture = frame.texture()?;
+            Some((frame, texture))
+        });
+        let live = shown.is_some();
+        if let Some(icon) = imp.tile.child() {
+            icon.set_visible(!live);
+        }
+        if live {
             imp.tile.add_css_class("live");
         } else {
-            imp.face.set_visible_child_name("placeholder");
             imp.tile.remove_css_class("live");
         }
-        *shown = frame.filter(|_| texture.is_some());
-        if old_aspect != shown.as_ref().map(|frame| frame.size()) {
+        if old_aspect != shown.as_ref().map(|(frame, _)| frame.size()) {
             self.queue_allocate();
         }
+        self.queue_draw();
     }
 
     fn set_placement(&self, placement: Placement) {
@@ -275,10 +279,17 @@ impl LayoutCanvas {
     }
 
     fn wire_input(&self) {
-        let drag = gtk::GestureDrag::builder()
-            .button(gdk::BUTTON_PRIMARY)
-            .propagation_phase(gtk::PropagationPhase::Capture)
-            .build();
+        let motion = gtk::EventControllerMotion::builder().propagation_phase(gtk::PropagationPhase::Capture).build();
+        let drag = crate::widgets::primary_drag();
+        motion.connect_motion(glib::clone!(
+            #[weak(rename_to = canvas)]
+            self,
+            move |_, x, y| {
+                let active = canvas.imp().drag.get();
+                let hover = active.or_else(|| canvas.drag_at(x, y));
+                canvas.set_cursor_from_name(hover.map(|drag| drag.cursor(active.is_some())));
+            }
+        ));
         drag.connect_drag_begin(glib::clone!(
             #[weak(rename_to = canvas)]
             self,
@@ -305,6 +316,7 @@ impl LayoutCanvas {
             self,
             move |_, _| canvas.end_drag()
         ));
+        self.add_controller(motion);
         self.add_controller(drag);
 
         let keys = gtk::EventControllerKey::new();
@@ -319,33 +331,37 @@ impl LayoutCanvas {
     }
 
     fn start_drag(&self, x: f64, y: f64) -> bool {
+        let Some(drag) = self.drag_at(x, y) else { return false };
+        self.imp().tile.grab_focus();
+        self.set_cursor_from_name(Some(drag.cursor(true)));
+        self.imp().drag.set(Some(drag));
+        true
+    }
+
+    fn drag_at(&self, x: f64, y: f64) -> Option<Drag> {
         let imp = self.imp();
         let frame = imp.frame.get();
         let start = imp.placement.get();
         let aspect = self.aspect();
-        let Some(tile) = start.rect(frame, aspect) else { return false };
+        let tile = start.rect(frame, aspect)?;
         let scale = (
             f64::from(frame.width) / f64::from(self.width().max(1)),
             f64::from(frame.height) / f64::from(self.height().max(1)),
         );
         let corner = ResizeCorner::inward(frame, tile);
         let point = corner.point(tile);
-        let half = f64::from(RESIZE_GRIP_SIZE) / 2.0;
-        let resize = ((x - point.0 / scale.0).abs() <= half && (y - point.1 / scale.1).abs() <= half).then_some(corner);
+        let reach_x = RESIZE_REACH.min(f64::from(tile.width) / scale.0 / 3.0);
+        let reach_y = RESIZE_REACH.min(f64::from(tile.height) / scale.1 / 3.0);
+        let resize =
+            ((x - point.0 / scale.0).abs() <= reach_x && (y - point.1 / scale.1).abs() <= reach_y).then_some(corner);
         let (px, py) = (x * scale.0, y * scale.1);
-        if resize.is_none() && !(f64::from(tile.x)..=f64::from(tile.right())).contains(&px) {
-            return false;
-        }
-        if resize.is_none() && !(f64::from(tile.y)..=f64::from(tile.bottom())).contains(&py) {
-            return false;
-        }
-        imp.tile.grab_focus();
-        if resize.is_none() {
-            imp.tile.set_cursor_from_name(Some("grabbing"));
+        let inside = (f64::from(tile.x)..=f64::from(tile.right())).contains(&px)
+            && (f64::from(tile.y)..=f64::from(tile.bottom())).contains(&py);
+        if resize.is_none() && !inside {
+            return None;
         }
         let origin = if resize.is_some() { point } else { tile.center() };
-        imp.drag.set(Some(Drag { start, frame, aspect, scale, origin, resize }));
-        true
+        Some(Drag { start, frame, aspect, scale, origin, resize })
     }
 
     fn drag_to(&self, dx: f64, dy: f64) {
@@ -361,7 +377,7 @@ impl LayoutCanvas {
 
     fn end_drag(&self) {
         if let Some(drag) = self.imp().drag.take() {
-            self.imp().tile.set_cursor_from_name(Some("grab"));
+            self.set_cursor_from_name(None);
             if drag.start != self.imp().placement.get() {
                 self.announce_position();
             }
