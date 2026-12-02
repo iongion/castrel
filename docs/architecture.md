@@ -77,7 +77,7 @@ C4Component
     Component(recorder, "Recorder", "recorder.rs, pipeline_run.rs", "Runs a recording line: pause, resume, stop by end of stream with a deadline")
     Component(session, "Broadcast session", "broadcast.rs, broadcaster.rs", "Runs a broadcast line, judges the link each second, dynamic bitrate, reconnects with backoff")
     Component(cursor, "Halo pointer source", "cursor.rs", "A metadata-only mutter stream read with libpipewire; draws the ring into the pipeline")
-    Component(camera, "Presenter camera", "camera.rs, camera_tile.rs, camera_layout_widget.rs", "One camera pipeline supplies the presenter mirror and shares a styled tile between the layout preview and capture")
+    Component(camera, "Presenter camera", "camera.rs, camera_tile.rs, matte.rs, camera_layout_widget.rs", "One camera pipeline shares the background effects between the presenter mirror, layout preview and capture")
     Component(probe, "Encoder test", "probe.rs", "Which encoders really work, for recording and for broadcast")
     Component(shortcuts, "Global shortcuts", "global_shortcuts.rs", "GlobalShortcuts portal session; actions while another app has the focus")
     Component(secrets, "Keyring", "keyring.rs", "Broadcast secrets through oo7")

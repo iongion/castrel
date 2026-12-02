@@ -12,6 +12,9 @@ use gst_video::VideoFrameExt;
 use gtk::{gdk, glib};
 
 use crate::cursor::OVERLAY_FORMAT;
+use crate::matte::{Background, Matte};
+
+pub(crate) const TILE_STATUS: &str = "castrel-camera-tile-status";
 
 #[derive(Clone, Default)]
 pub struct CameraTile(Arc<Mutex<Frames>>);
@@ -19,8 +22,10 @@ pub struct CameraTile(Arc<Mutex<Frames>>);
 #[derive(Default)]
 struct Frames {
     style: FrameStyle,
+    background: Background,
     mask: Option<Arc<FrameMask>>,
     frame: Option<Arc<Frame>>,
+    error: String,
     ended: bool,
 }
 
@@ -48,6 +53,7 @@ impl CameraTile {
         )?;
         let sink = bin.by_name("tile").context("camera line has no tile sink")?;
         let tile = self.clone();
+        let matte = Mutex::new(Matte::default());
         sink.connect_closure(
             "new-sample",
             false,
@@ -55,29 +61,50 @@ impl CameraTile {
                 let Some(sample) = sink.emit_by_name::<Option<gst::Sample>>("pull-sample", &[]) else {
                     return gst::FlowReturn::Eos;
                 };
-                tile.receive(&sample);
+                if let Ok(mut matte) = matte.lock()
+                    && let Some(error) = tile.receive(&sample, &mut matte)
+                {
+                    let status = gst::Structure::builder(TILE_STATUS).field("error", error).build();
+                    let _ = sink.post_message(gst::message::Application::builder(status).build());
+                }
                 gst::FlowReturn::Ok
             }),
         );
         Ok(bin)
     }
 
-    fn receive(&self, sample: &gst::Sample) {
-        let Ok(state) = self.0.lock() else { return };
+    fn receive(&self, sample: &gst::Sample, matte: &mut Matte) -> Option<String> {
+        let state = self.0.lock().ok()?;
         if state.ended {
-            return;
+            return None;
         }
         let style = state.style;
+        let background = state.background.clone();
         let mut mask = state.mask.clone();
         drop(state);
-        let frame = Frame::from_sample(sample, style, &mut mask).map(Arc::new);
-        if let Ok(mut state) = self.0.lock()
-            && !state.ended
-            && state.style == style
-        {
-            state.frame = frame;
-            state.mask = mask;
+        if background == Background::Off {
+            matte.reset();
         }
+        let rendered = if matches!(background, Background::Image(None)) {
+            Ok(None)
+        } else {
+            Frame::from_sample(sample, style, &background, &mut mask, matte).map(Some)
+        };
+        let mut state = self.0.lock().ok()?;
+        if state.ended || state.style != style || state.background != background {
+            return None;
+        }
+        state.mask = mask;
+        let (frame, error) = match rendered {
+            Ok(frame) => (frame.map(Arc::new), String::new()),
+            Err(error) => (None, format!("{error:#}")),
+        };
+        state.frame = frame;
+        if state.error == error {
+            return None;
+        }
+        state.error.clone_from(&error);
+        Some(error)
     }
 
     pub fn set_style(&self, style: FrameStyle) {
@@ -88,6 +115,17 @@ impl CameraTile {
             state.mask = None;
             state.style = style;
         }
+    }
+
+    pub fn set_background(&self, background: Background) -> bool {
+        if let Ok(mut state) = self.0.lock()
+            && state.background != background
+        {
+            state.frame = None;
+            state.background = background;
+            return true;
+        }
+        false
     }
 
     pub fn end(&self) {
@@ -109,6 +147,14 @@ impl CameraTile {
 }
 
 impl Frame {
+    pub(crate) fn same(previous: Option<&Arc<Self>>, next: Option<&Arc<Self>>) -> bool {
+        match (previous, next) {
+            (Some(previous), Some(next)) => Arc::ptr_eq(previous, next),
+            (None, None) => true,
+            _ => false,
+        }
+    }
+
     pub(crate) fn size(&self) -> (u32, u32) {
         self.size
     }
@@ -142,24 +188,36 @@ impl Frame {
         Some(gdk::MemoryTexture::new(width as i32, height as i32, format, &bytes, stride))
     }
 
-    fn from_sample(sample: &gst::Sample, style: FrameStyle, mask: &mut Option<Arc<FrameMask>>) -> Option<Self> {
-        let info = gst_video::VideoInfo::from_caps(sample.caps()?).ok()?;
-        let mut buffer = sample.buffer_owned()?;
+    fn from_sample(
+        sample: &gst::Sample,
+        style: FrameStyle,
+        background: &Background,
+        mask: &mut Option<Arc<FrameMask>>,
+        matte: &mut Matte,
+    ) -> Result<Self> {
+        let info = gst_video::VideoInfo::from_caps(sample.caps().context("Camera frame has no caps")?)?;
+        let mut buffer = sample.buffer_owned().context("Camera sample has no video")?;
         let source = (info.width(), info.height());
-        let (size, padding) = if style == FrameStyle::default() {
-            (source, 0)
-        } else {
-            if mask.as_ref().is_none_or(|mask| mask.source != source) {
-                *mask = Some(Arc::new(FrameMask::new(style, source)?));
-            }
-            let mask = mask.as_ref()?;
-            let frame = gst_video::VideoFrameRef::from_buffer_ref_readable(&buffer, &info).ok()?;
-            let stride = usize::try_from(frame.plane_stride()[0]).ok()?;
-            let pixels = mask.render(frame.plane_data(0).ok()?, stride)?;
+        let styled = style != FrameStyle::default();
+        let filtered = *background != Background::Off;
+        let (mut size, mut padding) = (source, 0);
+        if styled || filtered {
+            let frame = gst_video::VideoFrameRef::from_buffer_ref_readable(&buffer, &info)?;
+            let stride = usize::try_from(frame.plane_stride()[0])?;
+            let raw = frame.plane_data(0)?;
+            let source_size = (source.0 as usize, source.1 as usize);
+            let filtered = filtered.then(|| matte.render(raw, stride, source_size, background)).transpose()?;
+            let pixels = if styled {
+                let (data, stride) = filtered.as_deref().map_or((raw, stride), |data| (data, source_size.0 * 4));
+                let mask = Self::mask(mask, style, source)?;
+                (size, padding) = (mask.size, mask.padding);
+                mask.render(data, stride).context("Can not apply the camera frame style")?
+            } else {
+                filtered.context("Missing filtered camera pixels")?
+            };
             drop(frame);
             buffer = gst::Buffer::from_mut_slice(pixels);
-            (mask.size, mask.padding)
-        };
+        }
         if buffer.meta::<gst_video::VideoMeta>().is_none() {
             gst_video::VideoMeta::add(
                 buffer.make_mut(),
@@ -167,10 +225,16 @@ impl Frame {
                 OVERLAY_FORMAT,
                 size.0 + 2 * padding,
                 size.1 + 2 * padding,
-            )
-            .ok()?;
+            )?;
         }
-        Some(Self { buffer, size, padding })
+        Ok(Self { buffer, size, padding })
+    }
+
+    fn mask(mask: &mut Option<Arc<FrameMask>>, style: FrameStyle, size: (u32, u32)) -> Result<&FrameMask> {
+        if mask.as_ref().is_none_or(|mask| mask.source != size) {
+            *mask = FrameMask::new(style, size).map(Arc::new);
+        }
+        mask.as_deref().context("Invalid camera frame dimensions")
     }
 }
 

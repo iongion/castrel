@@ -64,6 +64,8 @@ What Castrel 1.0.1 does, page by page, and what it does not do yet. How each par
   shows the live tile between captures when the mirror is on.
 - Drag the tile along the frame border or choose a Position preset. Drag its inward corner or use Size.
   Corners and edge centres snap. The tile also has keyboard controls.
+- **Background** can blur the room, replace it with a solid color or still image, or cut it out. Segmentation runs
+  locally on the CPU and the result appears in the presenter mirror, live layout and captures.
 - Camera, Format and Resolution rows. Format and resolution are kept per camera.
 
 ## Log, General, About
@@ -90,7 +92,6 @@ What Castrel 1.0.1 does, page by page, and what it does not do yet. How each par
 - VP9, an output scale for recordings, frame rates below 10.
 - Mono-to-stereo and caps on monitor sources; PipeWire virtual nodes not checked.
 - Camera window kept above other windows; camera through the Camera portal in the Flatpak.
-- Frame styles and background effects for the presenter tile.
 - DMA-BUF caps from `pipewiresrc` on compositors that need them.
 - The camera list can show one camera twice (PipeWire and libcamera providers).
 - Without XWayland the area overlay covers one monitor, and a clicked window can cover it.

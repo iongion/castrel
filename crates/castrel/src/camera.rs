@@ -2,15 +2,18 @@
 //!
 //! GStreamer does both listing (DeviceMonitor) and preview (`gtk4paintablesink`, packaged as `gstreamer1.0-gtk4`).
 
+use std::cell::{Cell, RefCell};
+
 use anyhow::{Context, Result};
 use castrel_core::camera_modes::Mode;
 use castrel_core::camera_style::FrameStyle;
 pub use castrel_core::camera_style::Shape;
 use gst::prelude::*;
-use gtk::prelude::{GtkWindowExt, WidgetExt};
+use gtk::prelude::{GtkWindowExt, IsA, WidgetExt, WidgetExtManual};
 use gtk::{gdk, glib};
 
-use crate::camera_tile::CameraTile;
+use crate::camera_tile::{CameraTile, Frame, TILE_STATUS};
+use crate::matte::Background;
 
 /// A video source GStreamer can open.
 pub struct CameraDevice {
@@ -85,12 +88,15 @@ pub fn list_cameras() -> Vec<CameraDevice> {
         .collect()
 }
 
-/// A window that shows a source element's video through `gtk4paintablesink`.
+/// The frameless presenter mirror and its shared camera tile.
 pub struct VideoWindow {
     pub window: gtk::Window,
     pub paintable: gdk::Paintable,
     pub tile: CameraTile,
     picture: gtk::Picture,
+    filtered: gtk::Picture,
+    preview: gtk::Stack,
+    preview_tick: Cell<Option<gtk::TickCallbackId>>,
     frame: gtk::AspectFrame,
     flip: Option<gst::Element>,
     zoom: Option<gst::Element>,
@@ -153,9 +159,14 @@ impl VideoWindow {
         let picture = gtk::Picture::for_paintable(&paintable);
         picture.set_content_fit(gtk::ContentFit::Cover);
         picture.set_overflow(gtk::Overflow::Hidden);
+        let filtered = gtk::Picture::builder().content_fit(gtk::ContentFit::Contain).can_shrink(true).build();
+        let preview = gtk::Stack::new();
+        preview.add_child(&picture);
+        preview.add_child(&filtered);
+        preview.set_visible_child(&picture);
         let ratio = mode.map_or(16.0 / 9.0, |mode| mode.width as f32 / mode.height.max(1) as f32);
         let frame = gtk::AspectFrame::new(0.5, 0.5, ratio, false);
-        frame.set_child(Some(&crate::camera_resize::contents(&picture, &frame)));
+        frame.set_child(Some(&crate::camera_resize::contents(&preview, &frame)));
         let width = mode.map_or(640, |mode| mode.width.min(640));
         let window = gtk::Window::builder()
             .title(title)
@@ -180,6 +191,14 @@ impl VideoWindow {
             let event = match message.view() {
                 gst::MessageView::Error(err) => VideoEvent::Error(crate::pipeline_run::error_text(err)),
                 gst::MessageView::Eos(_) => VideoEvent::Eos,
+                gst::MessageView::Application(_) => {
+                    if let Some(status) = message.structure().filter(|status| status.has_name(TILE_STATUS))
+                        && let Ok(error) = status.get::<String>("error")
+                    {
+                        on_message(VideoEvent::TileStatus(error));
+                    }
+                    return glib::ControlFlow::Continue;
+                }
                 _ => return glib::ControlFlow::Continue,
             };
             ended.end();
@@ -187,7 +206,20 @@ impl VideoWindow {
             glib::ControlFlow::Continue
         })?;
 
-        let video = Self { window, paintable, tile, picture, frame, flip, zoom, pipeline, _bus_watch: bus_watch };
+        let video = Self {
+            window,
+            paintable,
+            tile,
+            picture,
+            filtered,
+            preview,
+            preview_tick: Cell::default(),
+            frame,
+            flip,
+            zoom,
+            pipeline,
+            _bus_watch: bus_watch,
+        };
         video.pipeline.set_state(gst::State::Playing).context("start camera pipeline")?;
         Ok(video)
     }
@@ -223,6 +255,44 @@ impl VideoWindow {
         shape_classes(&self.picture, shape);
     }
 
+    pub fn set_background(&self, background: Background) {
+        let filtered = background != Background::Off;
+        if !self.tile.set_background(background) {
+            return;
+        }
+        if let Some(tick) = self.preview_tick.take() {
+            tick.remove();
+        }
+        if !filtered {
+            self.preview.set_visible_child(&self.picture);
+            self.filtered.set_paintable(None::<&gdk::Paintable>);
+            return;
+        }
+        // A transparent texture gives the frameless window a frame to commit while the effect is preparing.
+        let empty = gdk::MemoryTexture::new(
+            1,
+            1,
+            gdk::MemoryFormat::R8g8b8a8Premultiplied,
+            &glib::Bytes::from_static(&[0; 4]),
+            4,
+        );
+        self.filtered.set_paintable(Some(&empty));
+        self.preview.set_visible_child(&self.filtered);
+        let tile = self.tile.clone();
+        let shown = RefCell::new(None);
+        let tick = self.filtered.add_tick_callback(move |picture, _| {
+            let next = tile.latest();
+            let mut shown = shown.borrow_mut();
+            if !Frame::same(shown.as_ref(), next.as_ref()) {
+                let texture = next.as_ref().and_then(|frame| frame.texture());
+                picture.set_paintable(Some(texture.as_ref().unwrap_or(&empty)));
+                *shown = next;
+            }
+            glib::ControlFlow::Continue
+        });
+        self.preview_tick.set(Some(tick));
+    }
+
     /// Zoom in by cutting `pixels` from the left and right (and as much of the height); `width` x `height` is the camera mode.
     pub fn set_zoom(&self, pixels: i32, width: i32, height: i32) {
         let Some(zoom) = &self.zoom else { return };
@@ -239,7 +309,7 @@ impl VideoWindow {
     }
 }
 
-pub(crate) fn shape_classes(widget: &impl gtk::prelude::IsA<gtk::Widget>, shape: Shape) {
+pub(crate) fn shape_classes(widget: &impl IsA<gtk::Widget>, shape: Shape) {
     for (class, enabled) in [
         ("castrel-rounded", shape == Shape::Rounded),
         ("castrel-round", matches!(shape, Shape::Circle | Shape::Ellipse)),
@@ -267,6 +337,9 @@ pub fn themed_style(shape: Shape, border: bool, shadow: bool, ring: bool) -> Fra
 
 impl Drop for VideoWindow {
     fn drop(&mut self) {
+        if let Some(tick) = self.preview_tick.take() {
+            tick.remove();
+        }
         self.tile.stop(&self.pipeline);
     }
 }
@@ -276,4 +349,5 @@ impl Drop for VideoWindow {
 pub enum VideoEvent {
     Error(String),
     Eos,
+    TileStatus(String),
 }

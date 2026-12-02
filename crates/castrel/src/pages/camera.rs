@@ -1,5 +1,7 @@
 //! Camera controls, capture tile and the optional presenter mirror.
 
+mod background;
+
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -9,6 +11,7 @@ use castrel_core::camera_layout::{ANCHORS, Edge, MAX_SIZE, MIN_SIZE, Placement};
 use castrel_core::camera_modes::{self, Mode};
 use gtk::glib;
 
+use self::background::BackgroundControls;
 use crate::camera::{self, CameraDevice, Shape, VideoEvent, VideoWindow};
 use crate::camera_layout_widget::{CameraLayout, POSITION_LABELS};
 use crate::camera_tile::CameraOverlay;
@@ -51,6 +54,7 @@ pub struct CameraPage {
     resolution: adw::ComboRow,
     shapes: adw::ToggleGroup,
     effects: [adw::SwitchRow; 3],
+    background: Rc<BackgroundControls>,
     mirror_horizontal: gtk::ToggleButton,
     mirror_vertical: gtk::ToggleButton,
     size: gtk::Scale,
@@ -155,12 +159,14 @@ impl CameraPage {
                 effects[2].upcast_ref(),
             ],
         );
+        let background = BackgroundControls::new();
 
         let settings = widgets::settings_column(&[
             layout.root.upcast_ref(),
             layout_rows.upcast_ref(),
             camera_group.upcast_ref(),
             look.upcast_ref(),
+            background.group.upcast_ref(),
         ]);
 
         let show = widgets::pill(&tr("Show Camera"), Some("suggested-action"));
@@ -188,6 +194,7 @@ impl CameraPage {
             resolution,
             shapes,
             effects,
+            background,
             mirror_horizontal,
             mirror_vertical,
             size,
@@ -251,6 +258,11 @@ impl CameraPage {
             #[weak(rename_to = this)]
             self,
             move |placement| this.set_placement(placement)
+        ));
+        self.background.connect_changed(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move || this.apply_background()
         ));
         self.show.connect_clicked(widgets::while_alive(self, |this| this.toggle()));
     }
@@ -337,6 +349,12 @@ impl CameraPage {
         }
     }
 
+    fn apply_background(&self) {
+        if let Some(window) = self.window.borrow().as_ref() {
+            window.set_background(self.background.current());
+        }
+    }
+
     fn set_placement(&self, placement: Placement) {
         let placement = placement.at(placement.edge, placement.along);
         let preset = placement.preset();
@@ -417,6 +435,10 @@ impl CameraPage {
                 let text = match event {
                     VideoEvent::Error(text) => format!("{}: {text}", tr("Camera error")),
                     VideoEvent::Eos => tr("The camera stream ended"),
+                    VideoEvent::TileStatus(error) => {
+                        this.background.status(&error);
+                        return;
+                    }
                 };
                 this.keep_for_capture.set(false);
                 this.set_on(false);
@@ -438,6 +460,7 @@ impl CameraPage {
         self.status.set_visible(false);
         *self.window.borrow_mut() = Some(window);
         self.apply_view();
+        self.apply_background();
         self.apply_zoom();
         Ok(())
     }
@@ -516,6 +539,7 @@ impl CameraPage {
     pub fn load_settings(&self) {
         use crate::settings::{self, MAIN};
         self.in_recordings.set_active(settings::bool(MAIN, "cameraInRecordings").unwrap_or(false));
+        self.background.load();
         let defaults = Placement::default();
         let placement = Placement {
             edge: settings::string(MAIN, "cameraOverlayEdge")
@@ -566,6 +590,7 @@ impl CameraPage {
         use crate::settings::{self, MAIN};
         let placement = self.placement.get();
         settings::set_bool(MAIN, "cameraInRecordings", self.in_recordings.is_active());
+        self.background.save();
         for (row, (_, key)) in self.effects.iter().zip(EFFECTS) {
             settings::set_bool(MAIN, key, row.is_active());
         }
@@ -595,6 +620,7 @@ impl CameraPage {
         let previous = self.window.borrow_mut().take();
         if let Some(window) = previous {
             window.close();
+            self.background.status("");
         }
     }
 }

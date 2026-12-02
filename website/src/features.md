@@ -95,6 +95,7 @@ Drag and resize the tile in **Camera Layout**, or use the Position and Size rows
 {% row "Camera, Format, Resolution", "Every camera GStreamer finds, with its formats and sizes; the choice is kept per camera." %}
 {% row "Shape", "Rectangle, rounded rectangle, circle or ellipse." %}
 {% row "Frame effects", "Border, shadow and a ring in the system accent color.", "Off" %}
+{% row "Background", "Blur, solid color, still image or cutout for the mirror, layout and captures. Runs locally on the CPU.", "Off" %}
 {% row "Mirror", "Horizontally, vertically or both." %}
 {% row "Size", "10 to 50 percent of the recorded frame width.", "25 %" %}
 {% row "Zoom", "1.0× to 4.0×.", "1.0×" %}
@@ -103,7 +104,7 @@ Drag and resize the tile in **Camera Layout**, or use the Position and Size rows
 Drag the presenter mirror’s picture to move it, or drag an edge or corner to resize it with its aspect ratio
 locked. <kbd>Esc</kbd> closes it.
 
-{% shot "camera-look", "The Camera page with shape and frame effects" %}
+{% shot "camera-look", "The Camera page with frame and background effects" %}
 
 <h2 id="screenshots">Screenshots</h2>
 

@@ -11,6 +11,7 @@ use anyhow::{Context, Result, bail, ensure};
 use castrel::broadcaster::{Broadcaster, Secrets};
 use castrel::camera_tile::CameraTile;
 use castrel::feed::Feed;
+use castrel::matte::{Background, read_image};
 use castrel::mutter::MutterCast;
 use castrel::probe;
 use castrel::recorder::Recorder;
@@ -23,12 +24,12 @@ use castrel_core::encoders;
 use castrel_core::pipeline::{self, Crop, Muxer, Recording};
 use gst::prelude::*;
 use gtk::gdk::prelude::MonitorExt;
-use gtk::glib;
+use gtk::{gio, glib};
 
 const FPS: i32 = 30;
 const USAGE: &str = "camera_overlay_smoke <seconds> <test W H | screen CONNECTOR | area CONNECTOR X Y W H | window> \
     [--record FILE] [--broadcast RTMP_URL] [--camera GST_LINE | --no-camera] [--placement EDGE ALONG SIZE] \
-    [--shape SHAPE] [--frame-effects] [--audio SERIAL] [--encoder ELEMENT]";
+    [--shape SHAPE] [--frame-effects] [--background blur|cutout|#RRGGBB|FILE] [--audio SERIAL] [--encoder ELEMENT]";
 
 enum Source {
     Test(i32, i32),
@@ -44,6 +45,7 @@ struct Options {
     camera: Option<String>,
     placement: Placement,
     style: FrameStyle,
+    background: Option<String>,
     audio: Vec<String>,
     encoder: String,
 }
@@ -78,6 +80,7 @@ impl Options {
             camera: Some("videotestsrc is-live=true pattern=green ! video/x-raw,width=640,height=360".into()),
             placement: Placement::default(),
             style: FrameStyle::default(),
+            background: None,
             audio: Vec::new(),
             encoder: "x264enc".into(),
         };
@@ -103,6 +106,7 @@ impl Options {
                     options.style.shadow = true;
                     options.style.ring = Some([230, 30, 60]);
                 }
+                "--background" => options.background = Some(args.next().context(USAGE)?),
                 "--placement" => {
                     let edge = args
                         .next()
@@ -134,10 +138,11 @@ struct Camera {
 }
 
 impl Camera {
-    fn start(source: &str, style: FrameStyle) -> Result<Self> {
+    fn start(source: &str, style: FrameStyle, background: Background) -> Result<Self> {
         let source = gst::parse::bin_from_description(&format!("{source} ! identity"), true)?;
         let tile = CameraTile::default();
         tile.set_style(style);
+        tile.set_background(background);
         let sink = tile.sink()?;
         let pipeline = gst::Pipeline::new();
         pipeline.add_many([&source, &sink])?;
@@ -178,6 +183,16 @@ fn monitor_size(connector: &str) -> Result<(i32, i32)> {
 }
 
 async fn capture(options: &Options) -> Result<()> {
+    let background = match options.background.as_deref() {
+        None => Background::Off,
+        Some("blur") => Background::Blur,
+        Some("cutout") => Background::Cutout,
+        Some(color) if color.starts_with('#') && color.len() == 7 => {
+            let [_, r, g, b] = u32::from_str_radix(&color[1..], 16)?.to_be_bytes();
+            Background::Color([r, g, b])
+        }
+        Some(path) => Background::Image(Some(read_image(&gio::File::for_path(path)).await?)),
+    };
     let (cast, area) = match &options.source {
         Source::Test(..) => (None, None),
         Source::Monitor(connector, area) => {
@@ -208,14 +223,14 @@ async fn capture(options: &Options) -> Result<()> {
         }
         _ => unreachable!("monitor and window sources have a screencast session"),
     };
-    let result = run(options, capture, area).await;
+    let result = run(options, capture, area, background).await;
     if let Some(cast) = cast {
         cast.close().await;
     }
     result
 }
 
-async fn run(options: &Options, source: String, region: Option<(Rect, Crop)>) -> Result<()> {
+async fn run(options: &Options, source: String, region: Option<(Rect, Crop)>, background: Background) -> Result<()> {
     let (area, crop) = region.unzip();
     let window = matches!(options.source, Source::Window);
     let encoder = encoders::find(&options.encoder).context("Unknown video encoder")?;
@@ -227,7 +242,8 @@ async fn run(options: &Options, source: String, region: Option<(Rect, Crop)>) ->
     let audio_encoder =
         castrel_core::formats::AAC.encoder(|name| gst::ElementFactory::find(name).is_some()).map(str::to_owned);
     let feed = (options.record.is_some() && options.broadcast.is_some()).then(Feed::default);
-    let camera_start = options.camera.as_deref().map(|source| Camera::start(source, options.style)).transpose();
+    let camera_start =
+        options.camera.as_deref().map(|source| Camera::start(source, options.style, background)).transpose();
     if let Err(err) = &camera_start {
         eprintln!("Camera unavailable: {err:#}");
     }

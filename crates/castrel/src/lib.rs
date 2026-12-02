@@ -23,6 +23,7 @@ pub mod i18n;
 pub mod icons;
 pub mod keyring;
 pub mod log;
+pub mod matte;
 pub mod mutter;
 pub mod notify;
 pub mod pages;

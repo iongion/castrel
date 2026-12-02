@@ -22,6 +22,8 @@ package format has its own path. CI and the release call the same targets.
 
 - `make build`, `make run`, `make test-unit`; plain `cargo build`, `cargo run -p castrel` and `cargo test` work on
   their own.
+- Development builds optimize the camera's pixel processing and inference so background effects can keep up
+  with the webcam.
 - `make play` restarts the development copy (`temp/play/castrel`); `make desktop-entry` installs its desktop entry,
   which the portal registry needs ([desktop integration](desktop.md)), and its icons in `~/.local/share/icons`.
 

@@ -44,7 +44,20 @@ Changing the format or the resolution while the camera window is open reopens it
 
 These frame effects appear in the live Camera Layout preview, recordings and broadcasts.
 
-{% shot "camera-look", "The Look group" %}
+{% shot "camera-look", "Camera Look and Background controls" %}
+
+<h2 id="background">Background</h2>
+
+Choose **Effect** to change the background in the presenter mirror, live Camera Layout preview, recordings, and broadcasts.
+Castrel finds the person on your CPU using a bundled model.
+
+{% boxed %}
+{% row "Off", "Keep the camera background.", "Default" %}
+{% row "Blur", "Soften the room behind you." %}
+{% row "Solid Color", "Replace the room with the selected color." %}
+{% row "Image", "Replace the room with a still image. Castrel crops it to fill the tile." %}
+{% row "Cutout", "Let the screen recording show through behind you." %}
+{% endboxed %}
 
 <h2 id="window">Presenter mirror</h2>
 

@@ -116,7 +116,7 @@ pub fn set_aspect(window: &gtk::Window, frame: &gtk::AspectFrame, ratio: f32) {
     window.set_default_size(width as i32, (width / ratio).round() as i32);
 }
 
-pub fn contents(picture: &gtk::Picture, frame: &gtk::AspectFrame) -> gtk::Overlay {
+pub fn contents(picture: &impl IsA<gtk::Widget>, frame: &gtk::AspectFrame) -> gtk::Overlay {
     let mover = gtk::WindowHandle::new();
     mover.set_child(Some(picture));
     let overlay = gtk::Overlay::new();

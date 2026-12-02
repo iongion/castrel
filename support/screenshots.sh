@@ -43,7 +43,7 @@ if [ "${1:-}" = "--shoot" ]; then
     shoot screenshot
     page 209
     shoot camera
-    xdotool mousemove 700 400 click --repeat 15 5
+    xdotool mousemove 1150 400 click --repeat 30 5
     sleep 1
     shoot camera-look
     page 253

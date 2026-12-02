@@ -4,6 +4,7 @@ pub mod annotate;
 pub mod area;
 pub mod broadcast;
 pub mod camera_layout;
+pub mod camera_matte;
 pub mod camera_modes;
 pub mod camera_style;
 pub mod controls;

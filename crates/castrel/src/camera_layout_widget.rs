@@ -230,11 +230,7 @@ impl LayoutCanvas {
     fn show_frame(&self, frame: Option<Arc<Frame>>) {
         let imp = self.imp();
         let mut shown = imp.shown.borrow_mut();
-        if match (&*shown, &frame) {
-            (Some((last, _)), Some(next)) => Arc::ptr_eq(last, next),
-            (None, None) => true,
-            _ => false,
-        } {
+        if Frame::same(shown.as_ref().map(|(last, _)| last), frame.as_ref()) {
             return;
         }
         let old_aspect = shown.as_ref().map(|(frame, _)| frame.size());

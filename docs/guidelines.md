@@ -75,7 +75,8 @@ No duplicates, no huge files: both are settled as the code is written, never lef
     Record While Broadcasting. `--camera GST_LINE` takes a camera source ending in raw video, `--no-camera`
     gives a baseline, `--placement EDGE ALONG SIZE` selects a position and width in percent, `--audio SERIAL`
     adds a PipeWire input, and `--encoder ELEMENT` selects the encoder. `--shape SHAPE` selects the tile's shape
-    and `--frame-effects` adds a border, shadow and ring.
+    and `--frame-effects` adds a border, shadow and ring. `--background blur|cutout|#RRGGBB|FILE` applies
+    a background effect to the camera.
   - `camera_look -- [rectangle | rounded | circle | ellipse]`: the live Camera Layout with a test camera and every
     frame effect on.
   - `portal_smoke -- <seconds> "<line after pipewiresrc>" [<wait ms> [<extra props>]]`: the monitor through the

@@ -57,6 +57,16 @@ pub fn dialog() -> adw::AboutDialog {
     about.add_link("Log Folder", &gtk::gio::File::for_path(crate::log::folder()).uri());
     about.add_legal_section("Translations", None, gtk::License::Custom, Some(TRANSLATIONS));
     about.add_legal_section("Icons", None, gtk::License::Custom, Some(&icons_legal()));
+    about.add_legal_section(
+        "MediaPipe Selfie Segmentation",
+        Some("Copyright Google LLC"),
+        gtk::License::Custom,
+        Some(concat!(
+            include_str!("../../../data/models/NOTICE.md"),
+            "\n",
+            include_str!("../../../data/models/LICENSE-APACHE-2.0.txt"),
+        )),
+    );
     about
 }
 

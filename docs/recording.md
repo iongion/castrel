@@ -54,7 +54,11 @@ the app (`recorder.rs` on `pipeline_run.rs`).
 
 - **In Recordings** opens the selected camera when a recording or broadcast starts. A separate pipeline applies
   Zoom and Mirror, then sends a bounded latest frame to `camera_tile.rs`. The pipeline also serves the optional
-  presenter mirror through `gtk4paintablesink`.
+  presenter mirror through `gtk4paintablesink` when Background is Off.
+- With a Background effect on, MediaPipe Selfie Segmentation runs through tract on the camera tile's queue.
+  Camera pixels guide the upscaled mask and successive masks are smoothed. The bundled model runs offline.
+  The presenter mirror and live layout preview show the same filtered tile as the capture. Cutout leaves the
+  content behind the person visible. A failed effect leaves the tile blank.
 - `overlaycomposition name=camera` draws the styled tile into the capture. Shape masks, border, shadow and accent
   ring are cached for the selected style and camera dimensions. The live layout preview shows the same tile.
 - Size is 10–50% of the frame width, 25% by default. The default position is the bottom right, 24 pixels in from
