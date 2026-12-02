@@ -1,9 +1,9 @@
-# Castrel for Arch Linux: makepkg -si in this folder builds the tagged release v$pkgver.
+# Castrel for Arch Linux: makepkg -si in this folder builds the tagged release $pkgver.
 # The release workflow builds it too; pin sha256sums to the release tarball before publishing to the AUR.
 # makepkg sources this file with errexit set: the variables are its input, cd failing stops the build.
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 pkgname=castrel
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Screencast recorder and live broadcaster for GNOME on Wayland: screen, window or area, with sound and a camera'
 arch=('x86_64' 'aarch64')

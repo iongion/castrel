@@ -58,6 +58,17 @@
   </supports>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.1.0" date="2026-12-02" type="stable">
+      <description>
+        <p>Add a presenter camera to recordings and live broadcasts.</p>
+        <ul>
+          <li>Position and resize the camera tile in Camera Layout.</li>
+          <li>Choose its shape, border, shadow and accent ring.</li>
+          <li>Blur, replace or remove the background using offline processing.</li>
+          <li>Resize the floating presenter mirror from any edge or corner.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.1" date="2026-12-01" type="stable">
       <description>
         <p>Records the screen, a window or an area with sound and a camera, and broadcasts live over RTMP or SRT.</p>
